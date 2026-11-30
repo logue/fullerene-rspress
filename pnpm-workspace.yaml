@@ -39,5 +39,23 @@ skills:
     - .agents
 
 permissions:
+  '@carbon/icon-helpers':
+    build: true
+  '@carbon/icons':
+    build: true
+  '@carbon/utilities':
+    build: true
+  '@carbon/web-components':
+    build: true
+  '@rspress/core':
+    skills:
+      [
+        rspress-best-practices,
+        rspress-custom-theme,
+        rspress-description-generator,
+        rspress-docs-generator
+      ]
+  rstack:
+    skills: true
   taze:
     skills: true
