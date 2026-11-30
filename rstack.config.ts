@@ -200,7 +200,7 @@ define.doc({
   root: 'src-docs',
   outDir: 'docs',
   // The package name (@c60/rspress) differs from the repository name.
-  base: '/fullerene/',
+  base: '/fullerene-rspress/',
   route: { exclude: ['components/**'] },
   themeConfig: {
     socialLinks: [
