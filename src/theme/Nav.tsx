@@ -60,6 +60,8 @@ const SocialActions = ({ links }: { links: SocialLink[] }): ReactElement => (
           aria-label={name}
           tooltip-text={name}
         >
+          {/* With `href`, Carbon renders a plain `<a>` that takes no name from the host. */}
+          <span>{name}</span>
           <CarbonIcon icon={SOCIAL_ICONS[name] ?? LaunchIcon} slot="icon" />
         </cds-header-global-action>
       );
@@ -75,7 +77,8 @@ const SocialActions = ({ links }: { links: SocialLink[] }): ReactElement => (
  * - Nav entries go in `cds-header-nav`, which Carbon hides on small screens. There the
  *   menu button opens a side nav that lists them.
  * - Search, the light and dark switch and social links are `cds-header-global-action`s.
- *   Search still opens Rspress's own search panel.
+ *   Search still opens Rspress's own search panel. Social links keep `href`, so they stay
+ *   real links; Carbon shows no tooltip on a linked action.
  *
  * The `before*` and `after*` slots that Rspress's `Nav` takes keep roughly their places.
  */

@@ -9,6 +9,22 @@
   each tag the plain layout of the HTML element it stands for.
 */
 
+/*
+  Rspress's reset (`*, ::before, ::after { border-width: 0 }`) outranks the borders that
+  Carbon sets on a component's own host element, so they are set again here.
+*/
+cds-header {
+  border-block-end: 1px solid var(--cds-border-subtle);
+}
+
+cds-table-cell {
+  border-block-end: 1px solid var(--cds-border-subtle);
+}
+
+cds-accordion-item {
+  border-block-start: 1px solid var(--cds-border-subtle);
+}
+
 /* Block-level components get the spacing of a paragraph. */
 cds-callout-notification,
 cds-accordion,
@@ -53,6 +69,38 @@ cds-header > div:last-of-type {
   flex: 1 1 0%;
   justify-content: flex-end;
   block-size: 100%;
+}
+
+/*
+  A global action with `href` renders an `<a>` that Carbon never gives its header action
+  styling (it only styles a `<button>`), so the icon sits off-centre. The `button` part
+  gets the same 3rem square as the other actions.
+*/
+cds-header-global-action[href]::part(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  block-size: 3rem;
+  inline-size: 3rem;
+  min-inline-size: 3rem;
+  padding: 0;
+  border: 1px solid transparent;
+}
+
+cds-header-global-action[href]::part(button):focus {
+  border-color: var(--cds-focus);
+  outline: none;
+}
+
+/* The link's name, read by screen readers and not shown. */
+cds-header-global-action[href] > span {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Only the icon for the theme in effect shows in the light and dark switch. */
