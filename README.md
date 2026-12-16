@@ -27,6 +27,28 @@ export default defineConfig({
 The plugin registers a prebuilt, plain CSS stylesheet. Consumers need neither Sass nor
 `@carbon/styles`. The stylesheet is also available as `@c60/rspress/style.css`.
 
+To render Rspress's parts with Carbon Web Components, also re-export the theme from the
+project's `theme/index.tsx`:
+
+```tsx
+export * from '@c60/rspress/theme';
+```
+
+| Rspress                                         | Carbon Web Components                                     |
+| ----------------------------------------------- | --------------------------------------------------------- |
+| `::: tip`, `::: info`, `::: note`               | `cds-callout-notification kind="info"`                    |
+| `::: warning`, `danger`, `caution`, `important` | `cds-callout-notification kind="warning"`                 |
+| `::: details`                                   | `cds-accordion`                                           |
+| `Tabs`, `Tab`, `PackageManagerTabs`             | `cds-tabs`, `cds-tab` (Carbon switches the panels)        |
+| Lists                                           | `cds-unordered-list`, `cds-ordered-list`, `cds-list-item` |
+| Tables                                          | `cds-table` and its parts                                 |
+| Inline code                                     | `cds-code-snippet type="inline"`                          |
+
+Carbon's callout has only the info and warning statuses, so the other container types fold
+into those two. Tabs no longer share their selection through `groupId`. Links stay `<a>`,
+and code blocks stay on Shiki with Carbon's syntax colors. The components are loaded in
+the browser only; until then, the stylesheet gives each tag a plain layout.
+
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono, Sans JP, Sans SC) and Twemoji

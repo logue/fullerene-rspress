@@ -274,6 +274,18 @@ define.doc({
 define.test({
   source: {
     tsconfigPath: './tsconfig.rstest.json'
+  },
+  // The theme tests render JSX with React's automatic runtime, as the theme build does.
+  tools: {
+    swc: {
+      jsc: {
+        transform: {
+          react: {
+            runtime: 'automatic'
+          }
+        }
+      }
+    }
   }
 });
 

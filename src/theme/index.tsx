@@ -10,10 +10,11 @@
  * ```
  *
  * Explicit exports here take precedence over the same names from `theme-original`.
+ * The props types keep Rspress's names and shapes, so they come from `theme-original`.
  */
 export * from '@rspress/core/theme-original';
 
-export { Callout, type CalloutProps } from './Callout';
+export { Callout } from './Callout';
 export { Layout } from './Layout';
 export { getCustomMDXComponent } from './mdx';
-export { Tab, type TabProps, Tabs, type TabsProps } from './Tabs';
+export { Tab, Tabs } from './Tabs';

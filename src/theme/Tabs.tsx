@@ -84,11 +84,14 @@ const SELECT_EVENT = 'cds-tabs-selected';
  * afterwards, so a re-render does not undo the tab that the reader picked.
  */
 export const Tabs = forwardRef(
-  (props: TabsProps, ref: ForwardedRef<HTMLDivElement>): ReactElement => {
+  (props: TabsProps, forwardedReference: ForwardedRef<HTMLDivElement | null>): ReactElement => {
     const { values, defaultIndex, defaultValue, onChange, children: rawChildren } = props;
     const id = useId();
-    const rootRef = useRef<HTMLDivElement>(null);
-    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const rootElement = useRef<HTMLDivElement>(null);
+    useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
+      forwardedReference,
+      () => rootElement.current
+    );
 
     // Drop the line breaks that MDX leaves between `<Tab>` elements.
     const children = Children.toArray(rawChildren).filter(child =>
@@ -103,7 +106,7 @@ export const Tabs = forwardRef(
     const initialIndex = tabs[requested] ? requested : 0;
 
     useEffect(() => {
-      const root = rootRef.current;
+      const root = rootElement.current;
       if (!root || !onChange) {
         return;
       }
@@ -141,7 +144,7 @@ export const Tabs = forwardRef(
     const panelId = (index: number) => `${id}-panel-${String(index)}`;
 
     return (
-      <div ref={rootRef}>
+      <div ref={rootElement}>
         <cds-tabs value={keys[initialIndex]}>
           {tabs.map(({ label, disabled }, index) => (
             <cds-tab

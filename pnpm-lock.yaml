@@ -192,14 +192,16 @@ snapshots:
 
 	"projects": {
 		".": {
+			"dependencies": {
+				"@carbon/web-components": {
+					"specifier": "^2.68.0",
+					"version": "2.68.0",
+				},
+			},
 			"devDependencies": {
 				"@carbon/styles": {
 					"specifier": "^1.120.0",
 					"version": "1.120.0",
-				},
-				"@carbon/web-components": {
-					"specifier": "^2.68.0",
-					"version": "2.68.0",
 				},
 				"@rsbuild/plugin-sass": {
 					"specifier": "^2.0.1",
