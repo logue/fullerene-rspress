@@ -56,6 +56,14 @@ export const useRouterLinks = <T extends HTMLElement>(): RefObject<T | null> => 
       if (url.origin !== globalThis.location.origin) {
         return;
       }
+      // A link to a heading on this page is left to the browser, which scrolls to it.
+      if (
+        url.hash &&
+        url.pathname === globalThis.location.pathname &&
+        url.search === globalThis.location.search
+      ) {
+        return;
+      }
       event.preventDefault();
       void navigate(`${removeBase(url.pathname)}${url.search}${url.hash}`);
     };

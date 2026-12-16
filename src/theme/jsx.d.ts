@@ -17,6 +17,14 @@ declare module 'react' {
       'cds-accordion-item': CdsElement<{ open?: boolean }>;
       'cds-callout-notification': CdsElement<{ kind?: 'info' | 'warning' }>;
       'cds-clickable-tile': CdsElement<LinkAttributes>;
+      'cds-button': CdsElement<
+        LinkAttributes & {
+          kind?: 'primary' | 'secondary' | 'tertiary' | 'ghost';
+          size?: 'sm' | 'md' | 'lg';
+        }
+      >;
+      'cds-tag': CdsElement<{ type?: string; size?: 'sm' | 'md' | 'lg' }>;
+      'cds-tile': CdsElement;
       'cds-code-snippet': CdsElement<{ type?: 'inline' | 'single' | 'multi' }>;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
@@ -37,8 +45,9 @@ declare module 'react' {
       'cds-unordered-list': CdsElement;
       'cds-header': CdsElement;
       'cds-header-global-action': CdsElement<
-        LinkAttributes & { 'tooltip-text'?: string; active?: boolean }
+        LinkAttributes & { 'tooltip-text'?: string; 'panel-id'?: string; active?: boolean }
       >;
+      'cds-header-panel': CdsElement<{ expanded?: boolean }>;
       'cds-header-menu': CdsElement<{
         'trigger-content'?: string;
         'menu-label'?: string;

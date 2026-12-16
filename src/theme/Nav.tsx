@@ -17,6 +17,7 @@ import { type NavProps, SearchPanel, SocialLinks } from '@rspress/core/theme-ori
 import { type ReactElement, useState } from 'react';
 
 import { CarbonIcon, type IconDescriptor } from './CarbonIcon';
+import { OutlineAction, OutlinePanel, useHasOutline } from './Outline';
 import { useHasSidebar } from './Sidebar';
 import { SwitchAppearance } from './SwitchAppearance';
 import { useRouterLinks } from './links';
@@ -77,7 +78,8 @@ const SocialActions = ({ links }: { links: SocialLink[] }): ReactElement => (
  * - Nav entries go in `cds-header-nav`, which Carbon hides on small screens. There the
  *   menu button opens a side nav that lists them.
  * - Search, the light and dark switch and social links are `cds-header-global-action`s.
- *   Search still opens Rspress's own search panel. Social links keep `href`, so they stay
+ *   Search still opens Rspress's own search panel. On doc pages, an outline action
+ *   opens the page outline in Carbon's right panel and shows reading progress. Social links keep `href`, so they stay
  *   real links; Carbon shows no tooltip on a linked action.
  *
  * The `before*` and `after*` slots that Rspress's `Nav` takes keep roughly their places.
@@ -98,6 +100,7 @@ export const Nav = (props: NavProps): ReactElement => {
   const lang = useLang();
   const entries = useNavEntries();
   const hasSidebar = useHasSidebar();
+  const hasOutline = useHasOutline();
   const t = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const header = useRouterLinks<HTMLElement>();
@@ -135,10 +138,12 @@ export const Nav = (props: NavProps): ReactElement => {
           >
             <CarbonIcon icon={SearchIcon} slot="icon" />
           </cds-header-global-action>
+          {hasOutline ? <OutlineAction /> : undefined}
           {canSwitchAppearance(site.themeConfig.darkMode) ? <SwitchAppearance /> : undefined}
           {allLinkMode ? <SocialActions links={socialLinks} /> : <SocialLinks />}
           {afterNavMenu}
         </div>
+        {hasOutline ? <OutlinePanel /> : undefined}
       </cds-header>
       {hasSidebar ? undefined : (
         // Pages without a sidebar still need the side nav on small screens, for the

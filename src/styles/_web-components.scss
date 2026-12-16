@@ -1,3 +1,6 @@
+@use '@carbon/styles/scss/type';
+@use '@carbon/styles/scss/spacing';
+
 /*
   Web Components layer: the cds-* tags that the theme renders (src/theme/).
 
@@ -120,12 +123,34 @@ html.rp-dark cds-header-global-action > svg[data-appearance='light'] {
 }
 
 /*
-  The header's menu button opens Carbon's side nav, so Rspress's own sidebar button in
-  the bar above the page would open an empty column. It is hidden; the outline button
-  beside it stays.
+  Rspress's bar above the page on small screens holds a sidebar button and an outline
+  button. The header's menu button and outline action do both jobs, so the bar is hidden.
 */
-div:has(+ div > aside > cds-side-nav) > div > button:first-child {
-  visibility: hidden;
+div:has(+ div > aside) {
+  display: none;
+}
+
+/* The outline panel: Rspress's reset removes the borders Carbon gives it when open. */
+cds-header-panel[expanded] {
+  border-inline: 1px solid var(--cds-border-subtle);
+}
+
+/* The edit link and back-to-top action under the outline. */
+cds-header-panel > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--cds-border-subtle);
+}
+
+/* The outline action's ring: a subtle track, filled with the interactive colour. */
+cds-header-global-action[panel-id] > svg > circle {
+  stroke: var(--cds-border-subtle);
+}
+
+cds-header-global-action[panel-id] > svg > circle + circle {
+  stroke: var(--cds-border-interactive);
 }
 
 cds-side-nav-items > div > p {
@@ -268,6 +293,120 @@ cds-side-nav:not(:defined) {
 }
 
 cds-clickable-tile:not(:defined) {
+  display: block;
+  padding: 1rem;
+  background: var(--cds-layer-01);
+}
+
+/* ─── Home page: hero, features, footer ───────────────────────────────────── */
+
+/*
+  Carbon has no hero component. The hero is a heading group set in Carbon's expressive
+  type, with its actions as a button group.
+*/
+section:has(> hgroup) {
+  display: grid;
+  gap: spacing.$spacing-06;
+  max-inline-size: 99rem;
+  padding: spacing.$spacing-10 spacing.$spacing-07 spacing.$spacing-09;
+  margin-inline: auto;
+}
+
+section > hgroup {
+  margin: 0;
+}
+
+section > hgroup > h1 {
+  @include type.type-style('fluid-display-02', true);
+
+  margin: 0;
+  color: var(--cds-text-primary);
+}
+
+section > hgroup > p {
+  @include type.type-style('fluid-heading-05', true);
+
+  margin: 0;
+  color: var(--cds-text-secondary);
+}
+
+section:has(> hgroup) > p {
+  @include type.type-style('fluid-paragraph-01', true);
+
+  max-inline-size: 40rem;
+  margin: 0;
+  color: var(--cds-text-secondary);
+}
+
+section:has(> hgroup) > div {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+section:has(> hgroup) > figure {
+  margin: 0;
+}
+
+section:has(> hgroup) > figure > img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+html:not(.rp-dark) section > figure > img[data-appearance='dark'],
+html.rp-dark section > figure > img[data-appearance='light'] {
+  display: none;
+}
+
+section:has(> hgroup) > cds-tag {
+  justify-self: start;
+}
+
+/* Features: tiles in a 12-column grid; each tile sets its own span. */
+section:has(> cds-tile, > cds-clickable-tile) {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  max-inline-size: 99rem;
+  padding-inline: spacing.$spacing-07;
+  margin-inline: auto;
+}
+
+@media (width < 66rem) {
+  section:has(> cds-tile, > cds-clickable-tile) > * {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+section > cds-tile > h2,
+section > cds-clickable-tile > h2 {
+  @include type.type-style('heading-03');
+
+  margin: spacing.$spacing-05 0 spacing.$spacing-03;
+  color: var(--cds-text-primary);
+}
+
+section > cds-tile > p,
+section > cds-clickable-tile > p {
+  @include type.type-style('body-01');
+
+  margin: 0;
+  color: var(--cds-text-secondary);
+}
+
+section > cds-tile > span,
+section > cds-clickable-tile > span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+body footer:has(> p) {
+  padding: spacing.$spacing-07;
+  border-block-start: 1px solid var(--cds-border-subtle);
+  color: var(--cds-text-secondary);
+  text-align: center;
+}
+
+cds-tile:not(:defined) {
   display: block;
   padding: 1rem;
   background: var(--cds-layer-01);
