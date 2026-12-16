@@ -12,8 +12,12 @@
   uses the JP glyphs.
 
   Files come from the Akamai CDN that Carbon uses for Plex Sans and Plex Mono
-  (`$use-akamai-cdn`), laid out as in the @ibm/plex package.
+  (`$use-akamai-cdn`), laid out as in the @ibm/plex package. The CDN serves the
+  slices of @ibm/plex 6.4.1, the version Carbon depends on, so the JP and KR
+  packages are pinned to 1.1.0, whose slices match it: later JP versions are
+  sliced differently, and the KR-93 slice is newer than the CDN's copy.
 */
+@use 'sass:list';
 @use '@ibm/plex-sans-jp/scss' as jp;
 @use '@ibm/plex-sans-jp/scss/light' as jp-light;
 @use '@ibm/plex-sans-jp/scss/regular' as jp-regular;
@@ -30,6 +34,14 @@
 /// Where the fonts are served from.
 $cdn: 'https://1.www.s81c.com/common/carbon/plex/fonts' !default;
 
+// KR's slices without KR-93, which the CDN doesn't have.
+$-kr-ranges: ();
+@each $range in kr.$unicode-ranges {
+  @if $range != 'KR-93' {
+    $-kr-ranges: list.append($-kr-ranges, $range, $separator: comma);
+  }
+}
+
 // The weights Carbon's type styles use: light, regular and semibold.
 @include jp-light.lightSplit('#{$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
 @include jp-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
@@ -37,6 +49,6 @@ $cdn: 'https://1.www.s81c.com/common/carbon/plex/fonts' !default;
 @include tc-light.lightSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
 @include tc-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
 @include tc-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
-@include kr-light.lightSplit('#{$cdn}/IBM-Plex-Sans-KR', kr.$unicode-ranges);
-@include kr-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-KR', kr.$unicode-ranges);
-@include kr-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-KR', kr.$unicode-ranges);
+@include kr-light.lightSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);
+@include kr-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);
+@include kr-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);
