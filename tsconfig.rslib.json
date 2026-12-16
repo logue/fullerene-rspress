@@ -6,6 +6,8 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["DOM", "ES2023"],
     /* modules */
     "module": "esnext",
     "moduleResolution": "bundler",

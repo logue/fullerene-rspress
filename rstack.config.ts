@@ -121,6 +121,43 @@ define.lib({
       }
     },
     {
+      // React theme components (`@c60/rspress/theme`), rendered with Carbon Web Components.
+      // Rspress, React and Carbon stay external: the consumer's Rspress build resolves
+      // `@rspress/core/theme-original` and loads the Carbon modules in the browser.
+      // Declarations come from the plugin entry above, which emits every file under src/.
+      format: 'esm',
+      source: {
+        entry: {
+          theme: './src/theme/index.tsx'
+        }
+      },
+      output: {
+        target: 'web',
+        cleanDistPath: false,
+        externals: [
+          /^@rspress\/core(\/|$)/,
+          /^@carbon\/web-components(\/|$)/,
+          /^react(\/|$)/,
+          /^react-dom(\/|$)/
+        ],
+        filename: {
+          js: '[name].es.js'
+        },
+        sourceMap: true
+      },
+      tools: {
+        swc: {
+          jsc: {
+            transform: {
+              react: {
+                runtime: 'automatic'
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       // Prebuilt theme stylesheet (`dist/style.css`). Consumers get plain CSS, so they
       // need neither Sass nor `@carbon/styles`.
       format: 'esm',

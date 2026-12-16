@@ -1,8 +1,10 @@
 // Learn how to customize the theme: https://rspress.rs/guide/basic/custom-theme
-// The docs site uses the theme from source (`src/styles/`), so edits show up without a
-// library build. Published consumers use `pluginFullerene()`, which points at the prebuilt
-// `dist/style.css`. Anything added here applies only to the docs site, not to the plugin.
+// The docs site uses the theme from source (`src/`), so edits show up without a library
+// build. Published consumers use `pluginFullerene()` for the prebuilt `dist/style.css`,
+// and `export * from '@c60/rspress/theme'` in their own `theme/index.tsx` for the
+// components. Anything added here applies only to the docs site.
 // rslint-disable-next-line import/no-relative-parent-imports -- theme/ sits outside src/.
 import '../src/styles/index.scss';
 
-export * from '@rspress/core/theme-original';
+// rslint-disable-next-line import/no-relative-parent-imports -- theme/ sits outside src/.
+export * from '../src/theme';

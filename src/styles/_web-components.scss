@@ -1,0 +1,131 @@
+/*
+  Web Components layer: the cds-* tags that the theme renders (src/theme/).
+
+  Element selectors only, no classes. Carbon's own styles live in each component's
+  shadow DOM and read the --cds-* tokens from <html>.
+
+  Rspress renders the page on the server, and the components are defined only once
+  their modules load in the browser. Until then, the rules under `:not(:defined)` give
+  each tag the plain layout of the HTML element it stands for.
+*/
+
+/* Block-level components get the spacing of a paragraph. */
+cds-callout-notification,
+cds-accordion,
+cds-table,
+cds-unordered-list,
+cds-ordered-list {
+  display: block;
+  margin-block: 1rem;
+}
+
+/* Lists nested in a list item sit tight under it. */
+cds-list-item cds-unordered-list,
+cds-list-item cds-ordered-list {
+  margin-block: 0;
+}
+
+cds-tabs {
+  display: block;
+  margin-block-start: 1rem;
+}
+
+/* Tab panels: Carbon toggles `hidden`; the panel sits under the tab list. */
+cds-tabs + [role='tabpanel'],
+cds-tabs ~ [role='tabpanel'] {
+  padding-block: 1rem;
+}
+
+/* ─── Before the components are defined ─────────────────────────────────── */
+cds-unordered-list:not(:defined) {
+  padding-inline-start: 1.5rem;
+  list-style-type: disc;
+}
+
+cds-ordered-list:not(:defined) {
+  padding-inline-start: 1.5rem;
+  list-style-type: decimal;
+}
+
+cds-list-item:not(:defined) {
+  display: list-item;
+}
+
+cds-table:not(:defined) {
+  display: table;
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+cds-table-head:not(:defined) {
+  display: table-header-group;
+}
+
+cds-table-body:not(:defined) {
+  display: table-row-group;
+}
+
+cds-table-header-row:not(:defined),
+cds-table-row:not(:defined) {
+  display: table-row;
+}
+
+cds-table-header-cell:not(:defined),
+cds-table-cell:not(:defined) {
+  display: table-cell;
+  padding: 0.5rem 1rem;
+  border-block-end: 1px solid var(--cds-border-subtle-01);
+}
+
+cds-table-header-cell:not(:defined) {
+  font-weight: 600;
+  background: var(--cds-layer-accent-01);
+}
+
+cds-callout-notification:not(:defined) {
+  padding: 1rem;
+  border-inline-start: 3px solid var(--cds-support-info);
+  background: var(--cds-notification-background-info);
+}
+
+cds-callout-notification[kind='warning']:not(:defined) {
+  border-inline-start-color: var(--cds-support-warning);
+  background: var(--cds-notification-background-warning);
+}
+
+cds-callout-notification:not(:defined) > [slot='title'],
+cds-accordion-item:not(:defined) > [slot='title'] {
+  display: block;
+  font-weight: 600;
+}
+
+cds-accordion-item:not(:defined) {
+  display: block;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--cds-border-subtle-01);
+}
+
+/* A closed accordion shows only its title. */
+cds-accordion-item:not(:defined, [open]) > :not([slot='title']) {
+  display: none;
+}
+
+cds-tabs:not(:defined) {
+  display: flex;
+  gap: 1rem;
+  border-block-end: 1px solid var(--cds-border-subtle-01);
+}
+
+cds-tab:not(:defined) {
+  padding-block: 0.5rem;
+}
+
+cds-tab[selected]:not(:defined) {
+  box-shadow: inset 0 -2px 0 var(--cds-border-interactive);
+}
+
+cds-code-snippet[type='inline']:not(:defined) {
+  padding: 0 0.25rem;
+  font-family: var(--fullerene-font-mono);
+  background: var(--cds-layer-01);
+}

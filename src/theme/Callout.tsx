@@ -1,0 +1,68 @@
+import type { ReactNode } from 'react';
+
+/** Container types that Rspress's `:::` syntax produces. */
+export interface CalloutProps {
+  type: 'tip' | 'note' | 'important' | 'warning' | 'caution' | 'danger' | 'info' | 'details';
+  title?: string;
+  children: ReactNode;
+}
+
+/**
+ * Carbon's callout has only the informational and warning statuses, so every container
+ * maps to one of the two.
+ *
+ * @see {@link https://carbondesignsystem.com/components/notification/usage/#callout | Carbon: Callout}
+ */
+const WARNING_TYPES: ReadonlySet<CalloutProps['type']> = new Set([
+  'warning',
+  'caution',
+  'danger',
+  'important'
+]);
+
+const capitalize = (type: string): string => type.charAt(0).toUpperCase() + type.slice(1);
+
+/**
+ * Renders Rspress containers (`::: tip` and the like) with Carbon Web Components.
+ *
+ * - `::: details` becomes `cds-accordion`, which opens and closes on its own.
+ * - Every other type becomes `cds-callout-notification` with `kind="info"` or `kind="warning"`.
+ *
+ * The title goes in the `title` slot, not the `title` attribute, so that the browser does
+ * not show it as a tooltip on the whole box.
+ */
+export function Callout({ type, title, children }: CalloutProps): ReactNode {
+  const label = title ?? capitalize(type);
+
+  // Markdown output for llms.txt: keep Rspress's plain structure.
+  if (import.meta.env.SSG_MD) {
+    return (
+      <blockquote>
+        <p>
+          <strong>{label}</strong>
+        </p>
+        {children}
+      </blockquote>
+    );
+  }
+
+  if (type === 'details') {
+    return (
+      <cds-accordion>
+        <cds-accordion-item>
+          <span slot="title">{label}</span>
+          {children}
+        </cds-accordion-item>
+      </cds-accordion>
+    );
+  }
+
+  return (
+    <cds-callout-notification kind={WARNING_TYPES.has(type) ? 'warning' : 'info'}>
+      <span slot="title">{label}</span>
+      {children}
+    </cds-callout-notification>
+  );
+}
+
+export default Callout;

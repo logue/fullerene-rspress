@@ -34,12 +34,19 @@
       "import": "./dist/index.es.js",
       "default": "./dist/index.es.js"
     },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme.es.js",
+      "default": "./dist/theme.es.js"
+    },
     "./style.css": "./dist/style.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist/index.es.js",
     "dist/index.d.ts",
+    "dist/theme.es.js",
+    "dist/theme",
     "dist/style.css",
     "README.md",
     "LICENSE"
@@ -66,9 +73,11 @@
     "skills:update": "npx skills update",
     "prepare": "rs hooks && pnpm run skills:install"
   },
+  "dependencies": {
+    "@carbon/web-components": "^2.68.0"
+  },
   "devDependencies": {
     "@carbon/styles": "^1.120.0",
-    "@carbon/web-components": "^2.68.0",
     "@rsbuild/plugin-sass": "^2.0.1",
     "@rsbuild/plugin-type-check": "^1.6.1",
     "@rsdoctor/agent-cli": "^0.1.2",
@@ -91,7 +100,8 @@
     "typescript": "^7.0.2"
   },
   "peerDependencies": {
-    "@rspress/core": "^2.1.0"
+    "@rspress/core": "^2.1.0",
+    "react": ">=19"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {
