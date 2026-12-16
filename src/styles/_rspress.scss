@@ -6,7 +6,7 @@
   Rspress layer: maps the --cds-* tokens onto the Rspress CSS variables.
   @see https://rspress.rs/ui/vars
 
-  Tokens that are Fullerene's own additions (not Carbon's) use the --fullerene-* prefix,
+  Tokens that are Fullerene's own additions (not Carbon's) use the --c60-* prefix,
   so they never collide with tokens a future Carbon release may add.
 
   The selector is `html:root`, not `:root`: Rspress component styles (Callout, etc.) set
@@ -14,12 +14,12 @@
   `:root` loses to them. The --cds-* tokens switch with dark mode by themselves.
 */
 html:root {
-  --fullerene-font-sans: #{meta.inspect(fonts.$sans)};
-  --fullerene-font-mono: #{meta.inspect(fonts.$mono)};
+  --c60-font-sans: #{meta.inspect(fonts.$sans)};
+  --c60-font-mono: #{meta.inspect(fonts.$mono)};
 
   /* override rspress css variables */
-  --rp-font-family-base: var(--fullerene-font-sans);
-  --rp-font-family-mono: var(--fullerene-font-mono);
+  --rp-font-family-base: var(--c60-font-sans);
+  --rp-font-family-mono: var(--c60-font-mono);
   --rp-radius: 0;
   --rp-radius-small: 0;
   --rp-radius-large: 0;
@@ -150,8 +150,8 @@ html:root {
     $selectors: list.append($selectors, 'html:root:lang(#{$lang})', $separator: comma);
   }
   #{$selectors} {
-    --fullerene-font-sans: #{meta.inspect(fonts.with-cjk(fonts.$sans, $face))};
-    --fullerene-font-mono: #{meta.inspect(fonts.with-cjk(fonts.$mono, $face))};
+    --c60-font-sans: #{meta.inspect(fonts.with-cjk(fonts.$sans, $face))};
+    --c60-font-mono: #{meta.inspect(fonts.with-cjk(fonts.$mono, $face))};
   }
 }
 

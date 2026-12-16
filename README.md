@@ -58,7 +58,7 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
   only downloads the slices for the characters it shows. All Plex fonts are served
   from Carbon's Akamai CDN.
 - The CJK @font-face rules are separate stylesheets, `cjk-ja.css` and `cjk-ko.css`.
-  `pluginFullerene()` copies them into the site under `fullerene/`, and the theme's
+  `pluginFullerene()` copies them into the site under `c60/`, and the theme's
   `Layout` links the one for the page language, so pages in other languages load
   neither. They are also exported as `@c60/rspress/cjk-ja.css` and
   `@c60/rspress/cjk-ko.css` for pages not built with Rspress.
@@ -79,7 +79,7 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
 - `--cds-*` → Rspress `--rp-*` variable mapping (colors, containers, code blocks, Shiki)
 
 Only these Carbon modules are loaded; Carbon's component CSS, grid and reset are not.
-Fullerene's own additions use the `--fullerene-*` prefix.
+Fullerene's own additions use the `--c60-*` prefix.
 
 ## Development
 

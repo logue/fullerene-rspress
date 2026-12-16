@@ -8,7 +8,7 @@
  */
 
 /** Directory, in the site's output, that holds the CJK stylesheets. */
-export const CJK_STYLESHEET_DIR = 'fullerene';
+export const CJK_STYLESHEET_DIR = 'c60';
 
 /** Stylesheet file for each primary language subtag that has a CJK face. */
 export const cjkStylesheets = {

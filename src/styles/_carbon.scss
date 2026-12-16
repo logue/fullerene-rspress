@@ -14,8 +14,8 @@
 @use '@carbon/styles/scss/type' with (
   // The variables carry the page language's CJK face (see _rspress.scss).
   $font-families: (
-    sans: var(--fullerene-font-sans),
-    mono: var(--fullerene-font-mono)
+    sans: var(--c60-font-sans),
+    mono: var(--c60-font-mono)
   )
 );
 @use '@carbon/styles/scss/fonts' as carbon-fonts;
