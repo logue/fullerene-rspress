@@ -25,7 +25,6 @@ declare module 'react' {
       >;
       'cds-tag': CdsElement<{ type?: string; size?: 'sm' | 'md' | 'lg' }>;
       'cds-tile': CdsElement;
-      'cds-code-snippet': CdsElement<{ type?: 'inline' | 'single' | 'multi' }>;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
       'cds-tab': CdsElement<{

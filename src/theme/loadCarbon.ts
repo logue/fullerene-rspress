@@ -25,7 +25,6 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/data-table/table-body.js'),
     import('@carbon/web-components/es/components/data-table/table-row.js'),
     import('@carbon/web-components/es/components/data-table/table-cell.js'),
-    import('@carbon/web-components/es/components/code-snippet/code-snippet.js'),
     import('@carbon/web-components/es/components/button/button.js'),
     import('@carbon/web-components/es/components/tag/tag.js'),
     import('@carbon/web-components/es/components/tile/tile.js'),

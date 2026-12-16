@@ -1,7 +1,6 @@
 import { getCustomMDXComponent as getOriginalMDXComponent } from '@rspress/core/theme-original';
 import {
   type ComponentProps,
-  type ComponentType,
   createContext,
   type ReactElement,
   type ReactNode,
@@ -10,24 +9,6 @@ import {
 
 /** Rspress's own Markdown components, used where Carbon has no tag or must not be used. */
 const original = getOriginalMDXComponent();
-
-/**
- * Whether inline code may become `cds-code-snippet`.
- *
- * Carbon's inline snippet is a button that copies its text. Inside a code block, a link
- * or a heading that would break the surrounding element, so plain `<code>` is kept there.
- */
-const InlineSnippetContext = createContext(true);
-
-const withoutInlineSnippet = <P extends object>(Component: ComponentType<P>) => {
-  const Wrapped = (props: P): ReactElement => (
-    <InlineSnippetContext.Provider value={false}>
-      <Component {...props} />
-    </InlineSnippetContext.Provider>
-  );
-  Wrapped.displayName = `WithoutInlineSnippet(${Component.displayName ?? Component.name})`;
-  return Wrapped;
-};
 
 /** Whether a table row sits in the head or the body. */
 const TableSectionContext = createContext<'head' | 'body'>('body');
@@ -76,15 +57,6 @@ const Td = ({ children, style }: CellProps): ReactElement => (
   <cds-table-cell style={style}>{children}</cds-table-cell>
 );
 
-const OriginalCode = original.code;
-
-const Code = (props: ComponentProps<typeof OriginalCode>): ReactElement =>
-  useContext(InlineSnippetContext) ? (
-    <cds-code-snippet type="inline">{props.children}</cds-code-snippet>
-  ) : (
-    <OriginalCode {...props} />
-  );
-
 const components = {
   ...original,
   ul: Ul,
@@ -95,23 +67,13 @@ const components = {
   tbody: Tbody,
   tr: Tr,
   th: Th,
-  td: Td,
-  code: Code,
-  // Code blocks stay on Shiki; their colours come from Carbon's syntax tokens in CSS.
-  pre: withoutInlineSnippet(original.pre),
-  a: withoutInlineSnippet(original.a),
-  h1: withoutInlineSnippet(original.h1),
-  h2: withoutInlineSnippet(original.h2),
-  h3: withoutInlineSnippet(original.h3),
-  h4: withoutInlineSnippet(original.h4),
-  h5: withoutInlineSnippet(original.h5),
-  h6: withoutInlineSnippet(original.h6)
+  td: Td
 };
 
 /**
  * Markdown elements rendered with Carbon Web Components where Carbon has a tag for them:
- * lists, tables and inline code. Links stay `<a>` (Rspress's `Link`, for client-side
- * navigation), and code blocks stay on Shiki.
+ * lists and tables. Links stay `<a>` (Rspress's `Link`, for client-side navigation),
+ * inline code stays `<code>`, and code blocks stay on Shiki with Carbon's syntax colours.
  *
  * The object is built once, so React sees the same component types on every render.
  */

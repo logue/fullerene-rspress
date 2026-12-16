@@ -81,13 +81,15 @@ export const Sidebar = (): ReactElement => {
         <SideNavHeaderEntries entries={entries} />
         {sidebarData.map((item, index) => {
           if (isDivider(item)) {
-            return <cds-side-nav-divider key={index} />;
+            // A divider at the very top separates nothing.
+            return index === 0 ? undefined : <cds-side-nav-divider key={index} />;
           }
           if (isSectionHeader(item)) {
-            // Carbon's side nav has no section heading, so the text sits under a divider.
+            // Carbon's side nav has no section heading, so the text sits under a divider,
+            // except at the top, where there is nothing above it to divide from.
             return (
               <div key={index}>
-                <cds-side-nav-divider />
+                {index === 0 ? undefined : <cds-side-nav-divider />}
                 <p {...renderInlineMarkdown(item.sectionHeaderText)} />
               </div>
             );

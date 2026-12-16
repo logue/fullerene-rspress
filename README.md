@@ -42,7 +42,6 @@ export * from '@c60/rspress/theme';
 | `Tabs`, `Tab`, `PackageManagerTabs`             | `cds-tabs`, `cds-tab` (Carbon switches the panels)        |
 | Lists                                           | `cds-unordered-list`, `cds-ordered-list`, `cds-list-item` |
 | Tables                                          | `cds-table` and its parts                                 |
-| Inline code                                     | `cds-code-snippet type="inline"`                          |
 
 Carbon's callout has only the info and warning statuses, so the other container types fold
 into those two. Tabs no longer share their selection through `groupId`. Links stay `<a>`,

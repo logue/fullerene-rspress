@@ -270,12 +270,6 @@ cds-tab[selected]:not(:defined) {
   box-shadow: inset 0 -2px 0 var(--cds-border-interactive);
 }
 
-cds-code-snippet[type='inline']:not(:defined) {
-  padding: 0 0.25rem;
-  font-family: var(--fullerene-font-mono);
-  background: var(--cds-layer-01);
-}
-
 cds-header:not(:defined) {
   display: flex;
   align-items: center;
