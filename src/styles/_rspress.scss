@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:meta';
 @use 'fonts';
 
@@ -135,6 +136,23 @@ html:root {
   --shiki-token-link: var(--cds-syntax-link);
   --shiki-token-deleted: var(--cds-syntax-deleted);
   --shiki-token-inserted: var(--cds-syntax-inserted);
+}
+
+/*
+  The CJK face for the page language. Rspress puts the locale on <html lang>, and
+  a face's slices only download when a page uses that face, so a page loads the
+  fonts of its own language only. The variables are set again on the same element,
+  so --rp-font-family-* and Carbon's type styles pick them up.
+*/
+@each $face, $langs in fonts.$cjk {
+  $selectors: ();
+  @each $lang in $langs {
+    $selectors: list.append($selectors, 'html:root:lang(#{$lang})', $separator: comma);
+  }
+  #{$selectors} {
+    --fullerene-font-sans: #{meta.inspect(fonts.with-cjk(fonts.$sans, $face))};
+    --fullerene-font-mono: #{meta.inspect(fonts.with-cjk(fonts.$mono, $face))};
+  }
 }
 
 /* ─── Rspress fixes ─────────────────────────────────────────────────────── */

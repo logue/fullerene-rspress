@@ -1,16 +1,17 @@
+@use 'sass:list';
+
 /*
   Font stacks, shared by the Carbon type styles (_carbon.scss) and the Rspress
   variables (_rspress.scss), so both layers always use the same fonts.
 
-  IBM Plex Sans JP, TC and KR (_cjk.scss) follow each primary family, in that
-  order, so shared Han uses the JP glyphs. Code uses the same CJK faces as body
-  text, so CJK characters keep one width. Twemoji follows for emoji.
+  The base stacks hold no CJK face. A CJK face (_cjk.scss) is added only for a
+  page whose language matches, by the :lang() rules in _rspress.scss, right after
+  Plex Sans or Plex Mono. So a Japanese page never downloads Korean or Chinese
+  slices, and shared Han uses that language's glyphs. Code uses the same CJK face
+  as body text, so CJK characters keep one width. Twemoji follows for emoji.
 */
 $sans: (
   'IBM Plex Sans',
-  'IBM Plex Sans JP',
-  'IBM Plex Sans TC',
-  'IBM Plex Sans KR',
   Twemoji,
   -apple-system,
   BlinkMacSystemFont,
@@ -20,15 +21,26 @@ $sans: (
   sans-serif
 );
 
-$mono: (
-  'IBM Plex Mono',
-  'IBM Plex Sans JP',
-  'IBM Plex Sans TC',
-  'IBM Plex Sans KR',
-  Twemoji,
-  Menlo,
-  Monaco,
-  Consolas,
-  'DejaVu Sans Mono',
-  monospace
+$mono: ('IBM Plex Mono', Twemoji, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', monospace);
+
+// Page language (BCP 47 ranges for :lang()) → CJK face. Simplified Chinese has no
+// Plex face on the CDN, so it keeps the system font.
+$cjk: (
+  'IBM Plex Sans JP': (ja),
+  'IBM Plex Sans KR': (ko),
+  'IBM Plex Sans TC': (
+    zh-Hant,
+    zh-TW,
+    zh-HK,
+    zh-MO
+  )
 );
+
+// `$stack` with `$face` inserted after its first (primary) family.
+@function with-cjk($stack, $face) {
+  $result: (list.nth($stack, 1), $face);
+  @for $i from 2 through list.length($stack) {
+    $result: list.append($result, list.nth($stack, $i), $separator: comma);
+  }
+  @return $result;
+}

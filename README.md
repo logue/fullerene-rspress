@@ -51,10 +51,12 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono) and Twemoji
-- IBM Plex Sans JP, TC and KR for CJK, after Plex Sans and Plex Mono in both font stacks,
-  so CJK in code keeps the same width as in body text. Shared Han characters use the JP
-  glyphs. The faces come from IBM's split packages, so a page only downloads the slices
-  for the characters it shows. All Plex fonts are served from Carbon's Akamai CDN.
+- IBM Plex Sans JP, KR or TC for CJK, chosen by the page language (`<html lang>`):
+  `ja` uses JP, `ko` uses KR, and `zh-Hant`, `zh-TW`, `zh-HK` and `zh-MO` use TC.
+  The face follows Plex Sans and Plex Mono, so CJK in code keeps the same width as
+  in body text. Other languages, Simplified Chinese included, use no CJK face. The
+  faces come from IBM's split packages, so a page only downloads the slices for the
+  characters it shows. All Plex fonts are served from Carbon's Akamai CDN.
 - Carbon type styles and type utility classes
 - `--cds-*` tokens of Carbon's `white` theme, and `g100` under `html.rp-dark`
 - `--cds-*` → Rspress `--rp-*` variable mapping (colors, containers, code blocks, Shiki)
