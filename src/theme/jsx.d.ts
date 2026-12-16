@@ -25,6 +25,20 @@ declare module 'react' {
       >;
       'cds-tag': CdsElement<{ type?: string; size?: 'sm' | 'md' | 'lg' }>;
       'cds-tile': CdsElement;
+      'cds-modal': CdsElement<{ open?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' }>;
+      'cds-modal-header': CdsElement;
+      'cds-modal-heading': CdsElement;
+      'cds-modal-close-button': CdsElement;
+      'cds-modal-body': CdsElement;
+      'cds-search': CdsElement<{
+        size?: 'sm' | 'md' | 'lg';
+        placeholder?: string;
+        'label-text'?: string;
+        'close-button-label-text'?: string;
+        'data-modal-primary-focus'?: string;
+      }>;
+      'cds-contained-list': CdsElement<{ label?: string }>;
+      'cds-contained-list-item': CdsElement;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
       'cds-tab': CdsElement<{

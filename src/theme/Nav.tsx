@@ -13,11 +13,12 @@ import XIcon from '@carbon/icons/es/logo--x/20.js';
 import YoutubeIcon from '@carbon/icons/es/logo--youtube/20.js';
 import SearchIcon from '@carbon/icons/es/search/20.js';
 import { NoSSR, useI18n, useLang, useSite, withBase } from '@rspress/core/runtime';
-import { type NavProps, SearchPanel, SocialLinks } from '@rspress/core/theme-original';
-import { type ReactElement, useState } from 'react';
+import { type NavProps, SocialLinks } from '@rspress/core/theme-original';
+import { type ReactElement, useEffect, useState } from 'react';
 
 import { CarbonIcon, type IconDescriptor } from './CarbonIcon';
 import { OutlineAction, OutlinePanel, useHasOutline } from './Outline';
+import { SearchModal } from './Search';
 import { useHasSidebar } from './Sidebar';
 import { SwitchAppearance } from './SwitchAppearance';
 import { useRouterLinks } from './links';
@@ -78,7 +79,7 @@ const SocialActions = ({ links }: { links: SocialLink[] }): ReactElement => (
  * - Nav entries go in `cds-header-nav`, which Carbon hides on small screens. There the
  *   menu button opens a side nav that lists them.
  * - Search, the light and dark switch and social links are `cds-header-global-action`s.
- *   Search still opens Rspress's own search panel. On doc pages, an outline action
+ *   Search opens a Carbon modal with `cds-search` (see `SearchModal`). On doc pages, an outline action
  *   opens the page outline in Carbon's right panel and shows reading progress. Social links keep `href`, so they stay
  *   real links; Carbon shows no tooltip on a linked action.
  *
@@ -104,6 +105,20 @@ export const Nav = (props: NavProps): ReactElement => {
   const t = useI18n();
   const [searchOpen, setSearchOpen] = useState(false);
   const header = useRouterLinks<HTMLElement>();
+
+  // Ctrl+K or Cmd+K opens and closes search, as in Rspress.
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.code === 'KeyK' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        setSearchOpen(open => !open);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
   const sideNav = useRouterLinks<HTMLElement>();
 
   const title = site.themeConfig.locales.find(locale => locale.lang === lang)?.title ?? site.title;
@@ -155,7 +170,12 @@ export const Nav = (props: NavProps): ReactElement => {
         </cds-side-nav>
       )}
       <NoSSR>
-        <SearchPanel focused={searchOpen} setFocused={setSearchOpen} />
+        <SearchModal
+          open={searchOpen}
+          onClose={() => {
+            setSearchOpen(false);
+          }}
+        />
       </NoSSR>
     </>
   );

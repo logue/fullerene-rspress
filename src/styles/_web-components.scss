@@ -405,3 +405,32 @@ cds-tile:not(:defined) {
   padding: 1rem;
   background: var(--cds-layer-01);
 }
+
+/*
+  Search (SearchModal). The modal stays hidden until Carbon defines it, so its contents
+  never flash on the page. Matches are marked with Carbon's highlight colour.
+*/
+cds-modal:not(:defined) {
+  display: none;
+}
+
+cds-modal-body > cds-search {
+  margin-block-end: spacing.$spacing-05;
+}
+
+cds-contained-list-item > a {
+  display: block;
+  color: var(--cds-text-primary);
+  text-decoration: none;
+}
+
+cds-contained-list-item > a:hover,
+cds-contained-list-item > a:focus-visible {
+  color: var(--cds-link-primary);
+  text-decoration: underline;
+}
+
+cds-contained-list-item mark {
+  color: inherit;
+  background: var(--cds-highlight);
+}
