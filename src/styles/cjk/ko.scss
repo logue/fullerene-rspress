@@ -1,0 +1,20 @@
+/* IBM Plex Sans KR, split by unicode-range. See _common.scss. */
+@use 'sass:list';
+@use 'common';
+@use '@ibm/plex-sans-kr/scss' as kr;
+@use '@ibm/plex-sans-kr/scss/light' as kr-light;
+@use '@ibm/plex-sans-kr/scss/regular' as kr-regular;
+@use '@ibm/plex-sans-kr/scss/semibold' as kr-semibold;
+
+// KR's slices without KR-93, which the CDN doesn't have.
+$-ranges: ();
+@each $range in kr.$unicode-ranges {
+  @if $range != 'KR-93' {
+    $-ranges: list.append($-ranges, $range, $separator: comma);
+  }
+}
+
+// The weights Carbon's type styles use: light, regular and semibold.
+@include kr-light.lightSplit('#{common.$cdn}/IBM-Plex-Sans-KR', $-ranges);
+@include kr-regular.regularSplit('#{common.$cdn}/IBM-Plex-Sans-KR', $-ranges);
+@include kr-semibold.semiboldSplit('#{common.$cdn}/IBM-Plex-Sans-KR', $-ranges);

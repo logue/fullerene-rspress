@@ -164,7 +164,10 @@ define.lib({
       plugins: [pluginSass()],
       source: {
         entry: {
-          style: './src/styles/index.scss'
+          style: './src/styles/index.scss',
+          // CJK faces, one stylesheet per language (see src/theme/cjk.ts).
+          'cjk-ja': './src/styles/cjk/ja.scss',
+          'cjk-ko': './src/styles/cjk/ko.scss'
         }
       },
       output: {

@@ -1,0 +1,11 @@
+/* IBM Plex Sans JP, split by unicode-range. See _common.scss. */
+@use 'common';
+@use '@ibm/plex-sans-jp/scss' as jp;
+@use '@ibm/plex-sans-jp/scss/light' as jp-light;
+@use '@ibm/plex-sans-jp/scss/regular' as jp-regular;
+@use '@ibm/plex-sans-jp/scss/semibold' as jp-semibold;
+
+// The weights Carbon's type styles use: light, regular and semibold.
+@include jp-light.lightSplit('#{common.$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
+@include jp-regular.regularSplit('#{common.$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
+@include jp-semibold.semiboldSplit('#{common.$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);

@@ -2,16 +2,17 @@
   Fullerene — Logue's Rspress theme, a design based on IBM Carbon.
 
   Layers:
-  0. _cjk.scss     — IBM Plex Sans JP, TC and KR, split by unicode-range
   1. _carbon.scss  — Carbon configuration, fonts, type styles and --cds-* tokens
   2. _rspress.scss — --cds-* → Rspress --rp-* variables, plus Rspress fixes
   3. _web-components.scss — layout of the cds-* tags the theme renders, before and after
      they are defined
 
+  The CJK faces are separate stylesheets, one per language (cjk/), linked only on
+  pages in that language.
+
   The emoji font is loaded from a CDN. `@import url(…)` stays a plain CSS import,
   and Sass hoists it to the top of the output.
 */
-@use 'cjk';
 @use 'carbon';
 @use 'rspress';
 @use 'web-components';

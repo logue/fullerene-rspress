@@ -1,0 +1,27 @@
+/*
+  Shared settings for the CJK stylesheets (cjk/ja.scss, cjk/ko.scss).
+
+  Each language is its own stylesheet, dist/cjk-<lang>.css. The plugin copies them
+  into the site, and the theme's Layout links only the one for the page language,
+  so a page in another language never downloads these @font-face rules.
+
+  Each package's split mixins declare one @font-face per slice of the font, with
+  that slice's unicode-range, so a browser only downloads the slices for the
+  characters a page shows. Only the split faces are used: the packages'
+  `complete` faces, and the CDN's own sans-jp*.css and sans-kr*.css, also declare
+  a face with no unicode-range, which would make a browser download a whole font
+  for any character outside every slice, an emoji for one.
+
+  Files come from the Akamai CDN that Carbon uses for Plex Sans and Plex Mono
+  (`$use-akamai-cdn`), laid out as in the @ibm/plex package. The CDN serves the
+  slices of @ibm/plex 6.4.1, the version Carbon depends on, so the JP and KR
+  packages are pinned to 1.1.0, whose slices match it: later JP versions are
+  sliced differently, and the KR-93 slice is newer than the CDN's copy.
+
+  IBM Plex Sans TC has no stylesheet, because the Akamai CDN doesn't serve it.
+  Pages in Traditional Chinese still list 'IBM Plex Sans TC' in their stacks, so a
+  site that declares that family itself (see the README) gets it.
+*/
+
+/// Where the fonts are served from.
+$cdn: 'https://1.www.s81c.com/common/carbon/plex/fonts' !default;

@@ -57,6 +57,11 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
   included, use no CJK face. The faces come from IBM's split packages, so a page
   only downloads the slices for the characters it shows. All Plex fonts are served
   from Carbon's Akamai CDN.
+- The CJK @font-face rules are separate stylesheets, `cjk-ja.css` and `cjk-ko.css`.
+  `pluginFullerene()` copies them into the site under `fullerene/`, and the theme's
+  `Layout` links the one for the page language, so pages in other languages load
+  neither. They are also exported as `@c60/rspress/cjk-ja.css` and
+  `@c60/rspress/cjk-ko.css` for pages not built with Rspress.
 - IBM Plex Sans TC is optional, because the Akamai CDN doesn't serve it. Pages whose
   language is `zh-Hant`, `zh-TW`, `zh-HK` or `zh-MO` already list it after Plex Sans
   and Plex Mono, so declaring the family in your own site is enough. For example,

@@ -40,6 +40,8 @@
       "default": "./dist/theme.es.js"
     },
     "./style.css": "./dist/style.css",
+    "./cjk-ja.css": "./dist/cjk-ja.css",
+    "./cjk-ko.css": "./dist/cjk-ko.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -48,6 +50,7 @@
     "dist/theme.es.js",
     "dist/theme",
     "dist/style.css",
+    "dist/cjk-*.css",
     "README.md",
     "LICENSE"
   ],
