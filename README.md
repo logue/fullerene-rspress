@@ -51,10 +51,10 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono) and Twemoji
-- IBM Plex Sans JP, KR, TC and SC for CJK, declared under the `IBM Plex Sans` family so
-  that Carbon's components use them too. Code uses the same CJK faces, so CJK characters
-  keep the same width. Shared Han characters use the JP glyphs. The fonts are served from
-  jsDelivr; `scripts/generate-cjk-fonts.mjs` regenerates `src/styles/_cjk.scss`.
+- IBM Plex Sans JP, TC and KR for CJK, after Plex Sans and Plex Mono in both font stacks,
+  so CJK in code keeps the same width as in body text. Shared Han characters use the JP
+  glyphs. The faces come from IBM's split packages, so a page only downloads the slices
+  for the characters it shows. All Plex fonts are served from Carbon's Akamai CDN.
 - Carbon type styles and type utility classes
 - `--cds-*` tokens of Carbon's `white` theme, and `g100` under `html.rp-dark`
 - `--cds-*` → Rspress `--rp-*` variable mapping (colors, containers, code blocks, Shiki)

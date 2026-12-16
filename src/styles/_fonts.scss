@@ -2,14 +2,15 @@
   Font stacks, shared by the Carbon type styles (_carbon.scss) and the Rspress
   variables (_rspress.scss), so both layers always use the same fonts.
 
-  CJK comes from IBM Plex Sans JP, KR, TC and SC, declared under the
-  'IBM Plex Sans' family in _cjk.scss, so Carbon's own components get them too.
-  The mono stack puts 'IBM Plex Sans' right after 'IBM Plex Mono', so CJK in
-  code uses the same faces and keeps the same width as in body text.
-  Twemoji follows for emoji.
+  IBM Plex Sans JP, TC and KR (_cjk.scss) follow each primary family, in that
+  order, so shared Han uses the JP glyphs. Code uses the same CJK faces as body
+  text, so CJK characters keep one width. Twemoji follows for emoji.
 */
 $sans: (
   'IBM Plex Sans',
+  'IBM Plex Sans JP',
+  'IBM Plex Sans TC',
+  'IBM Plex Sans KR',
   Twemoji,
   -apple-system,
   BlinkMacSystemFont,
@@ -21,7 +22,9 @@ $sans: (
 
 $mono: (
   'IBM Plex Mono',
-  'IBM Plex Sans',
+  'IBM Plex Sans JP',
+  'IBM Plex Sans TC',
+  'IBM Plex Sans KR',
   Twemoji,
   Menlo,
   Monaco,

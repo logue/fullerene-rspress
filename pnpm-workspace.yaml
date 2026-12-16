@@ -20,6 +20,9 @@ allowBuilds:
   '@ibm/plex-sans-arabic': false
   '@ibm/plex-sans-devanagari': false
   '@ibm/plex-sans-hebrew': false
+  '@ibm/plex-sans-jp': false
+  '@ibm/plex-sans-kr': false
+  '@ibm/plex-sans-tc': false
   '@ibm/plex-sans-thai': false
   '@ibm/plex-sans-thai-looped': false
   '@ibm/plex-serif': false
