@@ -25,7 +25,23 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/data-table/table-body.js'),
     import('@carbon/web-components/es/components/data-table/table-row.js'),
     import('@carbon/web-components/es/components/data-table/table-cell.js'),
-    import('@carbon/web-components/es/components/code-snippet/code-snippet.js')
+    import('@carbon/web-components/es/components/code-snippet/code-snippet.js'),
+    import('@carbon/web-components/es/components/tile/clickable-tile.js'),
+    import('@carbon/web-components/es/components/ui-shell/header.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-name.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-nav.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-nav-item.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-menu.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-menu-item.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-menu-button.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-global-action.js'),
+    import('@carbon/web-components/es/components/ui-shell/header-side-nav-items.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav-items.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav-link.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav-menu.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav-menu-item.js'),
+    import('@carbon/web-components/es/components/ui-shell/side-nav-divider.js')
   ]);
   return loading;
 };

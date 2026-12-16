@@ -23,6 +23,12 @@ html:root {
   --rp-radius-small: 0;
   --rp-radius-large: 0;
 
+  /* layout: Carbon's UI shell sizes (header 3rem, side nav 16rem, pinned to the left) */
+  --rp-nav-height: 3rem;
+  --rp-sidebar-width: 16rem;
+  --rp-sidebar-padding: 0;
+  --rp-sidebar-margin-left: 0px;
+
   /* base-vars */
   --rp-c-bg: var(--cds-background);
   --rp-c-bg-soft: var(--cds-layer-01);

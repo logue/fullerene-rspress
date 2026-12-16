@@ -193,6 +193,10 @@ snapshots:
 	"projects": {
 		".": {
 			"dependencies": {
+				"@carbon/icons": {
+					"specifier": "^11.92.0",
+					"version": "11.92.0",
+				},
 				"@carbon/web-components": {
 					"specifier": "^2.68.0",
 					"version": "2.68.0",

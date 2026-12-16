@@ -36,6 +36,79 @@ cds-tabs ~ [role='tabpanel'] {
   padding-block: 1rem;
 }
 
+/* ─── UI shell: header, side nav, previous and next pages ─────────────────── */
+
+/*
+  Carbon fixes the header to the top. Rspress expects its nav to take up room in the
+  page, so the header sticks instead: it looks the same and pushes the page down.
+*/
+cds-header {
+  position: sticky;
+  inset-block-start: var(--rp-banner-height, 0px);
+}
+
+/* The header's actions sit at its right end, as in Carbon's UI shell. */
+cds-header > div:last-of-type {
+  display: flex;
+  flex: 1 1 0%;
+  justify-content: flex-end;
+  block-size: 100%;
+}
+
+/* Only the icon for the theme in effect shows in the light and dark switch. */
+html:not(.rp-dark) cds-header-global-action > svg[data-appearance='dark'],
+html.rp-dark cds-header-global-action > svg[data-appearance='light'] {
+  display: none;
+}
+
+/*
+  Carbon shows its side nav from 66rem, Rspress its sidebar column from 1280px. In
+  between, the page leaves the side nav's width free.
+*/
+@media (width >= 66rem) and (width < 1280px) {
+  div:has(> aside > cds-side-nav) {
+    padding-inline-start: 16rem;
+  }
+}
+
+/*
+  The header's menu button opens Carbon's side nav, so Rspress's own sidebar button in
+  the bar above the page would open an empty column. It is hidden; the outline button
+  beside it stays.
+*/
+div:has(+ div > aside > cds-side-nav) > div > button:first-child {
+  visibility: hidden;
+}
+
+cds-side-nav-items > div > p {
+  padding: 1rem 1rem 0.5rem;
+  margin: 0;
+  color: var(--cds-text-secondary);
+  font-size: 0.75rem;
+}
+
+/* Previous and next pages: two tiles side by side. */
+nav:has(> cds-clickable-tile) {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: 2rem;
+}
+
+nav > cds-clickable-tile[rel='next'] {
+  grid-column: 2;
+  text-align: end;
+}
+
+cds-clickable-tile > p {
+  margin: 0;
+}
+
+cds-clickable-tile > p:first-child {
+  color: var(--cds-text-secondary);
+  font-size: 0.75rem;
+}
+
 /* ─── Before the components are defined ─────────────────────────────────── */
 cds-unordered-list:not(:defined) {
   padding-inline-start: 1.5rem;
@@ -127,5 +200,27 @@ cds-tab[selected]:not(:defined) {
 cds-code-snippet[type='inline']:not(:defined) {
   padding: 0 0.25rem;
   font-family: var(--fullerene-font-mono);
+  background: var(--cds-layer-01);
+}
+
+cds-header:not(:defined) {
+  display: flex;
+  align-items: center;
+  block-size: 3rem;
+  padding-inline: 1rem;
+  gap: 1rem;
+  background: var(--cds-background);
+  border-block-end: 1px solid var(--cds-border-subtle);
+}
+
+cds-header:not(:defined) cds-header-nav,
+cds-header:not(:defined) cds-header-menu-button,
+cds-side-nav:not(:defined) {
+  display: none;
+}
+
+cds-clickable-tile:not(:defined) {
+  display: block;
+  padding: 1rem;
   background: var(--cds-layer-01);
 }

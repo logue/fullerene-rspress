@@ -4,6 +4,8 @@
  */
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 
+type LinkAttributes = { href?: string; hrefLang?: string; target?: string; rel?: string };
+
 type CdsElement<Extra = object> = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> &
   Extra;
 
@@ -14,6 +16,7 @@ declare module 'react' {
       'cds-accordion': CdsElement;
       'cds-accordion-item': CdsElement<{ open?: boolean }>;
       'cds-callout-notification': CdsElement<{ kind?: 'info' | 'warning' }>;
+      'cds-clickable-tile': CdsElement<LinkAttributes>;
       'cds-code-snippet': CdsElement<{ type?: 'inline' | 'single' | 'multi' }>;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
@@ -32,6 +35,34 @@ declare module 'react' {
       'cds-table-row': CdsElement;
       'cds-tabs': CdsElement<{ value?: string }>;
       'cds-unordered-list': CdsElement;
+      'cds-header': CdsElement;
+      'cds-header-global-action': CdsElement<
+        LinkAttributes & { 'tooltip-text'?: string; active?: boolean }
+      >;
+      'cds-header-menu': CdsElement<{
+        'trigger-content'?: string;
+        'menu-label'?: string;
+        'is-active'?: boolean;
+      }>;
+      'cds-header-menu-button': CdsElement<{
+        'button-label-active'?: string;
+        'button-label-inactive'?: string;
+      }>;
+      'cds-header-menu-item': CdsElement<LinkAttributes & { 'is-active'?: boolean }>;
+      'cds-header-name': CdsElement<{ href?: string; prefix?: string }>;
+      'cds-header-nav': CdsElement<{ 'menu-bar-label'?: string }>;
+      'cds-header-nav-item': CdsElement<LinkAttributes & { 'is-active'?: boolean }>;
+      'cds-header-side-nav-items': CdsElement;
+      'cds-side-nav': CdsElement<{
+        'collapse-mode'?: 'fixed' | 'rail' | 'responsive';
+        'is-not-persistent'?: string;
+        expanded?: boolean;
+      }>;
+      'cds-side-nav-divider': CdsElement;
+      'cds-side-nav-items': CdsElement;
+      'cds-side-nav-link': CdsElement<LinkAttributes & { active?: boolean }>;
+      'cds-side-nav-menu': CdsElement<{ active?: boolean; expanded?: boolean }>;
+      'cds-side-nav-menu-item': CdsElement<LinkAttributes & { active?: boolean }>;
     }
   }
 }

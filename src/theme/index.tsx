@@ -17,4 +17,8 @@ export * from '@rspress/core/theme-original';
 export { Callout } from './Callout';
 export { Layout } from './Layout';
 export { getCustomMDXComponent } from './mdx';
+export { Nav } from './Nav';
+export { PrevNextPage } from './PreviousNextPage';
+export { Sidebar } from './Sidebar';
+export { SwitchAppearance } from './SwitchAppearance';
 export { Tab, Tabs } from './Tabs';
