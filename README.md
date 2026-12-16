@@ -51,12 +51,24 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono) and Twemoji
-- IBM Plex Sans JP, KR or TC for CJK, chosen by the page language (`<html lang>`):
-  `ja` uses JP, `ko` uses KR, and `zh-Hant`, `zh-TW`, `zh-HK` and `zh-MO` use TC.
-  The face follows Plex Sans and Plex Mono, so CJK in code keeps the same width as
-  in body text. Other languages, Simplified Chinese included, use no CJK face. The
-  faces come from IBM's split packages, so a page only downloads the slices for the
-  characters it shows. All Plex fonts are served from Carbon's Akamai CDN.
+- IBM Plex Sans JP or KR for CJK, chosen by the page language (`<html lang>`):
+  `ja` uses JP and `ko` uses KR. The face follows Plex Sans and Plex Mono, so CJK in
+  code keeps the same width as in body text. Other languages, Simplified Chinese
+  included, use no CJK face. The faces come from IBM's split packages, so a page
+  only downloads the slices for the characters it shows. All Plex fonts are served
+  from Carbon's Akamai CDN.
+- IBM Plex Sans TC is optional, because the Akamai CDN doesn't serve it. Pages whose
+  language is `zh-Hant`, `zh-TW`, `zh-HK` or `zh-MO` already list it after Plex Sans
+  and Plex Mono, so declaring the family in your own site is enough. For example,
+  install `@ibm/plex-sans-tc` and add its split faces to a stylesheet of your site:
+
+  ```scss
+  @use '@ibm/plex-sans-tc/scss' as tc;
+  @use '@ibm/plex-sans-tc/scss/regular' as tc-regular;
+
+  @include tc-regular.regularSplit('<where you host the font files>', tc.$unicode-ranges);
+  ```
+
 - Carbon type styles and type utility classes
 - `--cds-*` tokens of Carbon's `white` theme, and `g100` under `html.rp-dark`
 - `--cds-*` → Rspress `--rp-*` variable mapping (colors, containers, code blocks, Shiki)

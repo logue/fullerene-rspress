@@ -209,10 +209,6 @@ snapshots:
 				},
 				"@ibm/plex-sans-jp": "1.1.0",
 				"@ibm/plex-sans-kr": "1.1.0",
-				"@ibm/plex-sans-tc": {
-					"specifier": "^1.1.1",
-					"version": "1.1.1",
-				},
 				"@rsbuild/plugin-sass": {
 					"specifier": "^2.0.1",
 					"version": "2.0.1",
@@ -655,13 +651,6 @@ snapshots:
 
 		"@ibm/plex-sans-kr@1.1.0": {
 			"integrity": "sha512-oGwlBC7BYvcvOvs7d8SoumXJwNO3rjbplteyeYI7zgQmEWI+4qLdRhI/zBUO4Ioo55YymSMiMtRPqAAPZBrJqA==",
-			"dependencies": {
-				"@ibm/telemetry-js": "1.12.0",
-			},
-		},
-
-		"@ibm/plex-sans-tc@1.1.1": {
-			"integrity": "sha512-pM4DfRkKL4Vqrew/GDrqfXe1sqAcLuYR49Xks0yCAVQHhoMna0yJ5sV3KfC542h455oAK3XrH9CtSd0sfq+u9Q==",
 			"dependencies": {
 				"@ibm/telemetry-js": "1.12.0",
 			},

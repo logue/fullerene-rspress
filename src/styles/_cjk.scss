@@ -1,5 +1,5 @@
 /*
-  IBM Plex Sans JP, TC and KR for CJK text, from IBM's own packages.
+  IBM Plex Sans JP and KR for CJK text, from IBM's own packages.
 
   Each package's split mixins declare one @font-face per slice of the font,
   with that slice's unicode-range, so a browser only downloads the slices for
@@ -7,9 +7,13 @@
   `complete` faces have no unicode-range, and would make a browser download a
   whole font for a character outside every slice.
 
-  The faces keep their own family names. The font stacks in _fonts.scss list
-  them after Plex Sans and Plex Mono, in the order JP, TC, KR, so shared Han
-  uses the JP glyphs.
+  The faces keep their own family names. The :lang() rules in _rspress.scss put
+  the page language's face after Plex Sans and Plex Mono.
+
+  IBM Plex Sans TC is not declared here, because the Akamai CDN doesn't serve it.
+  Pages in Traditional Chinese still list 'IBM Plex Sans TC' in their stacks, so a
+  site that declares that family itself (see the README) gets it; otherwise they
+  fall back to the system font.
 
   Files come from the Akamai CDN that Carbon uses for Plex Sans and Plex Mono
   (`$use-akamai-cdn`), laid out as in the @ibm/plex package. The CDN serves the
@@ -26,10 +30,6 @@
 @use '@ibm/plex-sans-kr/scss/light' as kr-light;
 @use '@ibm/plex-sans-kr/scss/regular' as kr-regular;
 @use '@ibm/plex-sans-kr/scss/semibold' as kr-semibold;
-@use '@ibm/plex-sans-tc/scss' as tc;
-@use '@ibm/plex-sans-tc/scss/light' as tc-light;
-@use '@ibm/plex-sans-tc/scss/regular' as tc-regular;
-@use '@ibm/plex-sans-tc/scss/semibold' as tc-semibold;
 
 /// Where the fonts are served from.
 $cdn: 'https://1.www.s81c.com/common/carbon/plex/fonts' !default;
@@ -46,9 +46,6 @@ $-kr-ranges: ();
 @include jp-light.lightSplit('#{$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
 @include jp-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
 @include jp-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-JP', jp.$unicode-ranges);
-@include tc-light.lightSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
-@include tc-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
-@include tc-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-TC', tc.$unicode-ranges);
 @include kr-light.lightSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);
 @include kr-regular.regularSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);
 @include kr-semibold.semiboldSplit('#{$cdn}/IBM-Plex-Sans-KR', $-kr-ranges);

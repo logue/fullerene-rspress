@@ -81,7 +81,6 @@
     "@carbon/styles": "^1.120.0",
     "@ibm/plex-sans-jp": "1.1.0",
     "@ibm/plex-sans-kr": "1.1.0",
-    "@ibm/plex-sans-tc": "^1.1.1",
     "@rsbuild/plugin-sass": "^2.0.1",
     "@rsbuild/plugin-type-check": "^1.6.1",
     "@rsdoctor/agent-cli": "^0.1.2",
