@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@c60/rspress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Fullerene: Logue's Rspress theme, a design based on IBM Carbon.",
   "keywords": [
@@ -10,14 +10,24 @@
     "theme",
     "carbon"
   ],
-  "homepage": "https://github.com/logue/fullerene",
+  "homepage": "https://github.com/logue/fullerene-rspress",
   "bugs": {
-    "url": "https://github.com/logue/fullerene/issues"
+    "url": "https://github.com/logue/fullerene-rspress/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:logue/fullerene.git"
+    "url": "git@github.com:logue/fullerene-rspress.git"
   },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/logue"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/logue"
+    }
+  ],
   "license": "MIT",
   "author": {
     "name": "Logue",
@@ -106,7 +116,7 @@
     "typescript": "^7.1.2"
   },
   "peerDependencies": {
-    "@rspress/core": "^2.1.0",
+    "@rspress/core": "^2.2.0",
     "react": ">=19"
   },
   "packageManager": "pnpm@12.30.1",
