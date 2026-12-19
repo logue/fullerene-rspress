@@ -1,11 +1,18 @@
+import CopyLinkIcon from '@carbon/icons/es/copy--link/16.js';
+import MarkdownIcon from '@carbon/icons/es/markdown/16.js';
 import { useI18n, useLang, useSite } from '@rspress/core/runtime';
 import {
   copyToClipboard,
+  IconAnthropic,
+  IconOpenAI,
   type LlmsContainerProps,
   type LlmsViewOptionsItem,
+  SvgWrapper,
   useMdUrl
 } from '@rspress/core/theme-original';
-import { type ReactElement, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+
+import { CarbonIcon } from './CarbonIcon';
 
 const DEFAULT_OPTIONS: LlmsViewOptionsItem[] = [
   'markdownLink',
@@ -41,7 +48,7 @@ const fetchMarkdown = async (url: string): Promise<string> => {
   return content;
 };
 
-type MenuItem = { title: string; href?: string; onClick?: () => void };
+type MenuItem = { title: string; href?: string; onClick?: () => void; icon?: ReactNode };
 
 /**
  * The Markdown actions under a page title, as one Carbon combo button: the button copies
@@ -72,15 +79,23 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
     const builtin: Record<string, MenuItem> = {
       markdownLink: {
         title: t('copyMarkdownLinkText'),
-        onClick: () => void copyToClipboard(markdownUrl)
+        onClick: () => void copyToClipboard(markdownUrl),
+        icon: <CarbonIcon icon={CopyLinkIcon} />
       },
-      viewMarkdown: { title: t('viewMarkdownText'), href: pathname },
+      viewMarkdown: {
+        title: t('viewMarkdownText'),
+        href: pathname,
+        icon: <CarbonIcon icon={MarkdownIcon} />
+      },
+      // Carbon has no logos for these services, so they keep Rspress's icons.
       chatgpt: {
         title: t('openInText', { name: 'ChatGPT' }),
+        icon: <SvgWrapper icon={IconOpenAI} />,
         href: `https://chatgpt.com/?${new URLSearchParams({ hints: 'search', q }).toString()}`
       },
       claude: {
         title: t('openInText', { name: 'Claude' }),
+        icon: <SvgWrapper icon={IconAnthropic} />,
         href: `https://claude.ai/new?${new URLSearchParams({ q }).toString()}`
       }
     };
@@ -89,7 +104,9 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
         const found = builtin[option] as MenuItem | undefined;
         return found ? [found] : [];
       }
-      return [option];
+      // A site's own item may give its icon as an SVG string or a path, as Rspress allows.
+      const { icon } = option;
+      return [{ ...option, icon: typeof icon === 'string' ? <SvgWrapper icon={icon} /> : icon }];
     });
   }, [options, pathname, t]);
 
@@ -156,7 +173,9 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
         >
           <cds-menu>
             {items.map((item, index) => (
-              <cds-menu-item key={item.title} label={item.title} data-index={index} />
+              <cds-menu-item key={item.title} label={item.title} data-index={index}>
+                {item.icon ? <span slot="render-icon">{item.icon}</span> : undefined}
+              </cds-menu-item>
             ))}
           </cds-menu>
         </cds-combo-button>

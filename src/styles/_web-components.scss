@@ -82,6 +82,17 @@ figure:has(> cds-code-snippet) {
   }
 }
 
+/* Menu item icons: Carbon's 16px icons and Rspress's logos at the same size. */
+cds-menu-item > [slot='render-icon'] {
+  display: inline-flex;
+
+  > svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    fill: currentcolor;
+  }
+}
+
 /* The Markdown actions under the page title. */
 h1 + .rp-not-doc:has(> cds-combo-button, > cds-button) {
   margin-block: 0.5rem 1.5rem;
