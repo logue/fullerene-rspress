@@ -117,7 +117,8 @@ const SearchResults = ({ query }: { query: string }): ReactNode => {
           transformed,
           matches.filter(group => isDefaultResult(group))
         );
-        for (const group of extra ?? []) {
+        const extraGroups = extra ?? [];
+        for (const group of extraGroups) {
           matches.push({ renderType: 'custom', ...group } as unknown as MatchResult[number]);
         }
         await searchHooks.afterSearch?.(transformed, matches);

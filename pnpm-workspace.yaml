@@ -36,10 +36,6 @@ overrides:
 #  enabled: true
 
 # Agent skills
-skills:
-  dirs:
-    - .agents
-
 permissions:
   '@carbon/icon-helpers':
     build: true
