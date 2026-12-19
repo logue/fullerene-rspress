@@ -262,7 +262,7 @@ define.doc({
     {
       lang: 'en',
       label: 'English',
-      title: 'Fullerene',
+      title: 'Fullerene for Rspress',
       description: "Logue's Rspress theme, a design based on IBM Carbon"
     }
   ],
