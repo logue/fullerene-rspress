@@ -73,7 +73,7 @@ const components = {
 /**
  * Markdown elements rendered with Carbon Web Components where Carbon has a tag for them:
  * lists and tables. Links stay `<a>` (Rspress's `Link`, for client-side navigation),
- * inline code stays `<code>`, and code blocks stay on Shiki with Carbon's syntax colours.
+ * inline code stays `<code>`. Code blocks are `cds-code-snippet` (see `CodeBlock`).
  *
  * The object is built once, so React sees the same component types on every render.
  */

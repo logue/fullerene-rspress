@@ -15,8 +15,10 @@
 export * from '@rspress/core/theme-original';
 
 export { Callout } from './Callout';
+export { CodeBlock } from './CodeBlock';
 export { HomeBackground, HomeFeature, HomeFooter, HomeHero } from './Home';
 export { Layout } from './Layout';
+export { LlmsContainer } from './Llms';
 export { getCustomMDXComponent } from './mdx';
 export { Nav } from './Nav';
 export { Outline } from './Outline';

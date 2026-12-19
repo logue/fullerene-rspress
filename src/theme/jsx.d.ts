@@ -21,8 +21,21 @@ declare module 'react' {
         LinkAttributes & {
           kind?: 'primary' | 'secondary' | 'tertiary' | 'ghost';
           size?: 'sm' | 'md' | 'lg';
+          disabled?: boolean;
         }
       >;
+      'cds-code-snippet': CdsElement<{
+        type?: 'single' | 'multi' | 'inline';
+        'copy-text'?: string;
+      }>;
+      'cds-combo-button': CdsElement<{
+        label?: string;
+        size?: 'sm' | 'md' | 'lg';
+        'menu-alignment'?: string;
+        disabled?: boolean;
+      }>;
+      'cds-menu': CdsElement;
+      'cds-menu-item': CdsElement<{ label?: string }>;
       'cds-tag': CdsElement<{ type?: string; size?: 'sm' | 'md' | 'lg' }>;
       'cds-tile': CdsElement;
       'cds-modal': CdsElement<{ open?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg' }>;

@@ -31,6 +31,7 @@ cds-accordion-item {
 /* Block-level components get the spacing of a paragraph. */
 cds-callout-notification,
 cds-accordion,
+cds-code-snippet,
 cds-table,
 cds-unordered-list,
 cds-ordered-list {
@@ -53,6 +54,37 @@ cds-tabs {
 cds-tabs + [role='tabpanel'],
 cds-tabs ~ [role='tabpanel'] {
   padding-block: 1rem;
+}
+
+/* ─── Code blocks and the Markdown actions ──────────────────────────────── */
+
+/*
+  Shiki's lines are slotted into the snippet, so they take the theme's mono stack, with
+  the CJK face of the page language, in place of the snippet's bare IBM Plex Mono.
+*/
+cds-code-snippet > * {
+  font-family: var(--c60-font-mono);
+}
+
+/* A titled code block: the title is the snippet's caption. */
+figure:has(> cds-code-snippet) {
+  margin-block: 1rem;
+
+  > figcaption {
+    padding-block-end: 0.5rem;
+    color: var(--cds-text-secondary);
+    font-family: var(--c60-font-mono);
+    font-size: 0.75rem;
+  }
+
+  > cds-code-snippet {
+    margin-block: 0;
+  }
+}
+
+/* The Markdown actions under the page title. */
+h1 + .rp-not-doc:has(> cds-combo-button, > cds-button) {
+  margin-block: 0.5rem 1.5rem;
 }
 
 /* ─── UI shell: header, side nav, previous and next pages ─────────────────── */
@@ -183,6 +215,14 @@ cds-clickable-tile > p:first-child {
 }
 
 /* ─── Before the components are defined ─────────────────────────────────── */
+cds-code-snippet:not(:defined) {
+  display: block;
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--cds-layer-01);
+  white-space: pre;
+}
+
 cds-unordered-list:not(:defined) {
   padding-inline-start: 1.5rem;
   list-style-type: disc;
