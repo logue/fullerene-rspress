@@ -1,13 +1,18 @@
 # @c60/rspress
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-%230074c1.svg)](http://www.typescriptlang.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-12-pink.svg)](https://pnpm.io/)
-[![Rstack](https://img.shields.io/badge/rstack-0.9-orange.svg)](https://rstack.rs/)
+[![npm version](https://img.shields.io/npm/v/@c60/rspress.svg)](https://www.npmjs.com/package/@c60/rspress)
+[![NPM Downloads](https://img.shields.io/npm/dm/@c60/rspress.svg?style=flat)](https://www.npmjs.com/package/@c60/rspress)
+[![jsdelivr CDN](https://data.jsdelivr.com/v1/package/npm/@c60/rspress/badge)](https://www.jsdelivr.com/package/npm/@c60/rspress)
+[![Open in Gitpod](https://shields.io/badge/Open%20in-Gitpod-green?logo=Gitpod)](https://gitpod.io/#https://github.com/logue/@c60/rspress)
+[![X Follow](https://img.shields.io/twitter/follow/logue256?style=plastic)](https://x.com/logue256)
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/logue?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/logue)
 
 Fullerene is Logue's theme for [Rspress](https://rspress.rs/): a design based on [IBM Carbon](https://carbondesignsystem.com/).
 This is not an official Carbon theme.
 
 The name comes from buckminsterfullerene (C60): a molecule made of carbon, with a structure of its own. It is named after Buckminster Fuller, the designer of the geodesic dome.
+
+Demo: <https://logue.dev/fullerene-rspress/>
 
 ## Usage
 
