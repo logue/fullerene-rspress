@@ -14,6 +14,7 @@
  */
 export * from '@rspress/core/theme-original';
 
+export { Badge } from './Badge';
 export { Callout } from './Callout';
 export { CodeBlock } from './CodeBlock';
 export { HomeBackground, HomeFeature, HomeFooter, HomeHero } from './Home';

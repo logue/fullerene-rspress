@@ -50,6 +50,33 @@ cds-tabs {
   margin-block-start: 1rem;
 }
 
+/*
+  Rspress's package manager and CDN tabs label each tab with an icon and a name, laid
+  out with inline styles (a 15px font, margins). The label keeps the tab's own type
+  and gets Carbon's 16px icon and spacing.
+*/
+cds-tab > :is(span, div):has(> svg) {
+  display: inline-flex !important;
+  gap: 0.5rem;
+  align-items: center !important;
+  font-size: inherit !important;
+
+  > svg {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  > span {
+    margin: 0 !important;
+  }
+}
+
+/* An inline badge (`cds-tag`) beside a heading or text keeps the line's height. */
+:is(h1, h2, h3, h4, h5, h6, p, li) > cds-tag {
+  vertical-align: middle;
+}
+
 /* Tab panels: Carbon toggles `hidden`; the panel sits under the tab list. */
 cds-tabs + [role='tabpanel'],
 cds-tabs ~ [role='tabpanel'] {

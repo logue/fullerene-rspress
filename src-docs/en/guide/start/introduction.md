@@ -8,7 +8,7 @@ Fullerene is Logue's theme for [Rspress](https://rspress.rs/), a design based on
 
 ## What the theme contains
 
-- IBM Plex fonts (Sans, Mono, Sans JP, Sans SC) and Twemoji for emoji.
+- [IBM Plex](https://www.ibm.com/plex/) fonts (Sans, Mono, Sans JP, Sans SC) and [Twemoji](https://github.com/jdecked/twemoji) for emoji.
 - Carbon type styles and type utility classes such as `cds--type-body-01`.
 - The `--cds-*` tokens of Carbon's `white` theme, and of the `g100` theme when Rspress is in dark mode (`html.rp-dark`).
 - A mapping from these tokens to the Rspress CSS variables (`--rp-*`): colors, containers such as `:::tip`, code blocks, and Shiki syntax colors.

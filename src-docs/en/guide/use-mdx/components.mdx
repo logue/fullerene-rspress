@@ -49,3 +49,20 @@ console.log('bar');
 </Tab>
 
 </Tabs>
+
+### Badge
+
+Rendered as Carbon's tag.
+
+import { Badge, CdnTabs, PackageManagerTabs } from '@rspress/core/theme';
+
+<Badge text="tip" /> <Badge type="info" text="info" /> <Badge type="warning" text="warning" />
+<Badge type="danger" text="danger" /> <Badge type="info" text="outline" outline />
+
+### Package manager tabs
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+### CDN tabs
+
+<CdnTabs package="@c60/rspress" files={['dist/style.css']} />
