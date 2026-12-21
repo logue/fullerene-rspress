@@ -1,4 +1,24 @@
-import type { ReactNode } from 'react';
+import {
+  createContext,
+  type ComponentProps,
+  type ComponentType,
+  type ReactElement,
+  type ReactNode,
+  useContext
+} from 'react';
+
+export const CalloutContext = createContext(false);
+
+type CalloutParagraphProps = ComponentProps<'p'> & {
+  original: ComponentType<ComponentProps<'p'>>;
+};
+
+export function CalloutParagraph({
+  original: OriginalParagraph,
+  ...props
+}: CalloutParagraphProps): ReactElement {
+  return useContext(CalloutContext) ? <div {...props} /> : <OriginalParagraph {...props} />;
+}
 
 /** Container types that Rspress's `:::` syntax produces. */
 export interface CalloutProps {
@@ -11,7 +31,7 @@ export interface CalloutProps {
  * Carbon's callout has only the informational and warning statuses, so every container
  * maps to one of the two.
  *
- * @see {@link https://carbondesignsystem.com/components/notification/usage/#callout | Carbon: Callout}
+ * @see {@link https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines#callout | Carbon: Callout}
  */
 const WARNING_TYPES: ReadonlySet<CalloutProps['type']> = new Set([
   'warning',
@@ -51,7 +71,7 @@ export function Callout({ type, title, children }: CalloutProps): ReactNode {
       <cds-accordion>
         <cds-accordion-item>
           <span slot="title">{label}</span>
-          {children}
+          <CalloutContext.Provider value>{children}</CalloutContext.Provider>
         </cds-accordion-item>
       </cds-accordion>
     );
@@ -60,7 +80,7 @@ export function Callout({ type, title, children }: CalloutProps): ReactNode {
   return (
     <cds-callout-notification kind={WARNING_TYPES.has(type) ? 'warning' : 'info'}>
       <span slot="title">{label}</span>
-      {children}
+      <CalloutContext.Provider value>{children}</CalloutContext.Provider>
     </cds-callout-notification>
   );
 }

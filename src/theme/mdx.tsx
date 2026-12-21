@@ -7,13 +7,20 @@ import {
   useContext
 } from 'react';
 
+import { CalloutParagraph } from './Callout';
+
 /** Rspress's own Markdown components, used where Carbon has no tag or must not be used. */
 const original = getOriginalMDXComponent();
+const OriginalParagraph = original.p;
 
 /** Whether a table row sits in the head or the body. */
 const TableSectionContext = createContext<'head' | 'body'>('body');
 
 type ChildrenOnly = { children?: ReactNode };
+
+const Paragraph = (props: ComponentProps<'p'>): ReactElement => (
+  <CalloutParagraph original={OriginalParagraph} {...props} />
+);
 
 const Ul = ({ children }: ChildrenOnly): ReactElement => (
   <cds-unordered-list>{children}</cds-unordered-list>
@@ -59,6 +66,7 @@ const Td = ({ children, style }: CellProps): ReactElement => (
 
 const components = {
   ...original,
+  p: Paragraph,
   ul: Ul,
   ol: Ol,
   li: Li,

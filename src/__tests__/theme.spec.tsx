@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'rstack/test';
 
+import { createElement, type ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Callout } from '@/theme/Callout';
+import { Callout, CalloutParagraph } from '@/theme/Callout';
 import { Tab, Tabs } from '@/theme/Tabs';
 
 describe('Callout', () => {
@@ -28,6 +29,16 @@ describe('Callout', () => {
     );
     expect(html).toContain('<span slot="title">Heads up</span>');
     expect(html).not.toContain('title="');
+  });
+
+  it('renders Markdown paragraphs as divs only inside callouts', () => {
+    const OriginalParagraph = (props: ComponentProps<'p'>) => <p {...props} />;
+    const paragraph = createElement(CalloutParagraph, { original: OriginalParagraph }, 'Body');
+    const callout = renderToStaticMarkup(<Callout type="tip">{paragraph}</Callout>);
+    const regular = renderToStaticMarkup(paragraph);
+
+    expect(callout).toContain('<div>Body</div>');
+    expect(regular).toContain('<p>Body</p>');
   });
 
   it('renders details as an accordion', () => {
