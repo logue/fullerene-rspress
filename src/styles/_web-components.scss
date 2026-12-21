@@ -243,6 +243,17 @@ nav > cds-clickable-tile[rel='next'] {
   text-align: end;
 }
 
+/* The arrow under the page name points to the page the tile leads to. */
+nav > cds-clickable-tile > svg {
+  display: block;
+  margin-block-start: spacing.$spacing-05;
+  fill: var(--cds-icon-interactive);
+}
+
+nav > cds-clickable-tile[rel='next'] > svg {
+  margin-inline-start: auto;
+}
+
 cds-clickable-tile > p {
   margin: 0;
 }
@@ -379,9 +390,29 @@ cds-clickable-tile:not(:defined) {
 section:has(> hgroup) {
   display: grid;
   gap: spacing.$spacing-06;
-  max-inline-size: 99rem;
-  padding: spacing.$spacing-10 spacing.$spacing-07 spacing.$spacing-09;
-  margin-inline: auto;
+  align-content: start;
+  /* Full width for the background; the content keeps the 99rem column. */
+  padding-block: spacing.$spacing-10 spacing.$spacing-09;
+  padding-inline: max(spacing.$spacing-07, calc((100% - 99rem) / 2));
+  background: var(--rp-home-background-bg);
+}
+
+/* With a logo, the text and actions take the left column and the logo the right. */
+@media (width >= 66rem) {
+  section:has(> hgroup):has(> figure) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    column-gap: spacing.$spacing-09;
+  }
+
+  section:has(> hgroup) > :not(figure) {
+    grid-column: 1;
+  }
+
+  section:has(> hgroup) > figure {
+    grid-column: 2;
+    grid-row: 1 / span 10;
+    align-self: center;
+  }
 }
 
 section > hgroup {
@@ -413,6 +444,7 @@ section:has(> hgroup) > p {
 section:has(> hgroup) > div {
   display: flex;
   flex-wrap: wrap;
+  gap: spacing.$spacing-03;
 }
 
 section:has(> hgroup) > figure {
@@ -436,10 +468,10 @@ section:has(> hgroup) > cds-tag {
 /* Features: tiles in a 12-column grid; each tile sets its own span. */
 section:has(> cds-tile, > cds-clickable-tile) {
   display: grid;
-  gap: 1px;
+  gap: spacing.$spacing-05;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   max-inline-size: 99rem;
-  padding-inline: spacing.$spacing-07;
+  padding: 0 spacing.$spacing-07 spacing.$spacing-09;
   margin-inline: auto;
 }
 

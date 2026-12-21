@@ -18,7 +18,11 @@ import type { ReactElement } from 'react';
  * without.
  */
 
-/** Rspress's decorative gradient behind the hero has no place in Carbon. */
+/**
+ * Rspress draws its gradient in an element of its own behind the hero. Here the hero
+ * section paints it as its background, in Carbon's colours, so no extra element is
+ * needed.
+ */
 export const HomeBackground = (): undefined => undefined;
 
 export const HomeHero = ({

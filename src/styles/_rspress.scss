@@ -119,7 +119,14 @@ html:root {
     var(--rp-c-brand) 30%,
     var(--rp-home-hero-secondary-color) 100%
   );
-  --rp-home-background-bg: var(--cds-background);
+  --rp-home-background-bg:
+    linear-gradient(to bottom, transparent 22%, var(--cds-background) 82%),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--cds-interactive) 18%, var(--cds-background)),
+      color-mix(in srgb, var(--rp-home-hero-secondary-color) 14%, var(--cds-background)) 50%,
+      var(--cds-background) 100%
+    );
   --rp-home-feature-bg: var(--cds-layer-01);
 
   /* shiki-vars */
