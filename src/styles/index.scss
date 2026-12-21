@@ -13,6 +13,7 @@
   The emoji font is loaded from a CDN. `@import url(…)` stays a plain CSS import,
   and Sass hoists it to the top of the output.
 */
+@use 'defined';
 @use 'carbon';
 @use 'rspress';
 @use 'web-components';

@@ -25,8 +25,8 @@ features:
     details: The --cds-* tokens of Carbon's white and g100 themes are set on the html element and follow the Rspress dark mode.
     icon: 🎨
     link: /guide/start/introduction
-  - title: Ready for Web Components
-    details: Custom properties inherit into Shadow DOM, so Web Components can read the same tokens as the page.
+  - title: Real Web Components, clean Markdown
+    details: Rspress's parts are rendered with Carbon Web Components, while pages still export as plain Markdown for AI agents.
     icon: 🧩
     link: /guide/start/introduction
 ---

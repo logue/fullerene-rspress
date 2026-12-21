@@ -1,0 +1,8 @@
+:not(:defined) {
+  opacity: 0;
+}
+
+:defined {
+  opacity: 1;
+  transition: opacity 0.15s ease-in;
+}
