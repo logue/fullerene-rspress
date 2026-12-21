@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/logue/fullerene-rspress/main/apps/docs/src/public/logo.png" alt="@c60/rspress logo" width="192" height="192" />
+</p>
+
 # @c60/rspress
 
 [![npm version](https://img.shields.io/npm/v/@c60/rspress.svg)](https://www.npmjs.com/package/@c60/rspress)

@@ -6,6 +6,9 @@ hero:
   name: Fullerene
   text: A design based on IBM Carbon
   tagline: One plugin, plain CSS, Carbon tokens.
+  image:
+    src: /logo.png
+    alt: c60/rspress logo
   actions:
     - theme: brand
       text: Getting started

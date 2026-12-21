@@ -258,6 +258,7 @@ define.doc({
   description: packageJson.description,
   head: [['meta', { name: 'author', content: packageJson.author.name }]],
   lang: 'en',
+  logo: '/logo.png',
   locales: [
     {
       lang: 'en',
