@@ -7,16 +7,20 @@
   "keywords": [
     "rspress",
     "rspress-plugin",
+    "rspress-theme",
     "theme",
-    "carbon"
+    "carbon",
+    "fullerene",
+    "c60",
+    "webcomponents"
   ],
-  "homepage": "https://github.com/logue/fullerene-rspress",
+  "homepage": "https://github.com/logue/fullerene-rspress?tab=readme-ov-file",
   "bugs": {
     "url": "https://github.com/logue/fullerene-rspress/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git@github.com:logue/fullerene-rspress.git"
+    "url": "git+https://github.com/logue/fullerene-rspress.git"
   },
   "funding": [
     {
@@ -82,9 +86,10 @@
     "preview:docs": "rs doc preview",
     "analyze": "cross-env RSDOCTOR=true rs lib",
     "version": "auto-changelog -p && git add CHANGELOG.md",
-    "skills:install": "npx --no-install skills --version >/dev/null 2>&1 && npx skills experimental_install --yes || echo '\\033[1;33m⚠️  [Warning] skills command not found. Skipped auto-installation of agent skills.\\033[0m'",
-    "skills:update": "npx skills update",
-    "prepare": "rs hooks && pnpm run skills:install"
+    "skills:install": "pnpm dlx skills@1.11.0 install --frozen-lockfile",
+    "skills:check": "pnpm dlx skills@1.11.0 check",
+    "skills:update": "pnpm dlx skills@1.11.0 update -p",
+    "prepare": "rs hooks"
   },
   "dependencies": {
     "@carbon/icons": "^11.94.0",
