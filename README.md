@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/logue/fullerene-rspress/main/apps/docs/src/public/logo.png" alt="@c60/rspress logo" width="192" height="192" />
+  <img src="https://github.com/logue/fullerene-rspress/blob/main/src-docs/public/logo.png?raw=true" alt="@c60/rspress logo" width="192" height="192" />
 </p>
 
 # @c60/rspress
