@@ -2,7 +2,7 @@
 description: Install Fullerene and apply it with pluginFullerene, or use the stylesheet directly.
 ---
 
-import { PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
+import { CdnTabs, PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
 
 # Getting started
 
@@ -85,6 +85,10 @@ The stylesheet is also exported on its own:
 ```css filename="theme/style.css"
 import '@c60/rspress/style.css';
 ```
+
+On a page without a bundler, load it from a CDN:
+
+<CdnTabs package="@c60/rspress" files={['dist/style.css']} />
 
 The color tokens switch with the `rp-dark` class on the `html` element. Add or remove that class to switch between the light and dark themes.
 

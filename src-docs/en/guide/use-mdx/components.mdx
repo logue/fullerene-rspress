@@ -65,4 +65,14 @@ import { Badge, CdnTabs, PackageManagerTabs } from '@rspress/core/theme';
 
 ### CDN tabs
 
-<CdnTabs package="@c60/rspress" files={['dist/style.css']} />
+`CdnTabs` writes the `<link>` and `<script>` tags that load a package's CSS and JavaScript files from jsDelivr or unpkg:
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+```
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+
+It requires Rspress 2.2.0 or later. To choose the CDNs or add your own, see [CdnTabs](https://rspress.rs/ui/components/cdn-tabs) in the Rspress documentation.
