@@ -1,8 +1,71 @@
+@use '@carbon/styles/scss/motion';
+
+/*
+  How the cds-* tags appear. The page arrives with them already in place, and they stay
+  hidden until the browser defines them.
+
+  Only the theme's own tags are listed: a bare `:defined` also matches every HTML
+  element. Tags whose hosts Carbon animates itself, such as `cds-modal` and
+  `cds-header-panel`, are left out so that Carbon's transitions keep working.
+*/
 :not(:defined) {
   opacity: 0;
 }
 
-:defined {
-  opacity: 1;
-  transition: opacity 0.15s ease-in;
+:is(
+  cds-accordion,
+  cds-button,
+  cds-callout-notification,
+  cds-clickable-tile,
+  cds-code-snippet,
+  cds-combo-button,
+  cds-header-global-action,
+  cds-header-menu,
+  cds-header-menu-button,
+  cds-header-name,
+  cds-header-nav,
+  cds-header-nav-item,
+  cds-list-item,
+  cds-ordered-list,
+  cds-side-nav,
+  cds-side-nav-link,
+  cds-side-nav-menu,
+  cds-side-nav-menu-item,
+  cds-table,
+  cds-tabs,
+  cds-tag,
+  cds-tile,
+  cds-tree-node,
+  cds-tree-view,
+  cds-unordered-list
+):defined {
+  transition: opacity motion.$duration-moderate-01 motion.motion(entrance, productive);
+}
+
+/* The header comes down from the top as it fades in. */
+cds-header:defined {
+  animation: slideDown motion.$duration-moderate-02 motion.motion(entrance, productive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  cds-header:defined {
+    animation-name: fadeIn;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
 }

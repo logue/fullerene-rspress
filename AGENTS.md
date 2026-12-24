@@ -159,6 +159,12 @@ validate changes with `pnpm run build:docs`.
 - `src/styles/_rspress.scss` — `--cds-*` → Rspress `--rp-*` mapping and Rspress fixes.
 - Fullerene's own tokens use the `--fullerene-*` prefix. Do not add custom tokens under `--cds-*`.
 - Rspress dark mode is the `rp-dark` class on `<html>`.
+- When the theme starts using another Carbon Web Component (`cds-*`), update all of these:
+  - `src/theme/loadCarbon.ts` — import its module, or the tag is never defined and stays hidden.
+  - `src/theme/jsx.d.ts` — add its JSX typing.
+  - `src/styles/_defined.scss` — add the tag to the fade-in list. Leave it out if Carbon sets a
+    `transition` or `opacity` on the component's own host (as `cds-modal` does), because the
+    list would override it.
 
 ### Directory Structure & File Organization
 
