@@ -9,6 +9,7 @@ import { parseInlineMarkdownText, renderInlineMarkdown } from '@rspress/core/the
 
 import { externalLinkAttributes, toHref, useSideNavLinks } from './links';
 import { SideNavHeaderEntries, useNavEntries } from './navItems';
+import { SideNavSocialLinks } from './socialLinks';
 
 import type { SidebarData } from '@rspress/core';
 import type { ReactElement } from 'react';
@@ -132,6 +133,7 @@ export const Sidebar = (): ReactElement => {
             </cds-side-nav-link>
           );
         })}
+        <SideNavSocialLinks />
       </cds-side-nav-items>
     </cds-side-nav>
   );

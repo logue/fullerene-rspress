@@ -221,6 +221,36 @@ cds-header-global-action[href] > span {
   white-space: nowrap;
 }
 
+/*
+  Every header action is 3rem wide and none can shrink. Below Carbon's md breakpoint the
+  social links move to the side nav, and the site title gives up the space that is
+  missing: it stays on one line and ends in an ellipsis.
+*/
+@media (width >= 42rem) {
+  cds-side-nav-items > [data-social] {
+    display: none;
+  }
+}
+
+@media (width < 42rem) {
+  cds-header-global-action[data-social] {
+    display: none;
+  }
+
+  cds-header-name {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+
+  cds-header-name::part(link) {
+    display: block;
+    align-content: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 /* Only the icon for the theme in effect shows in the light and dark switch. */
 html:not(.rp-dark) cds-header-global-action > svg[data-appearance='dark'],
 html.rp-dark cds-header-global-action > svg[data-appearance='light'] {
