@@ -93,20 +93,48 @@ cds-code-snippet > * {
   font-family: var(--c60-font-mono);
 }
 
-/* A titled code block: the title is the snippet's caption. */
+/*
+  A titled code block: the title is the snippet's caption, a header row on the snippet's
+  own layer, divided from the code by Carbon's subtle border.
+*/
 figure:has(> cds-code-snippet) {
+  /* Carbon's own limit for a multi-line snippet, so the caption is as wide as the code. */
+  max-inline-size: 48rem;
   margin-block: 1rem;
 
   > figcaption {
-    padding-block-end: 0.5rem;
+    display: flex;
+    gap: spacing.$spacing-03;
+    align-items: center;
+    padding: spacing.$spacing-04 spacing.$spacing-05;
+    border-block-end: 1px solid var(--cds-border-subtle-01);
+    background: var(--cds-layer-01);
     color: var(--cds-text-secondary);
     font-family: var(--c60-font-mono);
     font-size: 0.75rem;
+    line-height: 1rem;
+    overflow-wrap: anywhere;
+
+    /* File type icons, at Carbon's 16px icon size. */
+    > [aria-hidden] {
+      display: inline-flex;
+      flex: none;
+
+      :is(svg, img) {
+        inline-size: 1rem;
+        block-size: 1rem;
+      }
+    }
   }
 
   > cds-code-snippet {
     margin-block: 0;
   }
+}
+
+html:not(.rp-dark) figcaption > [data-appearance='dark'],
+html.rp-dark figcaption > [data-appearance='light'] {
+  display: none !important;
 }
 
 /* Menu item icons: Carbon's 16px icons and Rspress's logos at the same size. */

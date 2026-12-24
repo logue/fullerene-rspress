@@ -1,6 +1,12 @@
+// `codeBlockIcons` comes from the project's own theme, so its overrides apply.
+import { codeBlockIcons, IconCodeFile, SvgWrapper } from '@rspress/core/theme';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 
 import type { CodeBlockProps } from '@rspress/core/theme-original';
+
+type TitleIcon = NonNullable<CodeBlockProps['titleIcon']>;
+type ThemedIcon = Extract<TitleIcon, { light: unknown; dark: unknown }>;
+type SingleIcon = Exclude<TitleIcon, ThemedIcon>;
 
 type WithChildren = { children?: ReactNode };
 
@@ -31,16 +37,62 @@ const linesOf = (pre: ReactNode): ReactNode => {
 };
 
 /**
+ * The project's icon for a file, from the `codeBlockIcons` export of its theme. As in
+ * Rspress, the full path wins, then the file name, then the longest extension, with or
+ * without its leading dot.
+ */
+const customIconOf = (filename: string): TitleIcon | undefined => {
+  const icons = new Map(
+    Object.entries(codeBlockIcons).map(([key, icon]) => [key.toLowerCase(), icon as TitleIcon])
+  );
+  const filePath = filename.trim().toLowerCase();
+  const basename = filePath.split(/[/\\]/).pop() ?? '';
+  const extensions = basename
+    .split('.')
+    .slice(1)
+    .map((_, index, parts) => parts.slice(index).join('.'));
+  return [filePath, basename, ...extensions.flatMap(extension => [`.${extension}`, extension])]
+    .map(key => icons.get(key))
+    .find(icon => icon !== undefined);
+};
+
+const isThemed = (icon: TitleIcon): icon is ThemedIcon =>
+  typeof icon === 'object' && !isValidElement(icon) && 'light' in icon && 'dark' in icon;
+
+const renderIcon = (icon: SingleIcon, appearance?: 'light' | 'dark'): ReactElement => (
+  <span aria-hidden="true" data-appearance={appearance}>
+    {isValidElement(icon) ? icon : <SvgWrapper icon={icon} />}
+  </span>
+);
+
+const CaptionIcon = ({ icon }: { icon: TitleIcon }): ReactElement =>
+  isThemed(icon) ? (
+    <>
+      {renderIcon(icon.light, 'light')}
+      {renderIcon(icon.dark, 'dark')}
+    </>
+  ) : (
+    renderIcon(icon)
+  );
+
+/**
  * A code block as Carbon's multi-line code snippet. Shiki's highlighted lines go inside
  * `cds-code-snippet`, so the colours stay the Carbon syntax tokens set on the Shiki
  * variables, and the snippet brings Carbon's copy button and its "Show more" for long
  * code. Lines never wrap; long lines scroll sideways.
  *
  * Rspress's own options that Carbon's snippet has no counterpart for (the wrap toggle,
- * line numbers, `fold` and `height`) are not shown. A title, when the block has one,
- * is the snippet's caption.
+ * line numbers, `fold` and `height`) are not shown. A `filename` or `title`,
+ * when the block has one, is the snippet's caption. As in Rspress, a `filename` gets the
+ * icon of its file type, which Rspress resolves at build time and passes as `titleIcon`.
  */
-export const CodeBlock = ({ title, lang = 'txt', children }: CodeBlockProps): ReactElement => {
+export const CodeBlock = ({
+  title,
+  filename,
+  titleIcon,
+  lang = 'txt',
+  children
+}: CodeBlockProps): ReactElement => {
   if (import.meta.env.SSG_MD) {
     return <>{children}</>;
   }
@@ -50,9 +102,14 @@ export const CodeBlock = ({ title, lang = 'txt', children }: CodeBlockProps): Re
       {lines}
     </cds-code-snippet>
   );
-  return title ? (
+  const caption = filename ?? title;
+  const icon = filename ? (customIconOf(filename) ?? titleIcon ?? IconCodeFile) : titleIcon;
+  return caption ? (
     <figure>
-      <figcaption>{title}</figcaption>
+      <figcaption>
+        {icon ? <CaptionIcon icon={icon} /> : undefined}
+        <span>{caption}</span>
+      </figcaption>
       {snippet}
     </figure>
   ) : (

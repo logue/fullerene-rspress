@@ -16,7 +16,7 @@ import { PackageManagerTabs } from '@rspress/core/theme';
 
 Add the plugin to your Rspress configuration:
 
-```ts title="rspress.config.ts"
+```ts filename="rspress.config.ts"
 import { defineConfig } from '@rspress/core';
 import { pluginFullerene } from '@c60/rspress';
 
@@ -31,7 +31,7 @@ The plugin registers the prebuilt `dist/style.css` as a global style. For the st
 
 To also render Rspress components with Fullerene's Carbon Web Components, re-export the theme from your project's `theme/index.tsx`:
 
-```tsx title="theme/index.tsx"
+```tsx filename="theme/index.tsx"
 export * from '@c60/rspress/theme';
 ```
 
@@ -39,7 +39,7 @@ export * from '@c60/rspress/theme';
 
 The stylesheet is also exported on its own:
 
-```ts
+```css filename="theme/style.css"
 import '@c60/rspress/style.css';
 ```
 

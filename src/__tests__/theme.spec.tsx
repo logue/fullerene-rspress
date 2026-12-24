@@ -1,10 +1,50 @@
-import { describe, expect, it } from 'rstack/test';
+import { describe, expect, it, rs } from 'rstack/test';
 
-import { createElement, type ComponentProps } from 'react';
+import { createElement, type ComponentProps, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { Callout, CalloutParagraph } from '@/theme/Callout';
+import { CodeBlock } from '@/theme/CodeBlock';
 import { Tab, Tabs } from '@/theme/Tabs';
+
+// The real module needs Rspress's build-time virtual modules.
+rs.mock('@rspress/core/theme', () => ({
+  codeBlockIcons: { '.zig': () => <svg id="zig" /> },
+  IconCodeFile: () => <svg id="file" />,
+  SvgWrapper: ({ icon: Icon }: { icon: ComponentType }) => <Icon />
+}));
+
+describe('CodeBlock', () => {
+  const TypeScriptIcon = () => <svg id="ts" />;
+  const render = (props: ComponentProps<typeof CodeBlock>) =>
+    renderToStaticMarkup(<CodeBlock {...props}>code</CodeBlock>);
+
+  it('shows the file name with the icon that Rspress resolved', () => {
+    const html = render({ filename: 'a.ts', titleIcon: TypeScriptIcon });
+    expect(html).toContain(
+      '<figcaption><span aria-hidden="true"><svg id="ts"></svg></span><span>a.ts</span>'
+    );
+  });
+
+  it('prefers the custom icon of the project and falls back to the file icon', () => {
+    expect(render({ filename: 'src/main.ZIG', titleIcon: TypeScriptIcon })).toContain('id="zig"');
+    expect(render({ filename: 'unknown' })).toContain('id="file"');
+  });
+
+  it('marks light and dark icons', () => {
+    const html = render({
+      filename: 'a.ts',
+      titleIcon: { light: <svg id="l" />, dark: <svg id="d" /> }
+    });
+    expect(html).toContain('data-appearance="light"><svg id="l">');
+    expect(html).toContain('data-appearance="dark"><svg id="d">');
+  });
+
+  it('shows a plain title without an icon, and no caption without either', () => {
+    expect(render({ title: 'Note' })).toContain('<figcaption><span>Note</span></figcaption>');
+    expect(render({})).not.toContain('figcaption');
+  });
+});
 
 describe('Callout', () => {
   it('maps informational containers to kind="info"', () => {

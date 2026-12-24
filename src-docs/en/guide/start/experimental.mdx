@@ -8,7 +8,7 @@ description: Experimental Fullerene features, including optional rendering for t
 
 The `tree` code-fence renderer is experimental and is not enabled by `pluginFullerene`. Register its Remark plugin and global component in your Rspress configuration:
 
-```ts title="rspress.config.ts"
+```ts filename="rspress.config.ts"
 import { createRequire } from 'node:module';
 
 import { defineConfig } from '@rspress/core';
@@ -28,7 +28,7 @@ export default defineConfig({
 
 With the Rstack CLI, add the same `markdown` options to `define.doc()` in `rstack.config.ts`. This requires re-exporting the Fullerene theme from your project's `theme/index.tsx` so Carbon's Tree View components are loaded:
 
-```tsx title="theme/index.tsx"
+```tsx filename="theme/index.tsx"
 export * from '@c60/rspress/theme';
 ```
 
