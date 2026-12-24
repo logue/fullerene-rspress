@@ -1,0 +1,40 @@
+---
+description: SourceCode links to a file in a GitHub or GitLab repository.
+overviewHeaders: []
+---
+
+import { SourceCode } from '@rspress/core/theme';
+
+# SourceCode
+
+`SourceCode` links to source code in a repository.
+
+## Usage
+
+```mdx filename="index.mdx"
+import { SourceCode } from '@rspress/core/theme';
+
+<SourceCode href="https://github.com/logue/fullerene-rspress/blob/main/src/theme/Tabs.tsx" />
+```
+
+<SourceCode href="https://github.com/logue/fullerene-rspress/blob/main/src/theme/Tabs.tsx" />
+
+## GitLab
+
+```mdx filename="index.mdx"
+import { SourceCode } from '@rspress/core/theme';
+
+<SourceCode href="https://gitlab.com/gitlab-org/gitlab" platform="gitlab" />
+```
+
+<SourceCode href="https://gitlab.com/gitlab-org/gitlab" platform="gitlab" />
+
+## Props
+
+```ts
+interface SourceCodeProps {
+  href: string;
+  /** Decides the icon. @default 'github' */
+  platform?: 'github' | 'gitlab';
+}
+```

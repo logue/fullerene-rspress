@@ -1,0 +1,108 @@
+---
+description: Badge shows a small inline label, rendered as a Carbon tag.
+overviewHeaders: []
+---
+
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+# Badge
+
+`Badge` shows a small inline label. Fullerene renders it as Carbon's tag (`cds-tag`).
+
+## Usage
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="NEW" type="info" />
+```
+
+<Badge text="NEW" type="info" />
+
+## Types
+
+Each type has its own tag color. Carbon's tags have no yellow, so `warning` is magenta.
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+```
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+
+## Outline style
+
+Carbon's outline tag has no color of its own, so every type looks the same with `outline`.
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+```
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+
+## Custom children
+
+```mdx filename="index.mdx"
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>Search</span>
+</Badge>
+```
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>Search</span>
+</Badge>
+
+## Inline with text
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+Inline with text <Badge text="New" />
+```
+
+Inline with text <Badge text="New" />
+
+## In headings
+
+```mdx
+### H3 heading <Badge text="Info" type="info" />
+
+#### H4 heading <Badge text="Warning" type="warning" />
+```
+
+### H3 heading <Badge text="Info" type="info" />
+
+#### H4 heading <Badge text="Warning" type="warning" />
+
+## Props
+
+```ts
+interface BadgeProps {
+  /** Content of the badge. Takes precedence over `text`. */
+  children?: React.ReactNode;
+  /** @default 'tip' */
+  type?: 'tip' | 'info' | 'warning' | 'danger';
+  text?: string;
+  /** @default false */
+  outline?: boolean;
+}
+```

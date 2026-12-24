@@ -1,0 +1,90 @@
+---
+description: PackageManagerTabs shows a command for each package manager in Carbon tabs.
+overviewHeaders: []
+---
+
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+# PackageManagerTabs
+
+`PackageManagerTabs` shows a command for each package manager. Fullerene renders it with Carbon's tabs and code snippet.
+
+## Usage
+
+The command is rewritten for each package manager:
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+## Set commands per package manager
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+```
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+
+## Run a package
+
+Use `dlx` to download and run a package, or `exec` to run one that is already installed:
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+```
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+
+## Add extra tabs
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+```
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+
+## Props
+
+```ts
+type PackageManagerTabProps = {
+  /** One command for all package managers, or one for each. */
+  command:
+    | string
+    | { npm?: string; yarn?: string; pnpm?: string; bun?: string; deno?: string; vlt?: string };
+  /** Run an installed package. Only with a string `command`. */
+  exec?: boolean;
+  /** Download and run a package. Only with a string `command`; takes priority over `exec`. */
+  dlx?: boolean;
+  additionalTabs?: { tool: string; command?: string; icon?: React.ReactNode }[];
+};
+```

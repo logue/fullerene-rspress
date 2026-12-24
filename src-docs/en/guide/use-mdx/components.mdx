@@ -50,29 +50,4 @@ console.log('bar');
 
 </Tabs>
 
-### Badge
-
-Rendered as Carbon's tag.
-
-import { Badge, CdnTabs, PackageManagerTabs } from '@rspress/core/theme';
-
-<Badge text="tip" /> <Badge type="info" text="info" /> <Badge type="warning" text="warning" />
-<Badge type="danger" text="danger" /> <Badge type="info" text="outline" outline />
-
-### Package manager tabs
-
-<PackageManagerTabs command="install -D @c60/rspress" />
-
-### CDN tabs
-
-`CdnTabs` writes the `<link>` and `<script>` tags that load a package's CSS and JavaScript files from jsDelivr or unpkg:
-
-```mdx filename="index.mdx"
-import { CdnTabs } from '@rspress/core/theme';
-
-<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
-```
-
-<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
-
-It requires Rspress 2.2.0 or later. To choose the CDNs or add your own, see [CdnTabs](https://rspress.rs/ui/components/cdn-tabs) in the Rspress documentation.
+See [Doc Components](/ui/components/) for a demo of each built-in component.

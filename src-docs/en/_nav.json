@@ -5,6 +5,11 @@
     "activeMatch": "/guide/"
   },
   {
+    "text": "UI",
+    "link": "/ui/components/",
+    "activeMatch": "/ui/"
+  },
+  {
     "text": "API",
     "link": "/api/",
     "activeMatch": "/api/"

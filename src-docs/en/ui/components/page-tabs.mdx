@@ -1,0 +1,47 @@
+---
+description: PageTabs splits one page into several views, each with its own outline.
+overviewHeaders: []
+---
+
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+# PageTabs
+
+`PageTabs` splits one page into several views, and the outline follows the open view. A page can contain only one `PageTabs`. This page uses it for the sections below.
+
+<PageTabs>
+<PageTab label="Usage">
+
+## Basic usage
+
+```mdx filename="index.mdx"
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+<PageTabs>
+<PageTab label="Usage">
+
+## Basic usage
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+</PageTab>
+</PageTabs>
+```
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+```ts
+interface PageTabProps {
+  label: string;
+  children: React.ReactNode;
+}
+```
+
+</PageTab>
+</PageTabs>

@@ -1,0 +1,125 @@
+---
+description: Callout highlights tips, warnings and notes, rendered as a Carbon callout notification.
+overviewHeaders: []
+---
+
+import { Callout } from '@rspress/core/theme';
+
+# Callout
+
+`Callout` highlights information such as tips, warnings and notes.
+
+Fullerene renders it as Carbon's callout (`cds-callout-notification`), which has only two statuses:
+
+| Type                                        | Rendered as                               |
+| ------------------------------------------- | ----------------------------------------- |
+| `note`, `tip`, `info`                       | `cds-callout-notification kind="info"`    |
+| `important`, `warning`, `caution`, `danger` | `cds-callout-notification kind="warning"` |
+| `details`                                   | `cds-accordion`                           |
+
+## Container syntax
+
+In most cases, use the [container syntax](/guide/use-mdx/container). It works in both Markdown and MDX files.
+
+```md
+:::note
+This is a `note` callout
+:::
+
+:::tip
+This is a `tip` callout
+:::
+
+:::info
+This is a `info` callout
+:::
+
+:::important
+This is a `important` callout
+:::
+
+:::warning
+This is a `warning` callout
+:::
+
+:::caution
+This is a `caution` callout
+:::
+
+:::danger
+This is a `danger` callout
+:::
+
+:::details
+This is a `details` callout
+:::
+
+:::tip Custom title
+This is a callout with a custom title
+:::
+```
+
+:::note
+This is a `note` callout
+:::
+
+:::tip
+This is a `tip` callout
+:::
+
+:::info
+This is a `info` callout
+:::
+
+:::important
+This is a `important` callout
+:::
+
+:::warning
+This is a `warning` callout
+:::
+
+:::caution
+This is a `caution` callout
+:::
+
+:::danger
+This is a `danger` callout
+:::
+
+:::details
+This is a `details` callout
+:::
+
+:::tip Custom title
+This is a callout with a custom title
+:::
+
+## Component usage
+
+```mdx filename="index.mdx"
+import { Callout } from '@rspress/core/theme';
+
+<Callout type="tip">This is a tip callout</Callout>
+
+<Callout type="warning" title="Custom title">
+  This is a warning with a custom title
+</Callout>
+```
+
+<Callout type="tip">This is a tip callout</Callout>
+
+<Callout type="warning" title="Custom title">
+  This is a warning with a custom title
+</Callout>
+
+## Props
+
+```ts
+interface CalloutProps {
+  type: 'tip' | 'note' | 'important' | 'warning' | 'caution' | 'danger' | 'info' | 'details';
+  /** Defaults to the capitalized type. */
+  title?: string;
+  children: React.ReactNode;
+}
+```

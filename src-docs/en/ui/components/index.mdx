@@ -1,0 +1,16 @@
+---
+title: Doc Components
+description: Demos of Rspress's built-in doc components, rendered with the Fullerene theme.
+overview: true
+overviewHeaders: []
+---
+
+These pages show Rspress's built-in doc components as they look with Fullerene. Import them from `@rspress/core/theme` in MDX files:
+
+```mdx filename="docs/index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+To get the Carbon Web Components versions, your project has to [re-export the theme](/guide/start/getting-started#apply-the-theme).

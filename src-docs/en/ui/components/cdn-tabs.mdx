@@ -1,0 +1,94 @@
+---
+description: CdnTabs shows the HTML tags that load a package from jsDelivr, unpkg or your own CDN.
+overviewHeaders: []
+---
+
+import { CdnTabs } from '@rspress/core/theme';
+
+# CdnTabs
+
+`CdnTabs` writes the `<link>` and `<script>` tags that load a package's CSS and JavaScript files from a CDN. It requires Rspress 2.2.0 or later.
+
+## Usage
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+```
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+
+## Choose CDNs
+
+Use `cdns` to select the built-in CDNs and set their order:
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+
+## Add a custom CDN
+
+Use `additionalTabs` to add your own providers after the built-in tabs:
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+
+## Props
+
+```ts
+type CdnProvider = {
+  /** Unique among the tabs. Also the label if you omit `label`. */
+  name: string;
+  label?: string;
+  getUrl: (packageName: string, file: string) => string;
+  icon?: React.ReactNode;
+};
+
+type CdnTabsProps = {
+  /** Package name and version, for example `bootstrap@5`. */
+  package: string;
+  /** CSS and JavaScript paths relative to the package root. */
+  files: ReadonlyArray<string>;
+  /** Defaults to jsDelivr and unpkg. */
+  cdns?: ReadonlyArray<'jsdelivr' | 'unpkg'>;
+  additionalTabs?: ReadonlyArray<CdnProvider>;
+};
+```

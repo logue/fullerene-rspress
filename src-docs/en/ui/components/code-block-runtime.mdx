@@ -1,0 +1,38 @@
+---
+description: CodeBlockRuntime highlights code in the browser, rendered as a Carbon code snippet.
+overviewHeaders: []
+---
+
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+# CodeBlockRuntime
+
+`CodeBlockRuntime` highlights code in the browser. Fullerene renders it as Carbon's code snippet, like [code blocks](/guide/use-mdx/code-blocks/) written in Markdown.
+
+## Usage
+
+```mdx filename="index.mdx"
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+```
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+
+:::warning
+
+Use `CodeBlockRuntime` only for code that you do not know at build time. It adds the highlighter to the page's JavaScript.
+
+:::
+
+## Props
+
+```ts
+interface CodeBlockRuntimeProps {
+  lang: string;
+  title?: string;
+  code: string;
+  /** Options for Shiki, such as `transformers`. */
+  shikiOptions?: object;
+}
+```

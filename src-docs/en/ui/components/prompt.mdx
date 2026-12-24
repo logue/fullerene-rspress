@@ -1,0 +1,78 @@
+---
+description: Prompt shows instructions that readers can copy into their AI tools.
+overviewHeaders: []
+---
+
+import { Prompt } from '@rspress/core/theme';
+
+# Prompt
+
+`Prompt` shows instructions that readers can copy into their AI tools.
+
+## Usage
+
+Click the card to copy the whole prompt.
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt
+  title="Add Fullerene to an Rspress site"
+  description="Copy this prompt and send it to your AI agent."
+  prompt={`Add the @c60/rspress theme to this Rspress project.
+
+1. Install @c60/rspress as a dev dependency.
+2. Add pluginFullerene() to the plugins in rspress.config.ts.
+3. Re-export @c60/rspress/theme from theme/index.tsx.
+4. Start the dev server and check that the pages render.`}
+   />
+```
+
+<Prompt
+  title="Add Fullerene to an Rspress site"
+  description="Copy this prompt and send it to your AI agent."
+  prompt={`Add the @c60/rspress theme to this Rspress project.
+
+1. Install @c60/rspress as a dev dependency.
+2. Add pluginFullerene() to the plugins in rspress.config.ts.
+3. Re-export @c60/rspress/theme from theme/index.tsx.
+4. Start the dev server and check that the pages render.`}
+   />
+
+## Custom content
+
+With `custom`, the card shows its children and has no copy button.
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt custom>
+
+**Hello** world
+
+</Prompt>
+```
+
+<Prompt custom>
+
+**Hello** world
+
+</Prompt>
+
+## Props
+
+```ts
+interface PromptProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** @default 'Agent Prompt' */
+  title?: string;
+  description?: string;
+  /** Label above the title. @default 'For your Agent' */
+  eyebrow?: string;
+  /** Text to show and copy. */
+  prompt?: string;
+  /** @default true */
+  defaultCollapsed?: boolean;
+  /** Show the children instead of a prompt. @default false */
+  custom?: boolean;
+}
+```

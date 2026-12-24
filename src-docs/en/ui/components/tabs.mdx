@@ -1,0 +1,178 @@
+---
+description: Tabs and Tab switch between content panels, rendered as Carbon tabs.
+overviewHeaders: []
+---
+
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+# Tabs/Tab
+
+`Tabs` and `Tab` switch between content panels. Fullerene renders them as Carbon's tabs (`cds-tabs` and `cds-tab`).
+
+## Usage
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab label="Tab 1">Tab 1 content</Tab>
+  <Tab label="Tab 2">Tab 2 content</Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab label="Tab 1">Tab 1 content</Tab>
+  <Tab label="Tab 2">Tab 2 content</Tab>
+</Tabs>
+
+## Code blocks
+
+````mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+````
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+
+## Custom labels
+
+```mdx filename="index.mdx"
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub repository settings
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab repository settings
+  </Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub repository settings
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab repository settings
+  </Tab>
+</Tabs>
+
+## Separate labels and content
+
+Use `values` to define the labels apart from the panels, and `defaultValue` to choose the tab that is open first:
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: 'Apple', value: 'apple' },
+    { label: 'Orange', value: 'orange' },
+    { label: 'Banana', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">This is an apple</Tab>
+  <Tab value="orange">This is an orange</Tab>
+  <Tab value="banana">This is a banana</Tab>
+</Tabs>
+```
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: 'Apple', value: 'apple' },
+    { label: 'Orange', value: 'orange' },
+    { label: 'Banana', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">This is an apple</Tab>
+  <Tab value="orange">This is an orange</Tab>
+  <Tab value="banana">This is a banana</Tab>
+</Tabs>
+
+## Props
+
+```ts
+interface TabsProps {
+  children: React.ReactNode;
+  values?: { label: React.ReactNode; value: string; disabled?: boolean }[];
+  /** @default 0 */
+  defaultIndex?: number;
+  defaultValue?: string;
+  onChange?: (index: number) => void;
+}
+
+interface TabProps {
+  label?: React.ReactNode;
+  value?: string;
+  disabled?: boolean;
+  children: React.ReactNode;
+}
+```
+
+:::warning Differences from Rspress
+
+`groupId`, `tabPosition` and `keepDOM` are accepted but have no effect. Tabs with the same `groupId` do not switch together.
+
+:::

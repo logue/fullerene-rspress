@@ -1,0 +1,42 @@
+---
+description: Steps turns headings and their content into numbered steps.
+overviewHeaders: []
+---
+
+import { Steps } from '@rspress/core/theme';
+
+# Steps
+
+`Steps` turns headings and the content below them into numbered steps.
+
+## Usage
+
+```mdx filename="index.mdx"
+import { Steps } from '@rspress/core/theme';
+
+<Steps>
+
+### Step 1
+
+Content for step 1.
+
+### Step 2
+
+Content for step 2.
+
+</Steps>
+```
+
+<Steps>
+
+### Step 1
+
+Content for step 1.
+
+### Step 2
+
+Content for step 2.
+
+</Steps>
+
+Each heading directly inside `<Steps>`, from `h2` to `h6`, starts a new step.
