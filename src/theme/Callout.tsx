@@ -48,8 +48,9 @@ const capitalize = (type: string): string => type.charAt(0).toUpperCase() + type
  * - `::: details` becomes `cds-accordion`, which opens and closes on its own.
  * - Every other type becomes `cds-callout-notification` with `kind="info"` or `kind="warning"`.
  *
- * The title goes in the `title` slot, not the `title` attribute, so that the browser does
- * not show it as a tooltip on the whole box.
+ * The callout's title is part of its content. Carbon renders its `title` slot only when the
+ * `title` attribute is set too, and the browser would show that attribute as a tooltip on
+ * the whole box.
  */
 export function Callout({ type, title, children }: CalloutProps): ReactNode {
   const label = title ?? capitalize(type);
@@ -79,7 +80,7 @@ export function Callout({ type, title, children }: CalloutProps): ReactNode {
 
   return (
     <cds-callout-notification kind={WARNING_TYPES.has(type) ? 'warning' : 'info'}>
-      <span slot="title">{label}</span>
+      <strong>{label}</strong>
       <CalloutContext.Provider value>{children}</CalloutContext.Provider>
     </cds-callout-notification>
   );

@@ -77,6 +77,23 @@ cds-tab > :is(span, div):has(> svg) {
   vertical-align: middle;
 }
 
+/* An icon in a badge sits on the line of its text. */
+cds-tag > svg {
+  display: inline-block;
+  margin-inline-end: spacing.$spacing-02;
+  vertical-align: middle;
+}
+
+/*
+  A callout's title has a line of its own, in the weight of Carbon's notification titles.
+  Carbon lays the content out as a wrapping flex row, so the title takes its full width.
+*/
+cds-callout-notification > strong {
+  display: block;
+  inline-size: 100%;
+  font-weight: 600;
+}
+
 /* Tab panels: Carbon toggles `hidden`; the panel sits under the tab list. */
 cds-tabs + [role='tabpanel'],
 cds-tabs ~ [role='tabpanel'] {
@@ -389,7 +406,6 @@ cds-callout-notification[kind='warning']:not(:defined) {
   background: var(--cds-notification-background-warning);
 }
 
-cds-callout-notification:not(:defined) > [slot='title'],
 cds-accordion-item:not(:defined) > [slot='title'] {
   display: block;
   font-weight: 600;

@@ -61,13 +61,15 @@ describe('Callout', () => {
     }
   });
 
-  it('puts the title in the title slot, not the title attribute', () => {
+  // Carbon renders its `title` slot only when the `title` attribute is set too.
+  it('puts the title in the content, not the title slot or attribute', () => {
     const html = renderToStaticMarkup(
       <Callout type="tip" title="Heads up">
         Body
       </Callout>
     );
-    expect(html).toContain('<span slot="title">Heads up</span>');
+    expect(html).toContain('<strong>Heads up</strong>');
+    expect(html).not.toContain('slot="title"');
     expect(html).not.toContain('title="');
   });
 
