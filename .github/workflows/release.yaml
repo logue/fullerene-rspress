@@ -80,6 +80,7 @@ jobs:
         run: npm publish --dry-run --access public
 
       - name: Publish with provenance 🚀
+        if: ${{ !inputs.dry-run }}
         run: |
           npm --version
           npm publish --provenance --access public --loglevel verbose
