@@ -1,4 +1,3 @@
-import EditIcon from '@carbon/icons/es/edit/16.js';
 import TableOfContentsIcon from '@carbon/icons/es/table-of-contents/16.js';
 import UpToTopIcon from '@carbon/icons/es/up-to-top/16.js';
 import { useFrontmatter, useI18n, usePage, useSite } from '@rspress/core/runtime';
@@ -13,6 +12,7 @@ import {
 import { createElement, type MouseEvent, type ReactElement } from 'react';
 
 import { CarbonIcon, type IconDescriptor } from './CarbonIcon';
+import { EditLink } from './DocumentFooter';
 
 import type { Header } from '@rspress/core';
 
@@ -176,18 +176,7 @@ export const OutlinePanel = (): ReactElement => {
       </cds-side-nav-items>
       {editLink || enableScrollToTop ? (
         <div>
-          {editLink ? (
-            <cds-button
-              kind="ghost"
-              size="sm"
-              href={editLink.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {editLink.text}
-              <CarbonIcon icon={EditIcon} slot="icon" />
-            </cds-button>
-          ) : undefined}
+          <EditLink />
           {enableScrollToTop ? (
             <cds-button
               kind="ghost"

@@ -284,6 +284,11 @@ define.doc({
   base: '/fullerene-rspress/',
   route: { exclude: ['components/**'] },
   themeConfig: {
+    editLink: {
+      docRepoBaseUrl: 'https://github.com/logue/fullerene-rspress/edit/main/src-docs'
+    },
+    // Read from the Git history, so CI needs a full clone.
+    lastUpdated: true,
     socialLinks: [
       {
         icon: 'x',

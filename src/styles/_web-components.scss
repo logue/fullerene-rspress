@@ -258,6 +258,28 @@ cds-side-nav-items > div > p {
   font-size: 0.75rem;
 }
 
+/*
+  The end of a doc page: the edit link and the last update share a row, divided from the
+  previous and next pages by Carbon's subtle border.
+*/
+footer:not(:has(> p)) > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing.$spacing-03 spacing.$spacing-05;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-start: spacing.$spacing-09;
+  padding-block-end: spacing.$spacing-05;
+  border-block-end: 1px solid var(--cds-border-subtle);
+
+  > p {
+    @include type.type-style('helper-text-01');
+
+    margin: 0;
+    color: var(--cds-text-secondary);
+  }
+}
+
 /* Previous and next pages: two tiles side by side. */
 nav:has(> cds-clickable-tile) {
   display: grid;
