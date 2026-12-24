@@ -27,7 +27,13 @@ export default defineConfig({
 
 With the Rstack CLI, add it to `define.doc()` in `rstack.config.ts` in the same way.
 
-The plugin registers the prebuilt `dist/style.css` as a global style. You do not need a `theme/` directory, Sass, or `@carbon/styles`.
+The plugin registers the prebuilt `dist/style.css` as a global style. For the stylesheet alone, you do not need a `theme/` directory, Sass, or `@carbon/styles`.
+
+To also render Rspress components with Fullerene's Carbon Web Components, re-export the theme from your project's `theme/index.tsx`:
+
+```tsx title="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```
 
 ## Use the stylesheet without Rspress
 
