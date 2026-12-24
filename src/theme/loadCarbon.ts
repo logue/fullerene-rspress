@@ -6,6 +6,17 @@
  * imported dynamically from an effect, never at the top level of a module that Rspress
  * renders on the server.
  */
+
+/**
+ * Registers `cds-tab` before `cds-tabs`. On its first update, `cds-tabs` compares each
+ * tab's `value` property with its own. A tab that isn't registered yet has no such
+ * property, so every tab would be deselected and every panel hidden.
+ */
+const loadTabs = async (): Promise<void> => {
+  await import('@carbon/web-components/es/components/tabs/tab.js');
+  await import('@carbon/web-components/es/components/tabs/tabs.js');
+};
+
 let loading: Promise<unknown> | undefined;
 
 export const loadCarbon = (): Promise<unknown> => {
@@ -13,8 +24,7 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/notification/callout-notification.js'),
     import('@carbon/web-components/es/components/accordion/accordion.js'),
     import('@carbon/web-components/es/components/accordion/accordion-item.js'),
-    import('@carbon/web-components/es/components/tabs/tabs.js'),
-    import('@carbon/web-components/es/components/tabs/tab.js'),
+    loadTabs(),
     import('@carbon/web-components/es/components/list/unordered-list.js'),
     import('@carbon/web-components/es/components/list/ordered-list.js'),
     import('@carbon/web-components/es/components/list/list-item.js'),
