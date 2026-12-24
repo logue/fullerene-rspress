@@ -45,8 +45,9 @@ cds-list-item cds-ordered-list {
   margin-block: 0;
 }
 
+/* Carbon lays the tabs and their scroll buttons out in a row, so `display` stays flex. */
 cds-tabs {
-  display: block;
+  display: flex;
   margin-block-start: 1rem;
 }
 
