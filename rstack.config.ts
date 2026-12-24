@@ -8,6 +8,8 @@ import path from 'node:path';
 
 import prettierPlugin from 'eslint-config-prettier';
 
+import { remarkTreeCodeView } from './src/remark/treeCodeView';
+
 /** Parse package.json content */
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8')) as {
   name: string;
@@ -110,7 +112,8 @@ define.lib({
       },
       source: {
         entry: {
-          index: './src/index.ts'
+          index: './src/index.ts',
+          'remark-tree-view': './src/remark/treeCodeView.ts'
         }
       },
       output: {
@@ -142,6 +145,40 @@ define.lib({
         ],
         filename: {
           js: '[name].es.js'
+        },
+        sourceMap: true
+      },
+      tools: {
+        swc: {
+          jsc: {
+            transform: {
+              react: {
+                runtime: 'automatic'
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // Separate entry for Rspress globalComponents, whose name comes from the filename.
+      format: 'esm',
+      source: {
+        entry: {
+          TreeCodeView: './src/theme/TreeCodeView.tsx'
+        }
+      },
+      output: {
+        target: 'web',
+        cleanDistPath: false,
+        externals: [
+          /^@rspress\/core(\/|$)/,
+          /^@carbon\/web-components(\/|$)/,
+          /^react(\/|$)/,
+          /^react-dom(\/|$)/
+        ],
+        filename: {
+          js: '[name].js'
         },
         sourceMap: true
       },
@@ -239,6 +276,10 @@ define.doc({
   // Directory settings
   root: 'src-docs',
   outDir: 'docs',
+  markdown: {
+    globalComponents: [path.resolve(import.meta.dirname, 'src/theme/TreeCodeView.tsx')],
+    remarkPlugins: [remarkTreeCodeView]
+  },
   // The package name (@c60/rspress) differs from the repository name.
   base: '/fullerene-rspress/',
   route: { exclude: ['components/**'] },

@@ -17,4 +17,10 @@ describe('loadCarbon', () => {
     await loadCarbon();
     expect(registeredBeforeTabs.tab).toBe(true);
   });
+
+  it('registers the Carbon Tree View components', async () => {
+    await loadCarbon();
+    expect(customElements.get('cds-tree-view')).toBeDefined();
+    expect(customElements.get('cds-tree-node')).toBeDefined();
+  });
 });

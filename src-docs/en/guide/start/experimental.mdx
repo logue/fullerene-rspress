@@ -1,0 +1,43 @@
+---
+description: Experimental Fullerene features, including optional rendering for tree code fences.
+---
+
+# Experimental
+
+## Tree code fences
+
+The `tree` code-fence renderer is experimental and is not enabled by `pluginFullerene`. Register its Remark plugin and global component in your Rspress configuration:
+
+```ts title="rspress.config.ts"
+import { createRequire } from 'node:module';
+
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
+
+const require = createRequire(import.meta.url);
+
+export default defineConfig({
+  plugins: [pluginFullerene()],
+  markdown: {
+    remarkPlugins: [remarkTreeCodeView],
+    globalComponents: [require.resolve('@c60/rspress/experimental/tree-code-view')]
+  }
+});
+```
+
+With the Rstack CLI, add the same `markdown` options to `define.doc()` in `rstack.config.ts`. This requires re-exporting the Fullerene theme from your project's `theme/index.tsx` so Carbon's Tree View components are loaded:
+
+```tsx title="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```
+
+After enabling the feature, `tree` fences render as an expandable directory tree with Carbon icons:
+
+```tree
+[your project root]
+├── theme
+│   └── index.tsx
+├ rstack.config.ts or rspress.config.ts
+└── ...
+```

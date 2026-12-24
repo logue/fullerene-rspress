@@ -53,6 +53,16 @@
       "import": "./dist/theme.es.js",
       "default": "./dist/theme.es.js"
     },
+    "./experimental/remark-tree-view": {
+      "types": "./dist/remark/treeCodeView.d.ts",
+      "import": "./dist/remark-tree-view.es.js",
+      "default": "./dist/remark-tree-view.es.js"
+    },
+    "./experimental/tree-code-view": {
+      "types": "./dist/theme/TreeCodeView.d.ts",
+      "import": "./dist/TreeCodeView.js",
+      "default": "./dist/TreeCodeView.js"
+    },
     "./style.css": "./dist/style.css",
     "./cjk-ja.css": "./dist/cjk-ja.css",
     "./cjk-ko.css": "./dist/cjk-ko.css",
@@ -63,6 +73,9 @@
     "dist/index.d.ts",
     "dist/theme.es.js",
     "dist/theme",
+    "dist/remark",
+    "dist/remark-tree-view.es.js",
+    "dist/TreeCodeView.js",
     "dist/style.css",
     "dist/cjk-*.css",
     "README.md",

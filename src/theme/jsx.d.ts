@@ -68,6 +68,8 @@ declare module 'react' {
       'cds-table-header-row': CdsElement;
       'cds-table-row': CdsElement;
       'cds-tabs': CdsElement<{ value?: string }>;
+      'cds-tree-node': CdsElement<{ label: string; 'is-expanded'?: boolean }>;
+      'cds-tree-view': CdsElement<{ label: string }>;
       'cds-unordered-list': CdsElement;
       'cds-header': CdsElement;
       'cds-header-global-action': CdsElement<

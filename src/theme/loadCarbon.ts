@@ -51,6 +51,7 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/search/search.js'),
     import('@carbon/web-components/es/components/contained-list/contained-list.js'),
     import('@carbon/web-components/es/components/contained-list/contained-list-item.js'),
+    import('@carbon/web-components/es/components/tree-view/index.js'),
     import('@carbon/web-components/es/components/ui-shell/header.js'),
     import('@carbon/web-components/es/components/ui-shell/header-name.js'),
     import('@carbon/web-components/es/components/ui-shell/header-nav.js'),
