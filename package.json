@@ -14,7 +14,7 @@
     "c60",
     "webcomponents"
   ],
-  "homepage": "https://github.com/logue/fullerene-rspress?tab=readme-ov-file",
+  "homepage": "https://github.com/logue/fullerene-rspress",
   "bugs": {
     "url": "https://github.com/logue/fullerene-rspress/issues"
   },
@@ -116,7 +116,7 @@
     "@rsbuild/plugin-type-check": "^2.0.0",
     "@rsdoctor/agent-cli": "^0.1.2",
     "@rsdoctor/core": "^2.0.5",
-    "@rspress/core": "^2.2.0",
+    "@rspress/core": "^2.2.1",
     "@tsconfig/node-lts": "^26.0.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
