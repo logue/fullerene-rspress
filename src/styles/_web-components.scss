@@ -211,12 +211,23 @@ html.rp-dark cds-header-global-action > svg[data-appearance='light'] {
 }
 
 /*
-  Carbon shows its side nav from 66rem, Rspress its sidebar column from 1280px. In
-  between, the page leaves the side nav's width free.
+  Carbon folds its side nav away below 66rem and opens it over the page from the header's
+  menu button. Rspress keeps its sidebar column down to 769px, which would leave it empty,
+  and below that moves the column off screen, which would take the open side nav with it.
+  So below 66rem the column takes no space and has no transform or opacity of its own.
+  `html:root` outranks Rspress's class selectors.
 */
-@media (width >= 66rem) and (width < 1280px) {
-  div:has(> aside > cds-side-nav) {
-    padding-inline-start: 16rem;
+@media (width < 66rem) {
+  html:root aside:has(> cds-side-nav) {
+    position: fixed;
+    overflow: hidden;
+    inline-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

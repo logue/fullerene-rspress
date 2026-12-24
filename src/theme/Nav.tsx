@@ -21,7 +21,7 @@ import { OutlineAction, OutlinePanel, useHasOutline } from './Outline';
 import { SearchModal } from './Search';
 import { useHasSidebar } from './Sidebar';
 import { SwitchAppearance } from './SwitchAppearance';
-import { useRouterLinks } from './links';
+import { useRouterLinks, useSideNavLinks } from './links';
 import { HeaderNavEntries, SideNavHeaderEntries, useNavEntries } from './navItems';
 
 import type { SocialLink } from '@rspress/core';
@@ -119,7 +119,7 @@ export const Nav = (props: NavProps): ReactElement => {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
-  const sideNav = useRouterLinks<HTMLElement>();
+  const sideNav = useSideNavLinks();
 
   const title = site.themeConfig.locales.find(locale => locale.lang === lang)?.title ?? site.title;
   const socialLinks = site.themeConfig.socialLinks ?? [];

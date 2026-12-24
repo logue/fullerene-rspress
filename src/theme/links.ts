@@ -1,4 +1,10 @@
-import { cleanUrlByConfig, isExternalUrl, removeBase, withBase } from '@rspress/core/runtime';
+import {
+  cleanUrlByConfig,
+  isExternalUrl,
+  removeBase,
+  useLocation,
+  withBase
+} from '@rspress/core/runtime';
 import { useLinkNavigate } from '@rspress/core/theme-original';
 import { type RefObject, useEffect, useRef } from 'react';
 
@@ -73,6 +79,22 @@ export const useRouterLinks = <T extends HTMLElement>(): RefObject<T | null> => 
       root.removeEventListener('click', handleClick);
     };
   }, [navigate]);
+
+  return element;
+};
+
+/**
+ * `useRouterLinks` for a `cds-side-nav`, which on small screens opens over the page. It
+ * closes when the reader moves to another page, as a full page load would leave it.
+ * Carbon then resets the header's menu button itself.
+ */
+export const useSideNavLinks = (): RefObject<HTMLElement | null> => {
+  const element = useRouterLinks<HTMLElement>();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    element.current?.removeAttribute('expanded');
+  }, [element, pathname]);
 
   return element;
 };

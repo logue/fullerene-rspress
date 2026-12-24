@@ -2,7 +2,7 @@
 description: Install Fullerene and apply it with pluginFullerene, or use the stylesheet directly.
 ---
 
-import { PackageManagerTabs } from '@rspress/core/theme';
+import { PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
 
 # Getting started
 
@@ -16,6 +16,9 @@ import { PackageManagerTabs } from '@rspress/core/theme';
 
 Add the plugin to your Rspress configuration:
 
+<Tabs>
+<Tab label="Rspress">
+
 ```ts filename="rspress.config.ts"
 import { defineConfig } from '@rspress/core';
 import { pluginFullerene } from '@c60/rspress';
@@ -24,6 +27,21 @@ export default defineConfig({
   plugins: [pluginFullerene()]
 });
 ```
+
+</Tab>
+<Tab label="Rstack">
+
+```ts filename="rstack.config.ts"
+import { define } from 'rstack';
+import { pluginFullerene } from '@c60/rspress';
+
+defune.doc({
+  plugins: [pluginFullerene()]
+});
+```
+
+</Tab>
+</Tabs>
 
 With the Rstack CLI, add it to `define.doc()` in `rstack.config.ts` in the same way.
 
@@ -34,6 +52,31 @@ To also render Rspress components with Fullerene's Carbon Web Components, re-exp
 ```tsx filename="theme/index.tsx"
 export * from '@c60/rspress/theme';
 ```
+
+<Tabs>
+<Tab label="Rspress">
+
+```tree
+[your project root]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+</Tab>
+<Tab label="Rstack">
+
+```tree
+[your project root]
+├── theme
+│   └── index.tsx
+├ rstack.config.ts
+└── ...
+```
+
+</Tab>
+</Tabs>
 
 ## Use the stylesheet without Rspress
 

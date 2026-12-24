@@ -7,7 +7,7 @@ import {
 } from '@rspress/core/runtime';
 import { parseInlineMarkdownText, renderInlineMarkdown } from '@rspress/core/theme-original';
 
-import { externalLinkAttributes, toHref, useRouterLinks } from './links';
+import { externalLinkAttributes, toHref, useSideNavLinks } from './links';
 import { SideNavHeaderEntries, useNavEntries } from './navItems';
 
 import type { SidebarData } from '@rspress/core';
@@ -73,7 +73,7 @@ export const Sidebar = (): ReactElement => {
   const isActive = useActiveMatcher();
   const entries = useNavEntries();
   const t = useI18n();
-  const element = useRouterLinks<HTMLElement>();
+  const element = useSideNavLinks();
 
   return (
     <cds-side-nav ref={element} aria-label={t('menuTitle')} collapse-mode="responsive">
