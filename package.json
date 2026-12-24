@@ -99,7 +99,7 @@
     "@carbon/styles": "^1.122.0",
     "@ibm/plex-sans-jp": "3.0.0",
     "@ibm/plex-sans-kr": "1.1.0",
-    "@rsbuild/plugin-sass": "^2.1.0",
+    "@rsbuild/plugin-sass": "^2.1.1",
     "@rsbuild/plugin-type-check": "^2.0.0",
     "@rsdoctor/agent-cli": "^0.1.2",
     "@rsdoctor/core": "^2.0.5",
@@ -116,8 +116,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.6",
-    "rstack": "^0.10.2",
-    "taze": "^21.3.0",
+    "rstack": "^0.10.3",
+    "taze": "^21.4.0",
     "typescript": "^7.1.2"
   },
   "peerDependencies": {

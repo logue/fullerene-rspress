@@ -13,9 +13,5 @@
     "text": "Playground",
     "link": "/playground",
     "activeMatch": "/playground"
-  },
-  {
-    "text": "Rspress",
-    "link": "https://rspress.rs/"
   }
 ]

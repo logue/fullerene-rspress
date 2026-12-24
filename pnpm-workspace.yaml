@@ -31,6 +31,9 @@ allowBuilds:
 # cargo:
 #  enabled: true
 
+overrides:
+  parse5: '>=8.1.1'
+
 # Agent skills
 permissions:
   '@carbon/icon-helpers':

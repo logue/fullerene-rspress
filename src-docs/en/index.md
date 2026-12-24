@@ -1,10 +1,10 @@
 ---
-description: Fullerene, Logue's Rspress theme based on IBM Carbon, applied with one plugin.
+description: Fullerene theme for rspress, Logue's rspress theme based on IBM Carbon, applied with one plugin.
 pageType: home
 
 hero:
-  name: Fullerene
-  text: A design based on IBM Carbon
+  name: Fullerene for rspress
+  text: A design based on IBM Carbon.
   tagline: One plugin, plain CSS, Carbon tokens.
   image:
     src: /logo.png
@@ -16,6 +16,9 @@ hero:
     - theme: alt
       text: Playground
       link: /playground
+    - theme: alt
+      text: Rspress
+      link: https://rspress.rs/
 features:
   - title: One line to apply
     details: Add `pluginFullerene()` to the Rspress plugins. The theme needs no theme directory and no Sass.
