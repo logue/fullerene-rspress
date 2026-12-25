@@ -39,6 +39,8 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/button/button.js'),
     import('@carbon/web-components/es/components/code-snippet/code-snippet.js'),
     import('@carbon/web-components/es/components/combo-button/combo-button.js'),
+    import('@carbon/web-components/es/components/grid/grid.js'),
+    import('@carbon/web-components/es/components/grid/column.js'),
     import('@carbon/web-components/es/components/menu/menu.js'),
     import('@carbon/web-components/es/components/menu/menu-item.js'),
     import('@carbon/web-components/es/components/tag/tag.js'),

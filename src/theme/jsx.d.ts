@@ -31,6 +31,7 @@ declare module 'react' {
         /** Lit's default attribute name for `maxCollapsedNumberOfRows`. */
         maxcollapsednumberofrows?: number;
       }>;
+      'cds-column': CdsElement<{ sm?: string; md?: string; lg?: string; xlg?: string }>;
       'cds-combo-button': CdsElement<{
         label?: string;
         size?: 'sm' | 'md' | 'lg';
@@ -55,6 +56,7 @@ declare module 'react' {
       }>;
       'cds-contained-list': CdsElement<{ label?: string }>;
       'cds-contained-list-item': CdsElement;
+      'cds-grid': CdsElement<{ narrow?: boolean; 'full-width'?: boolean }>;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
       'cds-tab': CdsElement<{
