@@ -31,6 +31,13 @@ describe('CodeBlock', () => {
     expect(render({ filename: 'unknown' })).toContain('id="file"');
   });
 
+  it('limits the height only of code that gets a "Show more" button', () => {
+    const renderLines = (count: number) =>
+      renderToStaticMarkup(<CodeBlock>{'a\n'.repeat(count)}</CodeBlock>);
+    expect(renderLines(15)).toContain('maxcollapsednumberofrows="0"');
+    expect(renderLines(16)).not.toContain('maxcollapsednumberofrows');
+  });
+
   it('marks light and dark icons', () => {
     const html = render({
       filename: 'a.ts',

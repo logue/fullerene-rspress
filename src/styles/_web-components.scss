@@ -220,6 +220,21 @@ cds-code-snippet > * {
 }
 
 /*
+  Carbon's scrolling area is only as wide as the code, which puts the scrollbar of a
+  collapsed snippet beside the code instead of at the edge. The area is in the shadow DOM,
+  so the first line widens it: the snippet's width less Carbon's 1.5rem of padding and 1rem
+  for the scrollbar.
+*/
+cds-code-snippet[type='multi']:defined {
+  container-type: inline-size;
+
+  > :first-child {
+    display: inline-block;
+    min-inline-size: calc(100cqi - 2.5rem);
+  }
+}
+
+/*
   A titled code block: the title is the snippet's caption, a header row on the snippet's
   own layer, divided from the code by Carbon's subtle border.
 */

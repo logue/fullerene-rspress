@@ -27,6 +27,9 @@ const textOf = (node: ReactNode): string => {
   return '';
 };
 
+/** The number of lines that Carbon shows before its "Show more" button. */
+const COLLAPSED_LINES = 15;
+
 /** Shiki's lines: what is inside the `<code>` of the `<pre>` that Rspress passes in. */
 const linesOf = (pre: ReactNode): ReactNode => {
   if (!isValidElement<WithChildren>(pre)) {
@@ -81,6 +84,10 @@ const CaptionIcon = ({ icon }: { icon: TitleIcon }): ReactElement =>
  * variables, and the snippet brings Carbon's copy button and its "Show more" for long
  * code. Lines never wrap; long lines scroll sideways.
  *
+ * Carbon limits the height of every snippet but leaves its padding out when it decides on
+ * the button, so code just under the limit would scroll without one. Code that is short
+ * enough to need no button gets no limit.
+ *
  * Rspress's own options that Carbon's snippet has no counterpart for (the wrap toggle,
  * line numbers, `fold` and `height`) are not shown. A `filename` or `title`,
  * when the block has one, is the snippet's caption. As in Rspress, a `filename` gets the
@@ -97,8 +104,14 @@ export const CodeBlock = ({
     return <>{children}</>;
   }
   const lines = linesOf(children);
+  const text = textOf(lines).replace(/\n$/, '');
   const snippet = (
-    <cds-code-snippet type="multi" copy-text={textOf(lines).replace(/\n$/, '')} data-lang={lang}>
+    <cds-code-snippet
+      type="multi"
+      copy-text={text}
+      maxcollapsednumberofrows={text.split('\n').length > COLLAPSED_LINES ? undefined : 0}
+      data-lang={lang}
+    >
       {lines}
     </cds-code-snippet>
   );

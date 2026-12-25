@@ -28,6 +28,8 @@ declare module 'react' {
       'cds-code-snippet': CdsElement<{
         type?: 'single' | 'multi' | 'inline';
         'copy-text'?: string;
+        /** Lit's default attribute name for `maxCollapsedNumberOfRows`. */
+        maxcollapsednumberofrows?: number;
       }>;
       'cds-combo-button': CdsElement<{
         label?: string;
