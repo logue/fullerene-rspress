@@ -29,7 +29,7 @@ html:root {
   /* layout: Carbon's UI shell sizes (header 3rem, side nav 16rem, pinned to the left) */
   --rp-nav-height: 3rem;
   --rp-sidebar-width: 16rem;
-  // The outline lives in Carbon's right panel (cds-header-panel), so its column takes no room.
+  // The outline column takes room only where it shows; see `[data-outline]`.
   --rp-outline-width: 0px;
   --rp-sidebar-padding: 0;
   --rp-sidebar-margin-left: 0px;

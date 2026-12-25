@@ -19,9 +19,6 @@ import type { Header } from '@rspress/core';
 /** The id that ties the header action to the panel it opens. */
 const OUTLINE_PANEL_ID = 'outline-panel';
 
-/** Rspress's outline column is replaced by the panel; see `OutlinePanel`. */
-export const Outline = (): undefined => undefined;
-
 /** Whether the page shows an outline: a doc page that has headings and allows one. */
 export const useHasOutline = (): boolean => {
   const { page } = usePage();
@@ -77,7 +74,10 @@ const ReadingProgressIcon = ({ percent }: { percent: number }): ReactElement => 
   </svg>
 );
 
-/** The header action that opens the outline panel and shows reading progress. */
+/**
+ * The header action that opens the outline panel and shows reading progress. The stylesheet
+ * hides it while the outline column shows.
+ */
 export const OutlineAction = (): ReactElement => {
   const t = useI18n();
   const [percent] = useReadPercent();
@@ -113,15 +113,13 @@ const HeadingText = ({ header }: { header: Header }): ReactElement => (
 );
 
 /**
- * The outline ("On this page") in Carbon's UI shell right panel, opened from the
- * header. It is laid out like the sidebar: a heading with subheadings becomes a
- * `cds-side-nav-menu` whose first item is the heading itself.
+ * The headings of the page, laid out like the sidebar: a heading with subheadings becomes
+ * a `cds-side-nav-menu` whose first item is the heading itself.
  *
- * Choosing a heading closes the panel, which covers the page on small screens. The
- * edit link and back-to-top action follow the headings as ghost buttons. The LLM copy
+ * The edit link and back-to-top action follow the headings as ghost buttons. The LLM copy
  * and open rows of Rspress's outline are not shown.
  */
-export const OutlinePanel = (): ReactElement => {
+const OutlineContent = (): ReactElement => {
   const t = useI18n();
   const { site } = useSite();
   const headers = useDynamicToc();
@@ -129,21 +127,8 @@ export const OutlinePanel = (): ReactElement => {
   const editLink = useEditLink();
   const enableScrollToTop = site.themeConfig.enableScrollToTop ?? true;
 
-  const close = (event: MouseEvent<HTMLElement>): void => {
-    const picked = event.nativeEvent
-      .composedPath()
-      .some(node => node instanceof HTMLAnchorElement && node.hash !== '');
-    if (picked) {
-      event.currentTarget.removeAttribute('expanded');
-      const action = document.querySelector(
-        `cds-header-global-action[panel-id="${OUTLINE_PANEL_ID}"]`
-      );
-      action?.removeAttribute('active');
-    }
-  };
-
   return (
-    <cds-header-panel id={OUTLINE_PANEL_ID} aria-label={t('outlineTitle')} onClick={close}>
+    <>
       <cds-side-nav-items>
         {groupHeaders(headers).map(({ header, children }) =>
           children.length > 0 ? (
@@ -191,6 +176,59 @@ export const OutlinePanel = (): ReactElement => {
           ) : undefined}
         </div>
       ) : undefined}
+    </>
+  );
+};
+
+/**
+ * The outline ("On this page") in Carbon's UI shell right panel, opened from the header.
+ * It serves screens with no room for the outline column, and overview pages, where Rspress
+ * has no such column.
+ *
+ * Choosing a heading closes the panel, which covers the page.
+ */
+export const OutlinePanel = (): ReactElement => {
+  const t = useI18n();
+
+  const close = (event: MouseEvent<HTMLElement>): void => {
+    const picked = event.nativeEvent
+      .composedPath()
+      .some(node => node instanceof HTMLAnchorElement && node.hash !== '');
+    if (picked) {
+      event.currentTarget.removeAttribute('expanded');
+      const action = document.querySelector(
+        `cds-header-global-action[panel-id="${OUTLINE_PANEL_ID}"]`
+      );
+      action?.removeAttribute('active');
+    }
+  };
+
+  return (
+    <cds-header-panel id={OUTLINE_PANEL_ID} aria-label={t('outlineTitle')} onClick={close}>
+      <OutlineContent />
     </cds-header-panel>
+  );
+};
+
+/**
+ * The outline in Rspress's column beside the page. The stylesheet shows it, in place of the
+ * header action and its panel, on screens with room for it.
+ */
+export const Outline = (): ReactElement | undefined => {
+  const t = useI18n();
+  const [percent] = useReadPercent();
+
+  if (!useHasOutline()) {
+    return undefined;
+  }
+
+  return (
+    <nav data-outline="" aria-label={t('outlineTitle')}>
+      <p>
+        {t('outlineTitle')}
+        <ReadingProgressIcon percent={percent} />
+      </p>
+      <OutlineContent />
+    </nav>
   );
 };

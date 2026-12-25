@@ -462,7 +462,8 @@ cds-header-panel[expanded] {
 }
 
 /* The edit link and back-to-top action under the outline. */
-cds-header-panel > div {
+cds-header-panel > div,
+[data-outline] > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -470,12 +471,56 @@ cds-header-panel > div {
   border-block-start: 1px solid var(--cds-border-subtle);
 }
 
+/*
+  The outline column. From Carbon's xlg breakpoint the page has room for it beside the
+  sidebar and the text, so it always shows and the header action and its panel, which hold
+  the same outline, go away. Below that the action opens the panel.
+*/
+@media (width < 82rem) {
+  [data-outline] {
+    display: none;
+  }
+}
+
+@media (width >= 82rem) {
+  html:root:has([data-outline]) {
+    --rp-outline-width: 16rem;
+  }
+
+  html:root:has([data-outline]) :is(cds-header-global-action[panel-id], cds-header-panel) {
+    display: none;
+  }
+
+  html:root aside:has(> [data-outline]) {
+    flex-shrink: 0;
+    overflow-y: auto;
+    box-shadow: none;
+  }
+}
+
+[data-outline] > p {
+  @include type.type-style('heading-compact-01');
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 1rem 0.5rem;
+  color: var(--cds-text-primary);
+
+  > svg {
+    fill: currentcolor;
+  }
+}
+
 /* The outline action's ring: a subtle track, filled with the interactive colour. */
-cds-header-global-action[panel-id] > svg > circle {
+cds-header-global-action[panel-id] > svg > circle,
+[data-outline] > p > svg > circle {
   stroke: var(--cds-border-subtle);
 }
 
-cds-header-global-action[panel-id] > svg > circle + circle {
+cds-header-global-action[panel-id] > svg > circle + circle,
+[data-outline] > p > svg > circle + circle {
   stroke: var(--cds-border-interactive);
 }
 
