@@ -9,6 +9,8 @@ import { PageTab, PageTabs } from '@rspress/core/theme';
 
 `PageTabs` splits one page into several views, and the outline follows the open view. A page can contain only one `PageTabs`. This page uses it for the sections below.
 
+The open tab is kept in the URL's query (`?page=1` for the second tab), so a link can point to it. The tabs are Carbon's, so the arrow keys move between them. `tabPosition` has no effect in this theme.
+
 <PageTabs>
 <PageTab label="Usage">
 

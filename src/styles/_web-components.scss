@@ -186,6 +186,29 @@ cds-ai-label:not(:defined) {
   display: none;
 }
 
+/*
+  The views of `PageTabs`. The open one is named on <body>, which a script sets before the
+  first paint. More than 16 views would not fit any tab list.
+*/
+[data-page-tab] {
+  display: none;
+}
+
+/* The tab list already sets a view off, so its first heading drops Rspress's divider. */
+html:root [data-page-tab] > h2:first-child {
+  margin-block-start: spacing.$spacing-05;
+
+  &::before {
+    display: none;
+  }
+}
+
+@for $index from 0 through 15 {
+  body[data-page-tabs-active-index='#{$index}'] [data-page-tab='#{$index}'] {
+    display: block;
+  }
+}
+
 /* ─── Code blocks and the Markdown actions ──────────────────────────────── */
 
 /*
