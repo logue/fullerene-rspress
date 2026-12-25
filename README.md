@@ -52,6 +52,7 @@ export * from '@c60/rspress/theme';
 | `PageTabs`                                      | `cds-tabs`, `cds-tab` (the URL keeps the open tab)        |
 | `Prompt`                                        | `cds-tile` with `cds-ai-label`, `cds-button`              |
 | `SourceCode`                                    | `cds-button`                                              |
+| Page title and Markdown actions                 | `cds-page-header-content`, `cds-combo-button`             |
 | Overview pages                                  | `cds-grid` with `cds-clickable-tile` or `cds-tile`        |
 | Lists                                           | `cds-unordered-list`, `cds-ordered-list`, `cds-list-item` |
 | Tables                                          | `cds-table` and its parts                                 |

@@ -59,6 +59,7 @@ declare module 'react' {
       'cds-grid': CdsElement<{ narrow?: boolean; 'full-width'?: boolean }>;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
+      'cds-page-header-content': CdsElement;
       'cds-tab': CdsElement<{
         value?: string;
         target?: string;

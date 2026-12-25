@@ -43,6 +43,7 @@ export const loadCarbon = (): Promise<unknown> => {
     import('@carbon/web-components/es/components/grid/column.js'),
     import('@carbon/web-components/es/components/menu/menu.js'),
     import('@carbon/web-components/es/components/menu/menu-item.js'),
+    import('@carbon/web-components/es/components/page-header/page-header-content.js'),
     import('@carbon/web-components/es/components/tag/tag.js'),
     import('@carbon/web-components/es/components/tile/tile.js'),
     import('@carbon/web-components/es/components/tile/clickable-tile.js'),

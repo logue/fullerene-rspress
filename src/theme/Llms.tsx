@@ -51,7 +51,7 @@ const fetchMarkdown = async (url: string): Promise<string> => {
 type MenuItem = { title: string; href?: string; onClick?: () => void; icon?: ReactNode };
 
 /**
- * The Markdown actions under a page title, as one Carbon combo button: the button copies
+ * The Markdown actions beside a page title, as one Carbon combo button: the button copies
  * the page as Markdown, and its menu holds the view options (copy the Markdown link,
  * view the Markdown, open in a chat).
  *

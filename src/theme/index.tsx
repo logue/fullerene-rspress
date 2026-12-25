@@ -18,6 +18,7 @@ export { Badge } from './Badge';
 export { Callout } from './Callout';
 export { CodeBlock } from './CodeBlock';
 export { DocFooter, EditLink, LastUpdated } from './DocumentFooter';
+export { DocHeader } from './DocumentHeader';
 export { HomeBackground, HomeFeature, HomeFooter, HomeHero } from './Home';
 export { Layout } from './Layout';
 export { LlmsContainer } from './Llms';
