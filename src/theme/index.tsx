@@ -25,6 +25,8 @@ export { getCustomMDXComponent } from './mdx';
 export { Nav } from './Nav';
 export { Outline } from './Outline';
 export { PrevNextPage } from './PreviousNextPage';
+export { Prompt } from './Prompt';
 export { Sidebar } from './Sidebar';
+export { SourceCode } from './SourceCode';
 export { SwitchAppearance } from './SwitchAppearance';
 export { Tab, Tabs } from './Tabs';

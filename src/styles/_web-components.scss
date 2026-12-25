@@ -101,6 +101,91 @@ cds-tabs ~ [role='tabpanel'] {
   padding-block: 1rem;
 }
 
+/* A link to source code stands on a line of its own. */
+[data-source-code] {
+  margin-block: spacing.$spacing-05;
+}
+
+/* ─── Prompts for AI tools ──────────────────────────────────────────────── */
+
+/* Carbon paints the AI border under a transparent one, which Rspress's reset removes. */
+cds-tile[ai-label] {
+  border: 1px solid transparent;
+}
+
+cds-tile[data-prompt] {
+  margin-block: spacing.$spacing-06;
+
+  > header {
+    /* Keeps the text clear of the AI label in the corner. */
+    padding-inline-end: spacing.$spacing-08;
+
+    > p {
+      @include type.type-style('body-01');
+
+      margin: 0;
+      color: var(--cds-text-secondary);
+    }
+
+    > p:first-child {
+      @include type.type-style('label-01');
+    }
+
+    > p:nth-child(2) {
+      @include type.type-style('heading-02');
+
+      margin-block: spacing.$spacing-02;
+      color: var(--cds-text-primary);
+    }
+  }
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: spacing.$spacing-03;
+    margin-block-start: spacing.$spacing-05;
+  }
+
+  > pre {
+    @include type.type-style('code-02');
+
+    margin: spacing.$spacing-05 0 0;
+    padding: spacing.$spacing-05;
+    background: var(--cds-background);
+    color: var(--cds-text-primary);
+    font-family: var(--c60-font-mono);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  > pre[hidden] {
+    display: none;
+  }
+}
+
+/* Carbon's popover has a fixed 20rem limit, which runs off the narrowest phones. */
+cds-ai-label > [slot='body-text'] {
+  max-inline-size: calc(100vw - 6.5rem);
+}
+
+cds-ai-label > [slot='body-text'] > p {
+  @include type.type-style('body-01');
+
+  margin: 0;
+  color: var(--cds-text-primary);
+
+  &:first-child {
+    @include type.type-style('heading-01');
+
+    margin-block-end: spacing.$spacing-03;
+  }
+}
+
+/* Its popover text shows only once Carbon can put it in the popover. */
+cds-ai-label:not(:defined) {
+  display: none;
+}
+
 /* ─── Code blocks and the Markdown actions ──────────────────────────────── */
 
 /*

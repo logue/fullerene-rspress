@@ -49,6 +49,8 @@ export * from '@c60/rspress/theme';
 | `::: warning`, `danger`, `caution`, `important` | `cds-callout-notification kind="warning"`                 |
 | `::: details`                                   | `cds-accordion`                                           |
 | `Tabs`, `Tab`, `PackageManagerTabs`, `CdnTabs`  | `cds-tabs`, `cds-tab` (Carbon switches the panels)        |
+| `Prompt`                                        | `cds-tile` with `cds-ai-label`, `cds-button`              |
+| `SourceCode`                                    | `cds-button`                                              |
 | Lists                                           | `cds-unordered-list`, `cds-ordered-list`, `cds-list-item` |
 | Tables                                          | `cds-table` and its parts                                 |
 

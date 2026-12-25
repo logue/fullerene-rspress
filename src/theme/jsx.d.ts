@@ -15,6 +15,7 @@ declare module 'react' {
     interface IntrinsicElements {
       'cds-accordion': CdsElement;
       'cds-accordion-item': CdsElement<{ open?: boolean }>;
+      'cds-ai-label': CdsElement<{ size?: 'mini' | '2xs' | 'xs' | 'sm'; alignment?: string }>;
       'cds-callout-notification': CdsElement<{ kind?: 'info' | 'warning' }>;
       'cds-clickable-tile': CdsElement<LinkAttributes>;
       'cds-button': CdsElement<

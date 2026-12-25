@@ -7,11 +7,11 @@ import { Prompt } from '@rspress/core/theme';
 
 # Prompt
 
-`Prompt` shows instructions that readers can copy into their AI tools.
+`Prompt` shows instructions that readers can copy into their AI tools. It is a Carbon tile with an [AI label](https://carbondesignsystem.com/components/ai-label/usage/): select **AI** in the corner to see what the prompt is for.
 
 ## Usage
 
-Click the card to copy the whole prompt.
+The copy button copies the whole prompt, also while it is collapsed. Unlike in Rspress, clicking elsewhere on the card doesn't copy it.
 
 ```mdx filename="index.mdx"
 import { Prompt } from '@rspress/core/theme';
@@ -59,6 +59,26 @@ import { Prompt } from '@rspress/core/theme';
 
 </Prompt>
 
+## Set the AI label's text
+
+`explanation` replaces the text in the AI label's popover. Only this theme has this prop.
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt
+  title="Summarize the changelog"
+  prompt="Summarize the changes in the latest release."
+  explanation="Works with any agent that can read this repository."
+/>
+```
+
+<Prompt
+  title="Summarize the changelog"
+  prompt="Summarize the changes in the latest release."
+  explanation="Works with any agent that can read this repository."
+/>
+
 ## Props
 
 ```ts
@@ -74,5 +94,7 @@ interface PromptProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultCollapsed?: boolean;
   /** Show the children instead of a prompt. @default false */
   custom?: boolean;
+  /** What the AI label's popover says. Fullerene only. */
+  explanation?: React.ReactNode;
 }
 ```
