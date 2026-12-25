@@ -1,3 +1,5 @@
+@use '@carbon/styles/scss/type';
+@use '@carbon/styles/scss/spacing';
 @use 'sass:list';
 @use 'sass:meta';
 @use 'fonts';
@@ -169,4 +171,93 @@ html:root {
 
 .rp-link::after {
   font-family: Twemoji;
+}
+
+/*
+  The filter of an overview page. Rspress keeps the field inside `Overview`, with no way to
+  swap it for `cds-search`, so the native field is drawn as Carbon's medium search under a
+  form label. `html:root` outranks Rspress's own rules, including its dark mode ones.
+*/
+html:root .rp-overview-search {
+  --fullerene-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15,14.3L10.7,10c1.9-2.3,1.6-5.8-0.7-7.7S4.2,0.7,2.3,3S0.7,8.8,3,10.7c2,1.7,5,1.7,7,0l4.3,4.3L15,14.3z M2,6.5 C2,4,4,2,6.5,2S11,4,11,6.5S9,11,6.5,11S2,9,2,6.5z'/%3E%3C/svg%3E");
+  --fullerene-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z'/%3E%3C/svg%3E");
+
+  position: relative;
+  flex-direction: column;
+  gap: spacing.$spacing-03;
+  align-items: stretch;
+  /* As wide as the code blocks below it. */
+  max-inline-size: 48rem;
+  margin-block-end: spacing.$spacing-06;
+
+  /* The magnifier: a 16px icon centred in the field's 40px square. */
+  &::before {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    block-size: 2.5rem;
+    inline-size: 2.5rem;
+    background: var(--cds-icon-secondary);
+    content: '';
+    mask: var(--fullerene-search-icon) center / 1rem no-repeat;
+    pointer-events: none;
+  }
+}
+
+html:root .rp-overview-search__label {
+  @include type.type-style('label-01');
+
+  color: var(--cds-text-secondary);
+}
+
+html:root .rp-overview-search__input {
+  @include type.type-style('body-compact-01');
+
+  appearance: none;
+  block-size: 2.5rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding-block: 0;
+  padding-inline: 2.5rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--cds-border-strong);
+  border-radius: 0;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  background: var(--cds-field);
+  color: var(--cds-text-primary);
+  text-overflow: ellipsis;
+  transition: none;
+
+  &:focus {
+    border-color: var(--cds-border-strong);
+    outline: 2px solid var(--cds-focus);
+    box-shadow: none;
+  }
+
+  &::placeholder {
+    color: var(--cds-text-placeholder);
+    opacity: 1;
+  }
+
+  &::-webkit-search-cancel-button {
+    block-size: 2.5rem;
+    inline-size: 2.5rem;
+    margin: 0;
+    background: var(--cds-icon-primary);
+    mask: var(--fullerene-close-icon) center / 1rem no-repeat;
+    opacity: 1;
+  }
+}
+
+/* What the filter says when nothing matches. */
+html:root .rp-overview__empty {
+  @include type.type-style('body-01');
+
+  padding: spacing.$spacing-05;
+  border-radius: 0;
+  background: var(--cds-layer-01);
+  color: var(--cds-text-secondary);
+  font-style: normal;
+  text-align: start;
 }
