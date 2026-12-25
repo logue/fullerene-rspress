@@ -1,4 +1,5 @@
 [
   { "type": "section-header", "label": "Components" },
-  { "type": "dir", "name": "components", "label": "Doc Components" }
+  { "type": "dir", "name": "components", "label": "Doc Components" },
+  { "type": "dir", "name": "experimental", "label": "Experimental" }
 ]

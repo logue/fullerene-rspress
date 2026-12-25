@@ -1,12 +1,39 @@
 ---
-description: Experimental Fullerene features, including optional rendering for tree code fences.
+description: Tree shows a tree code fence as an expandable directory tree. Experimental.
+overviewHeaders: []
 ---
 
-# Experimental
+# Tree
 
-## Tree code fences
+A `tree` code fence is shown as an expandable directory tree with Carbon icons (`cds-tree-view`).
 
-The `tree` code-fence renderer is experimental and is not enabled by `pluginFullerene`. Register its Remark plugin and global component in your Rspress configuration:
+:::warning Experimental
+This feature is Fullerene's own, not part of Rspress. It is off by default and may change.
+:::
+
+## Usage
+
+````md filename="index.md"
+```tree
+[your project root]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+````
+
+```tree
+[your project root]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+## Enable the feature
+
+`pluginFullerene` doesn't enable this feature. Register its Remark plugin and global component in your Rspress configuration:
 
 ```ts filename="rspress.config.ts"
 import { createRequire } from 'node:module';
@@ -30,14 +57,4 @@ With the Rstack CLI, add the same `markdown` options to `define.doc()` in `rstac
 
 ```tsx filename="theme/index.tsx"
 export * from '@c60/rspress/theme';
-```
-
-After enabling the feature, `tree` fences render as an expandable directory tree with Carbon icons:
-
-```tree
-[your project root]
-├── theme
-│   └── index.tsx
-├ rspress.config.ts
-└── ...
 ```
