@@ -1,4 +1,4 @@
-import { describe, expect, it, rs } from 'rstack/test';
+import { afterEach, describe, expect, it, rs } from 'rstack/test';
 
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -6,7 +6,11 @@ import { Prompt } from '@/theme/Prompt';
 import { SourceCode } from '@/theme/SourceCode';
 
 // The real modules need Rspress's build-time virtual modules.
-rs.mock('@rspress/core/runtime', () => ({ useI18n: () => (key: string) => key }));
+let lang = 'en';
+rs.mock('@rspress/core/runtime', () => ({
+  useI18n: () => (key: string) => key,
+  useLang: () => lang
+}));
 rs.mock('@rspress/core/theme-original', () => ({
   copyToClipboard: () => Promise.resolve(true),
   Prompt: () => <i>original</i>,
@@ -14,6 +18,18 @@ rs.mock('@rspress/core/theme-original', () => ({
 }));
 
 describe('Prompt', () => {
+  afterEach(() => {
+    lang = 'en';
+  });
+
+  it('has its default texts in the page language', () => {
+    lang = 'ja';
+    const html = renderToStaticMarkup(<Prompt prompt="Do it" />);
+    expect(html).toContain('<p>AI エージェント向け</p><p>エージェント用プロンプト</p>');
+    expect(html).toContain('button-label="情報を表示"');
+    expect(html).toContain('このテキストは AI ツール向けに書かれています。');
+  });
+
   it('is a tile with an AI label, collapsed at first', () => {
     const html = renderToStaticMarkup(<Prompt title="Set up" description="Copy" prompt="Do it" />);
     expect(html).toMatch(/^<cds-tile data-prompt="">/);

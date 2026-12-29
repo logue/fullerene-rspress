@@ -2,6 +2,8 @@
 import { codeBlockIcons, IconCodeFile, SvgWrapper } from '@rspress/core/theme';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 
+import { useThemeText } from './i18n';
+
 import type { CodeBlockProps } from '@rspress/core/theme-original';
 
 type TitleIcon = NonNullable<CodeBlockProps['titleIcon']>;
@@ -100,6 +102,7 @@ export const CodeBlock = ({
   lang = 'txt',
   children
 }: CodeBlockProps): ReactElement => {
+  const themeText = useThemeText();
   if (import.meta.env.SSG_MD) {
     return <>{children}</>;
   }
@@ -109,6 +112,10 @@ export const CodeBlock = ({
     <cds-code-snippet
       type="multi"
       copy-text={text}
+      tooltip-content={themeText.copyCode}
+      feedback={themeText.copied}
+      show-more-text={themeText.showMore}
+      show-less-text={themeText.showLess}
       maxcollapsednumberofrows={text.split('\n').length > COLLAPSED_LINES ? undefined : 0}
       data-lang={lang}
     >

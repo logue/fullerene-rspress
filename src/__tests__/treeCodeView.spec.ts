@@ -1,6 +1,19 @@
-import { describe, expect, it } from 'rstack/test';
+import { describe, expect, it, rs } from 'rstack/test';
 
-import { parseTreeCode } from '@/theme/TreeCodeView';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { parseTreeCode, TreeCodeView } from '@/theme/TreeCodeView';
+
+// The real module needs Rspress's build-time virtual modules.
+rs.mock('@rspress/core/runtime', () => ({ useLang: () => 'ja' }));
+
+describe('TreeCodeView', () => {
+  it('has its label in the page language', () => {
+    const html = renderToStaticMarkup(createElement(TreeCodeView, { code: 'a.ts' }));
+    expect(html).toContain('<cds-tree-view label="ディレクトリ構成">');
+  });
+});
 
 describe('parseTreeCode', () => {
   it('parses nested directories, files, and short branch markers', () => {

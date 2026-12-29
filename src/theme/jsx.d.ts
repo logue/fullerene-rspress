@@ -15,7 +15,11 @@ declare module 'react' {
     interface IntrinsicElements {
       'cds-accordion': CdsElement;
       'cds-accordion-item': CdsElement<{ open?: boolean }>;
-      'cds-ai-label': CdsElement<{ size?: 'mini' | '2xs' | 'xs' | 'sm'; alignment?: string }>;
+      'cds-ai-label': CdsElement<{
+        size?: 'mini' | '2xs' | 'xs' | 'sm';
+        alignment?: string;
+        'button-label'?: string;
+      }>;
       'cds-callout-notification': CdsElement<{ kind?: 'info' | 'warning' }>;
       'cds-clickable-tile': CdsElement<LinkAttributes>;
       'cds-button': CdsElement<
@@ -28,6 +32,12 @@ declare module 'react' {
       'cds-code-snippet': CdsElement<{
         type?: 'single' | 'multi' | 'inline';
         'copy-text'?: string;
+        /** Text of the copy button's tooltip. */
+        'tooltip-content'?: string;
+        /** What the copy button says after copying. */
+        feedback?: string;
+        'show-more-text'?: string;
+        'show-less-text'?: string;
         /** Lit's default attribute name for `maxCollapsedNumberOfRows`. */
         maxcollapsednumberofrows?: number;
       }>;
@@ -36,6 +46,7 @@ declare module 'react' {
         label?: string;
         size?: 'sm' | 'md' | 'lg';
         'menu-alignment'?: string;
+        'tooltip-content'?: string;
         disabled?: boolean;
       }>;
       'cds-menu': CdsElement;

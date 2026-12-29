@@ -2,6 +2,7 @@ import Document16 from '@carbon/icons/es/document/16.js';
 import Folder16 from '@carbon/icons/es/folder/16.js';
 
 import { CarbonIcon } from './CarbonIcon';
+import { useThemeText } from './i18n';
 
 import type { ReactElement } from 'react';
 
@@ -77,13 +78,14 @@ const TreeNodes = ({
   });
 
 export const TreeCodeView = ({ code }: { code: string }): ReactElement | undefined => {
+  const { directoryStructure } = useThemeText();
   const entries = parseTreeCode(code);
   if (entries.length === 0) {
     return undefined;
   }
 
   return (
-    <cds-tree-view label="Directory structure">
+    <cds-tree-view label={directoryStructure}>
       <TreeNodes entries={entries} />
     </cds-tree-view>
   );

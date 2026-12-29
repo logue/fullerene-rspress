@@ -1,6 +1,6 @@
 import CopyLinkIcon from '@carbon/icons/es/copy--link/16.js';
 import MarkdownIcon from '@carbon/icons/es/markdown/16.js';
-import { useI18n, useLang, useSite } from '@rspress/core/runtime';
+import { useI18n, useSite } from '@rspress/core/runtime';
 import {
   copyToClipboard,
   IconAnthropic,
@@ -13,6 +13,7 @@ import {
 import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { CarbonIcon } from './CarbonIcon';
+import { useThemeText } from './i18n';
 
 const DEFAULT_OPTIONS: LlmsViewOptionsItem[] = [
   'markdownLink',
@@ -20,14 +21,6 @@ const DEFAULT_OPTIONS: LlmsViewOptionsItem[] = [
   'chatgpt',
   'claude'
 ];
-
-/** Rspress has no text for "copied", so the feedback follows Carbon's own wording. */
-const COPIED: Record<string, string> = {
-  en: 'Copied!',
-  ja: 'コピーしました',
-  ko: '복사했습니다',
-  zh: '已复制'
-};
 
 const DEV_WARNING =
   'Warning: Markdown content is unavailable in development mode; run `rspress build` to use this feature.';
@@ -61,7 +54,7 @@ type MenuItem = { title: string; href?: string; onClick?: () => void; icon?: Rea
  */
 export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefined => {
   const t = useI18n();
-  const lang = useLang();
+  const { chatQuestion, copied: copiedText, moreActions } = useThemeText();
   const { site } = useSite();
   const { pathname } = useMdUrl();
   const reference = useRef<HTMLDivElement>(null);
@@ -75,7 +68,7 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
   const items = useMemo((): MenuItem[] => {
     const markdownUrl =
       typeof window === 'undefined' ? pathname : new URL(pathname, globalThis.location.origin).href;
-    const q = `Read ${markdownUrl}, I want to ask questions about it.`;
+    const q = chatQuestion.replace('{{url}}', () => markdownUrl);
     const builtin: Record<string, MenuItem> = {
       markdownLink: {
         title: t('copyMarkdownLinkText'),
@@ -108,7 +101,7 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
       const { icon } = option;
       return [{ ...option, icon: typeof icon === 'string' ? <SvgWrapper icon={icon} /> : icon }];
     });
-  }, [options, pathname, t]);
+  }, [chatQuestion, options, pathname, t]);
 
   useEffect(() => {
     const element = reference.current;
@@ -160,7 +153,7 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
     return undefined;
   }
 
-  const label = copied ? (COPIED[lang.split('-')[0] ?? ''] ?? COPIED.en) : t('copyMarkdownText');
+  const label = copied ? copiedText : t('copyMarkdownText');
 
   return (
     <div className="rp-not-doc" ref={reference}>
@@ -169,6 +162,7 @@ export const LlmsContainer = (_props: LlmsContainerProps): ReactElement | undefi
           label={label}
           size="sm"
           menu-alignment="bottom"
+          tooltip-content={moreActions}
           disabled={busy || undefined}
         >
           <cds-menu>

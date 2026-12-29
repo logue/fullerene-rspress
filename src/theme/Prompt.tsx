@@ -12,6 +12,7 @@ import {
 import { type ReactElement, type ReactNode, useEffect, useState } from 'react';
 
 import { CarbonIcon } from './CarbonIcon';
+import { useThemeText } from './i18n';
 
 /** How long the copy button says that the prompt was copied. */
 const COPIED_DURATION = 2000;
@@ -74,10 +75,11 @@ const PromptActions = ({
  * don't act as a whole when they hold other controls.
  */
 export const Prompt = ({ explanation, ...original }: PromptProps): ReactElement => {
+  const themeText = useThemeText();
   const {
     custom = false,
-    title = 'Agent Prompt',
-    eyebrow = 'For your Agent',
+    title = themeText.promptTitle,
+    eyebrow = themeText.promptEyebrow,
     description,
     prompt = '',
     defaultCollapsed = true,
@@ -111,13 +113,15 @@ export const Prompt = ({ explanation, ...original }: PromptProps): ReactElement 
           <pre hidden={collapsed}>{prompt}</pre>
         </>
       )}
-      <cds-ai-label slot="ai-label" size="xs" alignment="bottom-end">
+      <cds-ai-label
+        slot="ai-label"
+        size="xs"
+        alignment="bottom-end"
+        button-label={themeText.showInformation}
+      >
         <div slot="body-text">
           <p>{eyebrow}</p>
-          <p>
-            {explanation ??
-              'This text is written for AI tools. Give it to your AI agent, and check the result before you use it.'}
-          </p>
+          <p>{explanation ?? themeText.promptExplanation}</p>
         </div>
       </cds-ai-label>
     </cds-tile>

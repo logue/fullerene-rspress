@@ -7,7 +7,9 @@ import { Callout, CalloutParagraph } from '@/theme/Callout';
 import { CodeBlock } from '@/theme/CodeBlock';
 import { Tab, Tabs } from '@/theme/Tabs';
 
-// The real module needs Rspress's build-time virtual modules.
+// The real modules need Rspress's build-time virtual modules.
+let lang = 'en';
+rs.mock('@rspress/core/runtime', () => ({ useLang: () => lang }));
 rs.mock('@rspress/core/theme', () => ({
   codeBlockIcons: { '.zig': () => <svg id="zig" /> },
   IconCodeFile: () => <svg id="file" />,
@@ -36,6 +38,14 @@ describe('CodeBlock', () => {
       renderToStaticMarkup(<CodeBlock>{'a\n'.repeat(count)}</CodeBlock>);
     expect(renderLines(15)).toContain('maxcollapsednumberofrows="0"');
     expect(renderLines(16)).not.toContain('maxcollapsednumberofrows');
+  });
+
+  it('has its button texts in the page language', () => {
+    lang = 'zh';
+    const html = render({});
+    lang = 'en';
+    expect(html).toContain('show-more-text="展开更多" show-less-text="收起"');
+    expect(html).toContain('tooltip-content="复制到剪贴板" feedback="已复制"');
   });
 
   it('marks light and dark icons', () => {
