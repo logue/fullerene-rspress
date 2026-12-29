@@ -421,6 +421,53 @@ cds-header-global-action[href] > span {
   }
 }
 
+/*
+  The language switcher: a flag in the 3rem square of a header action. The trigger's text
+  is its accessible name and isn't shown. The menu opens towards the start, because the
+  trigger is near the end of the page.
+*/
+cds-header-menu[data-languages] {
+  block-size: 100%;
+}
+
+cds-header-menu[data-languages]::part(trigger) {
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 3rem;
+  padding: 0;
+  font-size: 0;
+}
+
+cds-header-menu[data-languages]::part(trigger)::before {
+  content: var(--c60-flag);
+  font-family: Twemoji, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Keeps the flag out of the accessible name. */
+@supports (content: 'a' / 'b') {
+  cds-header-menu[data-languages]::part(trigger)::before {
+    content: var(--c60-flag) / '';
+  }
+}
+
+cds-header-menu[data-languages]::part(trigger-icon) {
+  display: none;
+}
+
+cds-header-menu[data-languages]::part(menu-body) {
+  inset-inline: auto 0;
+}
+
+[data-flag] {
+  margin-inline-end: spacing.$spacing-03;
+  font-family: Twemoji, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
 /* Only the icon for the theme in effect shows in the light and dark switch. */
 html:not(.rp-dark) cds-header-global-action > svg[data-appearance='dark'],
 html.rp-dark cds-header-global-action > svg[data-appearance='light'] {

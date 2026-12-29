@@ -1,4 +1,4 @@
-import { useLangsMenu, useVersionsMenu } from '@rspress/core/dist/theme/components/Nav/hooks.js';
+import { useVersionsMenu } from '@rspress/core/dist/theme/components/Nav/hooks.js';
 import { matchNavbar, useI18n, useLocation, useNav } from '@rspress/core/runtime';
 
 import { externalLinkAttributes, toHref } from './links';
@@ -49,13 +49,13 @@ const collectLinks = (item: NavItem, pathname: string): NavLink[] => {
 };
 
 /**
- * Rspress's nav config, plus its language and version switchers, as one list for the
- * Carbon header. Left and right items share Carbon's single menu bar, left first.
+ * Rspress's nav config, plus its version switcher, as one list for the Carbon header.
+ * Left and right items share Carbon's single menu bar, left first. The language switcher
+ * is one of the header's actions (see `LanguageMenu`).
  */
 export const useNavEntries = (): NavEntry[] => {
   const navList = useNav();
   const { pathname } = useLocation();
-  const langs = useLangsMenu();
   const versions = useVersionsMenu();
   const t = useI18n();
 
@@ -84,14 +84,6 @@ export const useNavEntries = (): NavEntry[] => {
     };
   });
 
-  if (langs.items.length > 1) {
-    entries.push({
-      kind: 'menu',
-      text: langs.activeValue ?? t('languagesText'),
-      active: false,
-      links: langs.items.map(item => ({ ...item, active: item.text === langs.activeValue }))
-    });
-  }
   if (versions.items.length > 1) {
     entries.push({
       kind: 'menu',

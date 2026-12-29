@@ -3,6 +3,7 @@ import { NoSSR, useI18n, useLang, useSite, withBase } from '@rspress/core/runtim
 import { type ReactElement, useEffect, useState } from 'react';
 
 import { CarbonIcon } from './CarbonIcon';
+import { LanguageMenu } from './LanguageMenu';
 import { OutlineAction, OutlinePanel, useHasOutline } from './Outline';
 import { SearchModal } from './Search';
 import { useHasSidebar } from './Sidebar';
@@ -29,6 +30,7 @@ const canSwitchAppearance = (darkMode: unknown): boolean =>
  *   opens the page outline in Carbon's right panel and shows reading progress. Social links keep `href`, so they stay
  *   real links; Carbon shows no tooltip on a linked action. On phones they move to the side
  *   nav, because the header has no room for them.
+ * - The language switcher is a `cds-header-menu` among the actions, at every width.
  *
  * The `before*` and `after*` slots that Rspress's `Nav` takes keep roughly their places.
  */
@@ -99,6 +101,7 @@ export const Nav = (props: NavProps): ReactElement => {
             <CarbonIcon icon={SearchIcon} slot="icon" />
           </cds-header-global-action>
           {hasOutline ? <OutlineAction /> : undefined}
+          <LanguageMenu />
           {canSwitchAppearance(site.themeConfig.darkMode) ? <SwitchAppearance /> : undefined}
           <SocialActions />
           {afterNavMenu}
