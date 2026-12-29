@@ -105,7 +105,12 @@ const linkAttributes = (link: NavLink): Record<string, string | undefined> => ({
   ...(link.rel ? { rel: link.rel } : {})
 });
 
-/** The nav entries as children of `cds-header-nav`. */
+/**
+ * The nav entries as children of `cds-header-nav`.
+ *
+ * An entry is active on every page of its section, so `aria-current` is `true` and not
+ * `page`. Carbon also leaves out the style of the active item when it is `page`.
+ */
 export const HeaderNavEntries = ({ entries }: { entries: NavEntry[] }): ReactElement => (
   <>
     {entries.map((entry, index) =>
@@ -121,7 +126,7 @@ export const HeaderNavEntries = ({ entries }: { entries: NavEntry[] }): ReactEle
               key={linkIndex}
               {...linkAttributes(link)}
               is-active={link.active || undefined}
-              aria-current={link.active ? 'page' : undefined}
+              aria-current={link.active ? 'true' : undefined}
             >
               {link.text}
             </cds-header-menu-item>
@@ -132,7 +137,7 @@ export const HeaderNavEntries = ({ entries }: { entries: NavEntry[] }): ReactEle
           key={index}
           {...linkAttributes(entry)}
           is-active={entry.active || undefined}
-          aria-current={entry.active ? 'page' : undefined}
+          aria-current={entry.active ? 'true' : undefined}
         >
           {entry.text}
         </cds-header-nav-item>
