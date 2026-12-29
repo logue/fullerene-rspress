@@ -1,0 +1,34 @@
+---
+title: API
+description: pluginFullerene、stylesheetPath、PLUGIN_NAME、および style.css エクスポートのリファレンスです。
+---
+
+# API
+
+## pluginFullerene()
+
+```ts
+function pluginFullerene(): RspressPlugin;
+```
+
+テーマのスタイルシートをグローバルスタイルとして登録する Rspress プラグインを返します。
+
+## stylesheetPath
+
+```ts
+const stylesheetPath: string;
+```
+
+ビルド済みスタイルシート（`dist/style.css`）の絶対パスです。スタイルシートを別のツールに渡す必要があるときに使います。
+
+## PLUGIN_NAME
+
+```ts
+const PLUGIN_NAME: '@c60/rspress';
+```
+
+プラグインが Rspress に伝える名前です。
+
+## @c60/rspress/style.css
+
+パッケージからエクスポートされる、ビルド済みのスタイルシートです。[はじめに](/guide/start/getting-started#use-the-stylesheet-without-rspress)を参照してください。

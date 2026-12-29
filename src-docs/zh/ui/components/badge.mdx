@@ -1,0 +1,108 @@
+---
+description: Badge 显示小型行内标签，渲染为 Carbon 的标签（tag）。
+overviewHeaders: []
+---
+
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+# Badge
+
+`Badge` 显示小型行内标签。Fullerene 将其渲染为 Carbon 的 tag（`cds-tag`）。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="NEW" type="info" />
+```
+
+<Badge text="NEW" type="info" />
+
+## 类型
+
+每种类型都有自己的标签颜色，遵循 Carbon 的[状态调色板](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/#status-color-palette)。Carbon 的 tag 没有黄色，因此 Fullerene 为 `warning` 添加了黄色。
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+```
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+
+## 描边样式
+
+Carbon 的描边 tag 没有自己的颜色，因此使用 `outline` 时所有类型的外观都相同。
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+```
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+
+## 自定义子元素
+
+```mdx filename="index.mdx"
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>搜索</span>
+</Badge>
+```
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>搜索</span>
+</Badge>
+
+## 与文字同行
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+与文字同行 <Badge text="新" />
+```
+
+与文字同行 <Badge text="新" />
+
+## 在标题中使用
+
+```mdx
+### H3 标题 <Badge text="信息" type="info" />
+
+#### H4 标题 <Badge text="警告" type="warning" />
+```
+
+### H3 标题 <Badge text="信息" type="info" />
+
+#### H4 标题 <Badge text="警告" type="warning" />
+
+## Props
+
+```ts
+interface BadgeProps {
+  /** 徽章的内容。优先于 `text`。 */
+  children?: React.ReactNode;
+  /** @default 'tip' */
+  type?: 'tip' | 'info' | 'warning' | 'danger';
+  text?: string;
+  /** @default false */
+  outline?: boolean;
+}
+```

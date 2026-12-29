@@ -1,0 +1,38 @@
+---
+description: CodeBlockRuntime 在浏览器中高亮代码，渲染为 Carbon 的代码片段。
+overviewHeaders: []
+---
+
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+# CodeBlockRuntime
+
+`CodeBlockRuntime` 在浏览器中高亮代码。与 Markdown 中编写的[代码块](/guide/use-mdx/code-blocks/)一样，Fullerene 将其渲染为 Carbon 的代码片段。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+```
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+
+:::warning
+
+仅当代码在构建时未知时才使用 `CodeBlockRuntime`。它会将高亮器添加到页面的 JavaScript 中。
+
+:::
+
+## Props
+
+```ts
+interface CodeBlockRuntimeProps {
+  lang: string;
+  title?: string;
+  code: string;
+  /** Shiki 的选项，例如 `transformers`。 */
+  shikiOptions?: object;
+}
+```

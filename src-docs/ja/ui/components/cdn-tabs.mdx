@@ -1,0 +1,94 @@
+---
+description: CdnTabs は、jsDelivr、unpkg、または独自の CDN からパッケージを読み込む HTML タグを表示します。
+overviewHeaders: []
+---
+
+import { CdnTabs } from '@rspress/core/theme';
+
+# CdnTabs
+
+`CdnTabs` は、パッケージの CSS ファイルと JavaScript ファイルを CDN から読み込む `<link>` タグと `<script>` タグを出力します。Rspress 2.2.0 以降が必要です。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+```
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+
+## CDN を選ぶ
+
+`cdns` を使うと、組み込みの CDN の中から表示するものと、その順番を指定できます。
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+
+## 独自の CDN を追加する
+
+`additionalTabs` を使うと、組み込みのタブの後ろに独自の配信元を追加できます。
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+
+## Props
+
+```ts
+type CdnProvider = {
+  /** タブの中で一意の名前。`label` を省略した場合はラベルにもなります。 */
+  name: string;
+  label?: string;
+  getUrl: (packageName: string, file: string) => string;
+  icon?: React.ReactNode;
+};
+
+type CdnTabsProps = {
+  /** パッケージ名とバージョン。例: `bootstrap@5` */
+  package: string;
+  /** パッケージのルートから見た CSS と JavaScript のパス。 */
+  files: ReadonlyArray<string>;
+  /** 既定値は jsDelivr と unpkg です。 */
+  cdns?: ReadonlyArray<'jsdelivr' | 'unpkg'>;
+  additionalTabs?: ReadonlyArray<CdnProvider>;
+};
+```

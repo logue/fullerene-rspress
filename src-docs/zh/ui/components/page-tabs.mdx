@@ -1,0 +1,49 @@
+---
+description: PageTabs 将一个页面拆分为多个视图，每个视图都有自己的目录。
+overviewHeaders: []
+---
+
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+# PageTabs
+
+`PageTabs` 将一个页面拆分为多个视图，目录会跟随当前打开的视图。一个页面只能包含一个 `PageTabs`。本页的以下部分就使用了它。
+
+当前打开的标签页保存在 URL 的查询参数中（第二个标签页为 `?page=1`），因此可以直接链接到它。标签页来自 Carbon，可以使用方向键切换。`tabPosition` 在本主题中不起作用。
+
+<PageTabs>
+<PageTab label="用法">
+
+## 基本用法
+
+```mdx filename="index.mdx"
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+<PageTabs>
+<PageTab label="用法">
+
+## 基本用法
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+</PageTab>
+</PageTabs>
+```
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+```ts
+interface PageTabProps {
+  label: string;
+  children: React.ReactNode;
+}
+```
+
+</PageTab>
+</PageTabs>

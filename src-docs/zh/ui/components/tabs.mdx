@@ -1,0 +1,178 @@
+---
+description: Tabs 和 Tab 用于切换内容面板，渲染为 Carbon 的标签页。
+overviewHeaders: []
+---
+
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+# Tabs/Tab
+
+`Tabs` 和 `Tab` 用于切换内容面板。Fullerene 将它们渲染为 Carbon 的标签页（`cds-tabs` 和 `cds-tab`）。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab label="标签页 1">标签页 1 的内容</Tab>
+  <Tab label="标签页 2">标签页 2 的内容</Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab label="标签页 1">标签页 1 的内容</Tab>
+  <Tab label="标签页 2">标签页 2 的内容</Tab>
+</Tabs>
+
+## 代码块
+
+````mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+````
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+
+## 自定义标签
+
+```mdx filename="index.mdx"
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub 仓库设置
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab 仓库设置
+  </Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub 仓库设置
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab 仓库设置
+  </Tab>
+</Tabs>
+
+## 将标签与内容分开
+
+使用 `values` 可以将标签与面板分开定义，使用 `defaultValue` 可以选择最初打开的标签页：
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: '苹果', value: 'apple' },
+    { label: '橙子', value: 'orange' },
+    { label: '香蕉', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">这是苹果</Tab>
+  <Tab value="orange">这是橙子</Tab>
+  <Tab value="banana">这是香蕉</Tab>
+</Tabs>
+```
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: '苹果', value: 'apple' },
+    { label: '橙子', value: 'orange' },
+    { label: '香蕉', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">这是苹果</Tab>
+  <Tab value="orange">这是橙子</Tab>
+  <Tab value="banana">这是香蕉</Tab>
+</Tabs>
+
+## Props
+
+```ts
+interface TabsProps {
+  children: React.ReactNode;
+  values?: { label: React.ReactNode; value: string; disabled?: boolean }[];
+  /** @default 0 */
+  defaultIndex?: number;
+  defaultValue?: string;
+  onChange?: (index: number) => void;
+}
+
+interface TabProps {
+  label?: React.ReactNode;
+  value?: string;
+  disabled?: boolean;
+  children: React.ReactNode;
+}
+```
+
+:::warning 与 Rspress 的区别
+
+可以指定 `groupId`、`tabPosition` 和 `keepDOM`，但它们不起作用。具有相同 `groupId` 的标签页不会同步切换。
+
+:::

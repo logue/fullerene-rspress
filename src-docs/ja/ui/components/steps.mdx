@@ -1,0 +1,42 @@
+---
+description: Steps は、見出しとその内容を番号付きの手順として表示します。
+overviewHeaders: []
+---
+
+import { Steps } from '@rspress/core/theme';
+
+# Steps
+
+`Steps` は、見出しとその下の内容を番号付きの手順として表示します。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { Steps } from '@rspress/core/theme';
+
+<Steps>
+
+### 手順 1
+
+手順 1 の内容です。
+
+### 手順 2
+
+手順 2 の内容です。
+
+</Steps>
+```
+
+<Steps>
+
+### 手順 1
+
+手順 1 の内容です。
+
+### 手順 2
+
+手順 2 の内容です。
+
+</Steps>
+
+`<Steps>` の直下にある `h2` から `h6` までの見出しが、それぞれ新しい手順の始まりになります。

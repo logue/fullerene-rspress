@@ -1,0 +1,60 @@
+---
+description: Tree は、tree コードフェンスを開閉できるディレクトリツリーとして表示します。実験的な機能です。
+overviewHeaders: []
+---
+
+# Tree
+
+`tree` コードフェンスは、Carbon のアイコンが付いた、開閉できるディレクトリツリー（`cds-tree-view`）として表示されます。
+
+:::warning 実験的機能
+これは Rspress の機能ではなく、Fullerene 独自の機能です。既定では無効で、今後変更される可能性があります。
+:::
+
+## 使い方
+
+````md filename="index.md"
+```tree
+[プロジェクトルート]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+````
+
+```tree
+[プロジェクトルート]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+## 機能を有効にする
+
+`pluginFullerene` だけでは、この機能は有効になりません。Rspress の設定で、Remark プラグインとグローバルコンポーネントを登録してください。
+
+```ts filename="rspress.config.ts"
+import { createRequire } from 'node:module';
+
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
+
+const require = createRequire(import.meta.url);
+
+export default defineConfig({
+  plugins: [pluginFullerene()],
+  markdown: {
+    remarkPlugins: [remarkTreeCodeView],
+    globalComponents: [require.resolve('@c60/rspress/experimental/tree-code-view')]
+  }
+});
+```
+
+Rstack CLI を使う場合は、`rstack.config.ts` の `define.doc()` に同じ `markdown` オプションを追加します。また、Carbon の Tree View コンポーネントを読み込むために、プロジェクトの `theme/index.tsx` で Fullerene テーマを再エクスポートする必要があります。
+
+```tsx filename="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```

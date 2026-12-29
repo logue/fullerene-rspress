@@ -1,0 +1,53 @@
+---
+description: ドキュメントのページで Markdown、MDX、React コンポーネント、Rspress の組み込みコンポーネントを使う方法を説明します。
+---
+
+# MDX と React コンポーネント
+
+Rspress は Markdown だけでなく、コンテンツを柔軟に作成できる [MDX](https://mdxjs.com/) にも対応しています。
+
+## Markdown
+
+MDX は Markdown のスーパーセットなので、これまでどおり Markdown を書けます。たとえば次のとおりです。
+
+```md
+# Hello world
+```
+
+## コンポーネントを使う
+
+Markdown ファイルで React コンポーネントを使うには、ファイルの拡張子を `.mdx` にします。
+
+```mdx
+// docs/index.mdx
+import { CustomComponent } from './custom';
+
+# Hello world
+
+<CustomComponent />
+```
+
+## Rspress の組み込みコンポーネントを使う
+
+import { Tabs, Tab } from '@rspress/core/theme';
+
+<Tabs>
+
+<Tab label="foo.js">
+
+```js
+console.log('foo');
+```
+
+</Tab>
+<Tab label="bar.js">
+
+```js
+console.log('bar');
+```
+
+</Tab>
+
+</Tabs>
+
+各組み込みコンポーネントのデモは、[ドキュメントコンポーネント](/ui/components/)を参照してください。

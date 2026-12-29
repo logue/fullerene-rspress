@@ -20,6 +20,11 @@ describe('pluginFullerene', () => {
     expect(pluginFullerene().globalStyles).toBe(stylesheetPath);
   });
 
+  it('words the 404 page itself', async () => {
+    const texts = await pluginFullerene().i18nSource?.({});
+    expect(texts?.takeMeHomeText.ja).toBe('ホームに戻る');
+  });
+
   it('resolves the stylesheet next to the module as an absolute path', () => {
     expect(path.isAbsolute(stylesheetPath)).toBe(true);
     expect(path.basename(stylesheetPath)).toBe('style.css');

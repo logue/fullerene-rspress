@@ -1,0 +1,38 @@
+---
+description: CodeBlockRuntime は、ブラウザー上でコードをハイライトします。Carbon のコードスニペットとして描画されます。
+overviewHeaders: []
+---
+
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+# CodeBlockRuntime
+
+`CodeBlockRuntime` は、ブラウザー上でコードをハイライトします。Fullerene では、Markdown で書いた[コードブロック](/guide/use-mdx/code-blocks/)と同じく、Carbon のコードスニペットとして描画します。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { CodeBlockRuntime } from '@rspress/core/theme';
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+```
+
+<CodeBlockRuntime lang="js" title="index.js" code={`console.log('Hello World!')`} />
+
+:::warning
+
+`CodeBlockRuntime` は、ビルド時に内容が決まらないコードにだけ使ってください。ページの JavaScript にハイライターが追加されます。
+
+:::
+
+## Props
+
+```ts
+interface CodeBlockRuntimeProps {
+  lang: string;
+  title?: string;
+  code: string;
+  /** `transformers` など、Shiki のオプション。 */
+  shikiOptions?: object;
+}
+```

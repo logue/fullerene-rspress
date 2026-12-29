@@ -1,0 +1,40 @@
+---
+description: SourceCode 链接到 GitHub 或 GitLab 仓库中的文件。
+overviewHeaders: []
+---
+
+import { SourceCode } from '@rspress/core/theme';
+
+# SourceCode
+
+`SourceCode` 链接到仓库中的源代码。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { SourceCode } from '@rspress/core/theme';
+
+<SourceCode href="https://github.com/logue/fullerene-rspress/blob/main/src/theme/Tabs.tsx" />
+```
+
+<SourceCode href="https://github.com/logue/fullerene-rspress/blob/main/src/theme/Tabs.tsx" />
+
+## GitLab
+
+```mdx filename="index.mdx"
+import { SourceCode } from '@rspress/core/theme';
+
+<SourceCode href="https://gitlab.com/gitlab-org/gitlab" platform="gitlab" />
+```
+
+<SourceCode href="https://gitlab.com/gitlab-org/gitlab" platform="gitlab" />
+
+## Props
+
+```ts
+interface SourceCodeProps {
+  href: string;
+  /** 决定图标。@default 'github' */
+  platform?: 'github' | 'gitlab';
+}
+```

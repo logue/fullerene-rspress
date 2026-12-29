@@ -1,0 +1,129 @@
+---
+description: 安装 Fullerene 并通过 pluginFullerene 应用，或直接使用样式表。
+---
+
+import { CdnTabs, PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
+
+# 快速开始
+
+## 安装
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+需要 `@rspress/core` 2.2 或更高版本以及 React 19 或更高版本作为 peer dependencies。
+
+## 使用 AI 智能体进行设置
+
+复制以下提示词，即可让 AI 智能体安装并应用主题；你也可以按照本页的说明自行设置：
+
+<Prompt
+  title="设置 Fullerene"
+  description="复制此提示词，并在你的 Rspress 项目中发送给 AI 智能体。"
+  prompt={`请在此项目中设置 Fullerene (@c60/rspress)，它是一个基于 IBM Carbon 的 Rspress 主题。
+
+1. 确认项目使用 @rspress/core 2.2 或更高版本以及 React 19 或更高版本。如果不满足，请停止并告诉我。
+2. 使用项目的包管理器将 @c60/rspress 安装为开发依赖。
+3. 找到 Rspress 配置：rspress.config.ts 中的 defineConfig()，或 rstack.config.ts 中的 define.doc()。从 '@c60/rspress' 导入 { pluginFullerene }，并将 pluginFullerene() 添加到 plugins 中。保留现有的插件和设置。
+4. 打开项目根目录下的 theme/index.tsx（如不存在则创建），并添加这一行: export \* from '@c60/rspress/theme'; 如果文件中已有重新导出 '@rspress/core/theme-original' 全部内容的行，请用这一行替换它。保留所有其他导出：它们优先于主题的导出。
+5. 不要为主题安装 Sass 或 @carbon/styles，主题不需要它们。
+6. 运行文档构建，并修复由此设置引起的错误。
+7. 告诉我你修改了哪些文件，以及哪些现有的主题组件或样式可能与 Fullerene 冲突。`}
+   />
+
+## 应用主题 {#apply-the-theme}
+
+将插件添加到 Rspress 配置中：
+
+<Tabs>
+<Tab label="Rspress">
+
+```ts filename="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+
+export default defineConfig({
+  plugins: [pluginFullerene()]
+});
+```
+
+</Tab>
+<Tab label="Rstack">
+
+```ts filename="rstack.config.ts"
+import { define } from 'rstack';
+import { pluginFullerene } from '@c60/rspress';
+
+define.doc({
+  plugins: [pluginFullerene()]
+});
+```
+
+</Tab>
+</Tabs>
+
+使用 Rstack CLI 时，以同样的方式将其添加到 `rstack.config.ts` 的 `define.doc()` 中。
+
+该插件将预构建的 `dist/style.css` 注册为全局样式。如果只使用样式表，则不需要 `theme/` 目录、Sass 或 `@carbon/styles`。
+
+若要同时使用 Fullerene 的 Carbon Web Components 渲染 Rspress 组件，请在项目的 `theme/index.tsx` 中重新导出主题：
+
+```tsx filename="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```
+
+<Tabs>
+<Tab label="Rspress">
+
+```tree
+[项目根目录]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+</Tab>
+<Tab label="Rstack">
+
+```tree
+[项目根目录]
+├── theme
+│   └── index.tsx
+├ rstack.config.ts
+└── ...
+```
+
+</Tab>
+</Tabs>
+
+## 智能体技能
+
+该软件包包含一个名为 `fullerene-docs` 的技能，用于告诉 AI 智能体在快速开始页面中应使用哪些组件。使用 pnpm 12.11 或更高版本时，请在 `pnpm-workspace.yaml` 中允许它，然后运行 `pnpm install`：
+
+```yaml filename="pnpm-workspace.yaml"
+permissions:
+  '@c60/rspress':
+    skills: true
+```
+
+pnpm 会将该技能链接到项目中已有的智能体技能目录，例如 `.claude/skills` 或 `.agents/skills`。若要自行选择目录，请设置 [`skills.dirs`](https://pnpm.io/agent-skills)；pnpm 全局配置中的列表优先于项目配置。
+
+## 在 Rspress 之外使用样式表 {#use-the-stylesheet-without-rspress}
+
+样式表也可以单独导入：
+
+```css filename="theme/style.css"
+@import '@c60/rspress/style.css';
+```
+
+在不使用打包工具的页面中，可从 CDN 加载：
+
+<CdnTabs package="@c60/rspress" files={['dist/style.css']} />
+
+颜色令牌根据 `html` 元素上的 `rp-dark` 类切换。添加或移除该类即可在浅色和深色主题之间切换。
+
+:::tip
+
+本站“Markdown 和 MDX”下的页面展示了应用主题后的容器、代码块及其他 Rspress 元素。
+
+:::

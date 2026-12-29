@@ -1,0 +1,139 @@
+---
+description: BundlerTabs 在带有打包工具图标的 Carbon 标签页中显示各打包工具的配置。
+overviewHeaders: []
+---
+
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+# BundlerTabs
+
+`BundlerTabs` 显示各打包工具的配置。它是本主题独有的组件，因此项目必须[重新导出主题](/guide/start/getting-started#apply-the-theme)。
+
+## 用法
+
+将每个 `Tab` 的 `value` 设为一个打包工具。标签页会显示该打包工具的图标和名称，其中的代码块会以该打包工具的配置文件命名：
+
+````mdx filename="index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+<BundlerTabs>
+<Tab value="rstack">
+
+```ts
+import { define } from 'rstack';
+
+define.app({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+<Tab value="vite">
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+</BundlerTabs>
+````
+
+<BundlerTabs>
+<Tab value="rstack">
+
+```ts
+import { define } from 'rstack';
+
+define.app({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+<Tab value="vite">
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+</BundlerTabs>
+
+## 支持的打包工具
+
+| `value`  | 标签   | 文件名             |
+| -------- | ------ | ------------------ |
+| `rstack` | Rstack | `rstack.config.ts` |
+| `vite`   | Vite   | `vite.config.ts`   |
+
+使用其他 `value` 的 `Tab` 是普通标签页，因此请为其指定 `label`。
+
+## 其他文件和命令
+
+只有 JavaScript 和 TypeScript 代码块会自动加上文件名。已指定 `filename` 或 `title` 的代码块会保留其设置：
+
+````mdx filename="index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+<BundlerTabs defaultValue="vite">
+<Tab value="rstack">
+
+```sh
+pnpm add -D rstack
+```
+
+```ts filename="src/env.d.ts"
+/// <reference types="rstack/types" />
+```
+
+</Tab>
+<Tab value="vite">
+
+```sh
+pnpm add -D vite
+```
+
+```ts filename="src/vite-env.d.ts"
+/// <reference types="vite/client" />
+```
+
+</Tab>
+</BundlerTabs>
+````
+
+<BundlerTabs defaultValue="vite">
+<Tab value="rstack">
+
+```sh
+pnpm add -D rstack
+```
+
+```ts filename="src/env.d.ts"
+/// <reference types="rstack/types" />
+```
+
+</Tab>
+<Tab value="vite">
+
+```sh
+pnpm add -D vite
+```
+
+```ts filename="src/vite-env.d.ts"
+/// <reference types="vite/client" />
+```
+
+</Tab>
+</BundlerTabs>
+
+## Props
+
+`BundlerTabs` 接受与 [`Tabs`](/ui/components/tabs#props) 相同的 props，但 `values` 除外。在 `Tab` 上指定 `label` 会替换打包工具的名称，并保留图标。

@@ -3,7 +3,7 @@ import { codeBlockIcons, IconCodeFile, SvgWrapper } from '@rspress/core/theme';
 import { isValidElement, type ReactElement, type ReactNode, useContext } from 'react';
 
 import { BundlerContext } from './BundlerTabs';
-import { useThemeText } from './i18n';
+import { useThemeText } from './useThemeText';
 
 import type { CodeBlockProps } from '@rspress/core/theme-original';
 

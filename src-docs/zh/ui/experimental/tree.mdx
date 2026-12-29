@@ -1,0 +1,60 @@
+---
+description: Tree 将 tree 代码围栏显示为可展开的目录树。实验性功能。
+overviewHeaders: []
+---
+
+# Tree
+
+`tree` 代码围栏会显示为带有 Carbon 图标、可展开的目录树（`cds-tree-view`）。
+
+:::warning 实验性功能
+此功能由 Fullerene 提供，并非 Rspress 的一部分。它默认关闭，且可能会发生变化。
+:::
+
+## 用法
+
+````md filename="index.md"
+```tree
+[项目根目录]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+````
+
+```tree
+[项目根目录]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+## 启用该功能
+
+`pluginFullerene` 不会启用此功能。请在 Rspress 配置中注册其 Remark 插件和全局组件：
+
+```ts filename="rspress.config.ts"
+import { createRequire } from 'node:module';
+
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+import { remarkTreeCodeView } from '@c60/rspress/experimental/remark-tree-view';
+
+const require = createRequire(import.meta.url);
+
+export default defineConfig({
+  plugins: [pluginFullerene()],
+  markdown: {
+    remarkPlugins: [remarkTreeCodeView],
+    globalComponents: [require.resolve('@c60/rspress/experimental/tree-code-view')]
+  }
+});
+```
+
+使用 Rstack CLI 时，请将相同的 `markdown` 选项添加到 `rstack.config.ts` 的 `define.doc()` 中。此外，需要在项目的 `theme/index.tsx` 中重新导出 Fullerene 主题，以便加载 Carbon 的 Tree View 组件：
+
+```tsx filename="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```

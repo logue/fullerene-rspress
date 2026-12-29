@@ -1,0 +1,131 @@
+---
+description: Callout は、ヒント、警告、注記を目立たせて表示します。Carbon のコールアウト通知として描画されます。
+overviewHeaders: []
+---
+
+import { Callout } from '@rspress/core/theme';
+
+# Callout
+
+`Callout` は、ヒント、警告、注記などの情報を目立たせて表示します。
+
+:::warning 仕様は未確定です
+Fullerene のコールアウトの仕様は、まだ固まっていません。見た目や、描画に使う Carbon のコンポーネントは、今後のバージョンで変わる可能性があります。
+:::
+
+Fullerene では、Carbon のコールアウト（`cds-callout-notification`）として描画します。Carbon のコールアウトには、2 種類の状態しかありません。
+
+| 種類                                        | 描画に使う要素                            |
+| ------------------------------------------- | ----------------------------------------- |
+| `note`, `tip`, `info`                       | `cds-callout-notification kind="info"`    |
+| `important`, `warning`, `caution`, `danger` | `cds-callout-notification kind="warning"` |
+| `details`                                   | `cds-accordion`                           |
+
+コールアウトは低コントラスト（`low-contrast`）なので、中のコードブロック、インラインコード、バッジは、ページのほかの部分と同じ見た目になります。
+
+## コンテナ構文
+
+ほとんどの場合は、[コンテナ構文](/guide/use-mdx/container)を使ってください。Markdown ファイルと MDX ファイルの両方で使えます。
+
+```md
+:::note
+`note` のコールアウトです
+:::
+
+:::tip
+`tip` のコールアウトです
+:::
+
+:::info
+`info` のコールアウトです
+:::
+
+:::important
+`important` のコールアウトです
+:::
+
+:::warning
+`warning` のコールアウトです
+:::
+
+:::caution
+`caution` のコールアウトです
+:::
+
+:::danger
+`danger` のコールアウトです
+:::
+
+:::details
+`details` のコールアウトです
+:::
+
+:::tip カスタムタイトル
+タイトルを変更したコールアウトです
+:::
+```
+
+:::note
+`note` のコールアウトです
+:::
+
+:::tip
+`tip` のコールアウトです
+:::
+
+:::info
+`info` のコールアウトです
+:::
+
+:::important
+`important` のコールアウトです
+:::
+
+:::warning
+`warning` のコールアウトです
+:::
+
+:::caution
+`caution` のコールアウトです
+:::
+
+:::danger
+`danger` のコールアウトです
+:::
+
+:::details
+`details` のコールアウトです
+:::
+
+:::tip カスタムタイトル
+タイトルを変更したコールアウトです
+:::
+
+## コンポーネントとして使う
+
+```mdx filename="index.mdx"
+import { Callout } from '@rspress/core/theme';
+
+<Callout type="tip">ヒントのコールアウトです</Callout>
+
+<Callout type="warning" title="カスタムタイトル">
+  タイトルを変更した警告です
+</Callout>
+```
+
+<Callout type="tip">ヒントのコールアウトです</Callout>
+
+<Callout type="warning" title="カスタムタイトル">
+  タイトルを変更した警告です
+</Callout>
+
+## Props
+
+```ts
+interface CalloutProps {
+  type: 'tip' | 'note' | 'important' | 'warning' | 'caution' | 'danger' | 'info' | 'details';
+  /** 既定値は、先頭を大文字にした種類名です。 */
+  title?: string;
+  children: React.ReactNode;
+}
+```

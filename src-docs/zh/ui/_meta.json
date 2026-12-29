@@ -1,0 +1,6 @@
+[
+  { "type": "section-header", "label": "组件" },
+  { "type": "dir", "name": "components", "label": "文档组件" },
+  { "type": "dir", "name": "fullerene", "label": "Fullerene 组件" },
+  { "type": "dir", "name": "experimental", "label": "实验性功能" }
+]

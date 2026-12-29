@@ -1,0 +1,139 @@
+---
+description: BundlerTabs は、バンドラーごとの設定をアイコン付きの Carbon のタブで表示します。
+overviewHeaders: []
+---
+
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+# BundlerTabs
+
+`BundlerTabs` は、バンドラーごとの設定を表示します。このテーマだけの機能なので、プロジェクトで[テーマを再エクスポート](/guide/start/getting-started#apply-the-theme)する必要があります。
+
+## 使い方
+
+各 `Tab` の `value` にバンドラーを指定します。タブにはバンドラーのアイコンと名前が付き、中のコードブロックにはそのバンドラーの設定ファイル名が付きます。
+
+````mdx filename="index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+<BundlerTabs>
+<Tab value="rstack">
+
+```ts
+import { define } from 'rstack';
+
+define.app({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+<Tab value="vite">
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+</BundlerTabs>
+````
+
+<BundlerTabs>
+<Tab value="rstack">
+
+```ts
+import { define } from 'rstack';
+
+define.app({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+<Tab value="vite">
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: { port: 3000 }
+});
+```
+
+</Tab>
+</BundlerTabs>
+
+## 対応しているバンドラー
+
+| `value`  | ラベル | ファイル名         |
+| -------- | ------ | ------------------ |
+| `rstack` | Rstack | `rstack.config.ts` |
+| `vite`   | Vite   | `vite.config.ts`   |
+
+それ以外の `value` を指定した `Tab` は通常のタブになるので、`label` を付けてください。
+
+## その他のファイルとコマンド
+
+ファイル名が自動で付くのは、JavaScript と TypeScript のコードブロックだけです。`filename` や `title` を指定したブロックでは、その指定が優先されます。
+
+````mdx filename="index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+
+<BundlerTabs defaultValue="vite">
+<Tab value="rstack">
+
+```sh
+pnpm add -D rstack
+```
+
+```ts filename="src/env.d.ts"
+/// <reference types="rstack/types" />
+```
+
+</Tab>
+<Tab value="vite">
+
+```sh
+pnpm add -D vite
+```
+
+```ts filename="src/vite-env.d.ts"
+/// <reference types="vite/client" />
+```
+
+</Tab>
+</BundlerTabs>
+````
+
+<BundlerTabs defaultValue="vite">
+<Tab value="rstack">
+
+```sh
+pnpm add -D rstack
+```
+
+```ts filename="src/env.d.ts"
+/// <reference types="rstack/types" />
+```
+
+</Tab>
+<Tab value="vite">
+
+```sh
+pnpm add -D vite
+```
+
+```ts filename="src/vite-env.d.ts"
+/// <reference types="vite/client" />
+```
+
+</Tab>
+</BundlerTabs>
+
+## Props
+
+`BundlerTabs` は、`values` を除いて [`Tabs`](/ui/components/tabs#props) と同じ props を受け取ります。`Tab` に `label` を指定すると、アイコンはそのままで、バンドラーの名前だけが置き換わります。

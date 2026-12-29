@@ -9,6 +9,8 @@ import path from 'node:path';
 import prettierPlugin from 'eslint-config-prettier';
 
 import { remarkTreeCodeView } from './src/remark/treeCodeView';
+import { CJK_STYLESHEET_DIR, cjkStylesheets } from './src/theme/cjk';
+import { withRspressTexts } from './src/theme/i18n';
 
 /** Parse package.json content */
 const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8')) as {
@@ -282,7 +284,11 @@ define.doc({
   },
   // The package name (@c60/rspress) differs from the repository name.
   base: '/fullerene-rspress/',
-  route: { exclude: ['components/**'] },
+  route: {
+    exclude: ['components/**'],
+    // Links to a translated page open that page, whatever the browser's language is.
+    localeRedirect: 'only-default-lang'
+  },
   themeConfig: {
     editLink: {
       docRepoBaseUrl: 'https://github.com/logue/fullerene-rspress/edit/main/src-docs'
@@ -307,8 +313,18 @@ define.doc({
       }
     ]
   },
-  builderConfig: { plugins: [pluginSass()] },
-  // The theme stylesheet is loaded from source by `theme/index.tsx`.
+  // The site uses the theme from source (see `theme/index.tsx`) and not `pluginFullerene()`, so
+  // what else the plugin does is set here. The CJK stylesheets come from the library build.
+  i18nSource: withRspressTexts,
+  builderConfig: {
+    plugins: [pluginSass()],
+    output: {
+      copy: Object.values(cjkStylesheets).map(file => ({
+        from: path.resolve(import.meta.dirname, 'dist', file),
+        to: `${CJK_STYLESHEET_DIR}/${file}`
+      }))
+    }
+  },
   // Site information settings
   title: packageJson.name,
   description: packageJson.description,
@@ -321,6 +337,18 @@ define.doc({
       label: 'English',
       title: 'Fullerene for Rspress',
       description: "Logue's Rspress theme, a design based on IBM Carbon"
+    },
+    {
+      lang: 'ja',
+      label: '日本語',
+      title: 'Fullerene for Rspress',
+      description: 'IBM Carbon をベースにした、Logue による Rspress テーマ'
+    },
+    {
+      lang: 'zh',
+      label: '简体中文',
+      title: 'Fullerene for Rspress',
+      description: '基于 IBM Carbon 设计、由 Logue 制作的 Rspress 主题'
     }
   ],
   // generate llms.txt

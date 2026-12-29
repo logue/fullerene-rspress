@@ -43,6 +43,7 @@ jobs:
 
       - name: Build demo and docs 🔧
         run: |
+          pnpm run build
           pnpm run build:demo
           pnpm run build:rspress
 

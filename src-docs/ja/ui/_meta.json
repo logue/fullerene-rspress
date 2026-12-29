@@ -1,0 +1,6 @@
+[
+  { "type": "section-header", "label": "コンポーネント" },
+  { "type": "dir", "name": "components", "label": "ドキュメントコンポーネント" },
+  { "type": "dir", "name": "fullerene", "label": "Fullerene 独自コンポーネント" },
+  { "type": "dir", "name": "experimental", "label": "実験的機能" }
+]

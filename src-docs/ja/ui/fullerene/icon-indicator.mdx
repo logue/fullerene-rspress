@@ -1,0 +1,96 @@
+---
+description: IconIndicator は、状態をアイコンとラベルで表示します。Carbon のアイコンインジケーターとして描画されます。
+overviewHeaders: []
+---
+
+import { IconIndicator } from '@rspress/core/theme';
+
+# IconIndicator
+
+`IconIndicator` は、状態をアイコンとラベルで表示します。Carbon の[アイコンインジケーター](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/)（`cds-icon-indicator`）であり、同じオプションを受け取ります。
+
+タスクの結果など、注意を引きたい状態を、十分な余白がある場所に表示するときに使います。[ShapeIndicator](/ui/fullerene/shape-indicator) も参照してください。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="succeeded" label="成功" />
+```
+
+<IconIndicator kind="succeeded" label="成功" />
+
+## 種類
+
+| `kind`          | 例                                                        |
+| --------------- | --------------------------------------------------------- |
+| `failed`        | <IconIndicator kind="failed" label="失敗" />              |
+| `caution-major` | <IconIndicator kind="caution-major" label="重大な注意" /> |
+| `caution-minor` | <IconIndicator kind="caution-minor" label="軽微な注意" /> |
+| `undefined`     | <IconIndicator kind="undefined" label="未定義" />         |
+| `succeeded`     | <IconIndicator kind="succeeded" label="成功" />           |
+| `normal`        | <IconIndicator kind="normal" label="正常" />              |
+| `in-progress`   | <IconIndicator kind="in-progress" label="進行中" />       |
+| `incomplete`    | <IconIndicator kind="incomplete" label="未完了" />        |
+| `not-started`   | <IconIndicator kind="not-started" label="未開始" />       |
+| `pending`       | <IconIndicator kind="pending" label="保留中" />           |
+| `unknown`       | <IconIndicator kind="unknown" label="不明" />             |
+| `informative`   | <IconIndicator kind="informative" label="情報" />         |
+
+`label` には、内容に合った文言を書いてください。`kind` で決まるのは、アイコンとその色だけです。
+
+## サイズ
+
+`size` でアイコンの大きさを指定します。`16`（既定値）または `20` を選べます。
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="succeeded" label="成功" size={20} />
+```
+
+<IconIndicator kind="succeeded" label="成功" size={20} />
+
+## コンパクト表示
+
+`compact` を付けると、アイコンだけが表示され、ラベルはツールチップに移ります。
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="failed" label="失敗" compact />
+```
+
+<IconIndicator kind="failed" label="失敗" compact />
+
+## Props
+
+```ts
+interface IconIndicatorProps {
+  kind:
+    | 'failed'
+    | 'caution-major'
+    | 'caution-minor'
+    | 'undefined'
+    | 'succeeded'
+    | 'normal'
+    | 'in-progress'
+    | 'incomplete'
+    | 'not-started'
+    | 'pending'
+    | 'unknown'
+    | 'informative';
+  label: string;
+  /** アイコンの大きさ（ピクセル）。@default 16 */
+  size?: 16 | 20;
+  /** アイコンだけを表示し、ラベルをツールチップに入れます。@default false */
+  compact?: boolean;
+  /** `compact` のときにスクリーンリーダーが読み上げる内容。既定値はラベルです。 */
+  iconDescription?: string;
+  /** `compact` のときにツールチップが開く位置。`top`、`bottom-start` など。@default 'right' */
+  align?: string;
+  /** `compact` のとき、収まる位置にツールチップを移動します。 */
+  autoalign?: boolean;
+}
+```

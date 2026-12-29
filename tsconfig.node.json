@@ -1,9 +1,18 @@
 {
   "extends": "@tsconfig/node-lts/tsconfig.json",
-  "include": ["env.d.ts", "rstack.config.*", "package.json"],
+  "include": [
+    "env.d.ts",
+    "rstack.config.*",
+    "package.json",
+    "src/remark/treeCodeView.ts",
+    "src/theme/cjk.ts",
+    "src/theme/i18n.ts"
+  ],
   "exclude": ["**/node_modules", "**/.*/"],
   "compilerOptions": {
     "composite": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "noEmit": true,
     "paths": {
       "@/*": ["./src/*"]

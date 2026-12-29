@@ -2,7 +2,7 @@ import Document16 from '@carbon/icons/es/document/16.js';
 import Folder16 from '@carbon/icons/es/folder/16.js';
 
 import { CarbonIcon } from './CarbonIcon';
-import { useThemeText } from './i18n';
+import { useThemeText } from './useThemeText';
 
 import type { ReactElement } from 'react';
 

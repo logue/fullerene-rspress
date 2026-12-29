@@ -13,7 +13,7 @@ import {
 import { type ReactElement, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { CarbonIcon } from './CarbonIcon';
-import { useThemeText } from './i18n';
+import { useThemeText } from './useThemeText';
 
 const DEFAULT_OPTIONS: LlmsViewOptionsItem[] = [
   'markdownLink',

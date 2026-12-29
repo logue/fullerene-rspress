@@ -1,0 +1,12 @@
+---
+title: Fullerene 独自コンポーネント
+description: Rspress の組み込みドキュメントコンポーネントに加えて、Fullerene テーマだけが提供するコンポーネントです。
+overview: true
+overviewHeaders: []
+---
+
+ここで紹介するのは、Rspress にはない、Fullerene 独自のコンポーネントです。使うには、プロジェクトで[テーマを再エクスポート](/guide/start/getting-started#apply-the-theme)する必要があります。そのうえで、[組み込みのドキュメントコンポーネント](/ui/components/)と同じように、MDX ファイルで `@rspress/core/theme` からインポートします。
+
+```mdx filename="docs/index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+```

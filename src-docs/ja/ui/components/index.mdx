@@ -1,0 +1,16 @@
+---
+title: ドキュメントコンポーネント
+description: Fullerene テーマで描画した、Rspress の組み込みドキュメントコンポーネントのデモです。
+overview: true
+overviewHeaders: []
+---
+
+Rspress の組み込みドキュメントコンポーネントが、Fullerene でどのように表示されるかを紹介します。MDX ファイルで `@rspress/core/theme` からインポートして使います。
+
+```mdx filename="docs/index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+Carbon Web Components 版で表示するには、プロジェクトで[テーマを再エクスポート](/guide/start/getting-started#apply-the-theme)する必要があります。このテーマだけのコンポーネントは、[Fullerene 独自コンポーネント](/ui/fullerene/)にあります。

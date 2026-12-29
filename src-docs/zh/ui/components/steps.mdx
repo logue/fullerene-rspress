@@ -1,0 +1,42 @@
+---
+description: Steps 将标题及其内容显示为带编号的步骤。
+overviewHeaders: []
+---
+
+import { Steps } from '@rspress/core/theme';
+
+# Steps
+
+`Steps` 将标题及其下方的内容显示为带编号的步骤。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { Steps } from '@rspress/core/theme';
+
+<Steps>
+
+### 步骤 1
+
+步骤 1 的内容。
+
+### 步骤 2
+
+步骤 2 的内容。
+
+</Steps>
+```
+
+<Steps>
+
+### 步骤 1
+
+步骤 1 的内容。
+
+### 步骤 2
+
+步骤 2 的内容。
+
+</Steps>
+
+`<Steps>` 中直接包含的每个 `h2` 到 `h6` 标题都会开始一个新步骤。

@@ -12,7 +12,7 @@ import {
 import { type ReactElement, type ReactNode, useEffect, useState } from 'react';
 
 import { CarbonIcon } from './CarbonIcon';
-import { useThemeText } from './i18n';
+import { useThemeText } from './useThemeText';
 
 /** How long the copy button says that the prompt was copied. */
 const COPIED_DURATION = 2000;

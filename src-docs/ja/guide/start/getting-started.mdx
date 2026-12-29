@@ -1,0 +1,129 @@
+---
+description: Fullerene をインストールして pluginFullerene で適用する方法と、スタイルシートを直接使う方法を説明します。
+---
+
+import { CdnTabs, PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
+
+# はじめに
+
+## インストール
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+peer dependencies として、`@rspress/core` 2.2 以降と React 19 以降が必要です。
+
+## AI エージェントで設定する
+
+次のプロンプトをコピーして渡すと、AI エージェントがテーマのインストールと適用を行います。自分で設定する場合は、このページの手順に従ってください。
+
+<Prompt
+  title="Fullerene を設定する"
+  description="このプロンプトをコピーし、Rspress プロジェクトで AI エージェントに送ってください。"
+  prompt={`このプロジェクトに、IBM Carbon をベースにした Rspress テーマ Fullerene (@c60/rspress) を設定してください。
+
+1. プロジェクトが @rspress/core 2.2 以降と React 19 以降を使っていることを確認する。使っていなければ、作業を止めて知らせる。
+2. プロジェクトのパッケージマネージャーで、@c60/rspress を開発用の依存関係としてインストールする。
+3. Rspress の設定を探す。rspress.config.ts の defineConfig()、または rstack.config.ts の define.doc() にある。'@c60/rspress' から { pluginFullerene } をインポートし、plugins に pluginFullerene() を追加する。既存のプラグインと設定は残す。
+4. プロジェクトルートの theme/index.tsx を開き（なければ作成し）、次の行を追加する: export \* from '@c60/rspress/theme'; すでに '@rspress/core/theme-original' のすべてを再エクスポートしている行があれば、この行に置き換える。その他のエクスポートはテーマのものより優先されるので、すべて残す。
+5. テーマのために Sass や @carbon/styles をインストールしない。テーマには不要である。
+6. ドキュメントのビルドを実行し、この設定が原因のエラーがあれば修正する。
+7. 変更したファイルと、Fullerene と競合する可能性がある既存のテーマコンポーネントやスタイルを知らせる。`}
+   />
+
+## テーマを適用する {#apply-the-theme}
+
+Rspress の設定にプラグインを追加します。
+
+<Tabs>
+<Tab label="Rspress">
+
+```ts filename="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+
+export default defineConfig({
+  plugins: [pluginFullerene()]
+});
+```
+
+</Tab>
+<Tab label="Rstack">
+
+```ts filename="rstack.config.ts"
+import { define } from 'rstack';
+import { pluginFullerene } from '@c60/rspress';
+
+define.doc({
+  plugins: [pluginFullerene()]
+});
+```
+
+</Tab>
+</Tabs>
+
+Rstack CLI を使う場合は、`rstack.config.ts` の `define.doc()` に同じように追加します。
+
+プラグインは、ビルド済みの `dist/style.css` をグローバルスタイルとして登録します。スタイルシートだけを使う場合、`theme/` ディレクトリ、Sass、`@carbon/styles` は不要です。
+
+Rspress のコンポーネントも Fullerene の Carbon Web Components で描画するには、プロジェクトの `theme/index.tsx` でテーマを再エクスポートします。
+
+```tsx filename="theme/index.tsx"
+export * from '@c60/rspress/theme';
+```
+
+<Tabs>
+<Tab label="Rspress">
+
+```tree
+[プロジェクトルート]
+├── theme
+│   └── index.tsx
+├ rspress.config.ts
+└── ...
+```
+
+</Tab>
+<Tab label="Rstack">
+
+```tree
+[プロジェクトルート]
+├── theme
+│   └── index.tsx
+├ rstack.config.ts
+└── ...
+```
+
+</Tab>
+</Tabs>
+
+## エージェントスキル
+
+パッケージには、導入ページでどのコンポーネントを使うべきかを AI エージェントに伝えるスキル `fullerene-docs` が含まれています。pnpm 12.11 以降では、`pnpm-workspace.yaml` で許可してから `pnpm install` を実行します。
+
+```yaml filename="pnpm-workspace.yaml"
+permissions:
+  '@c60/rspress':
+    skills: true
+```
+
+pnpm は、`.claude/skills` や `.agents/skills` など、プロジェクトにすでにあるエージェントスキル用ディレクトリにスキルをリンクします。リンク先を自分で選ぶには、[`skills.dirs`](https://pnpm.io/agent-skills) を設定します。pnpm のグローバル設定に一覧がある場合は、プロジェクトの設定より優先されます。
+
+## Rspress を使わずにスタイルシートを使う {#use-the-stylesheet-without-rspress}
+
+スタイルシートは単体でもエクスポートされています。
+
+```css filename="theme/style.css"
+@import '@c60/rspress/style.css';
+```
+
+バンドラーを使わないページでは、CDN から読み込みます。
+
+<CdnTabs package="@c60/rspress" files={['dist/style.css']} />
+
+カラートークンは、`html` 要素の `rp-dark` クラスで切り替わります。このクラスを付け外しすると、ライトテーマとダークテーマを切り替えられます。
+
+:::tip
+
+このサイトの「Markdown と MDX」にある各ページでは、テーマを適用したコンテナ、コードブロックなどの Rspress の要素を確認できます。
+
+:::

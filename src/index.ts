@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CJK_STYLESHEET_DIR, cjkStylesheets } from './theme/cjk';
+import { withRspressTexts } from './theme/i18n';
 
 import type { RspressPlugin } from '@rspress/core';
 
@@ -45,6 +46,7 @@ export const cjkStylesheetPaths: string[] = Object.values(cjkStylesheets).map(fi
 export const pluginFullerene = (): RspressPlugin => ({
   name: PLUGIN_NAME,
   globalStyles: stylesheetPath,
+  i18nSource: withRspressTexts,
   builderConfig: {
     output: {
       copy: cjkStylesheetPaths.map(from => ({

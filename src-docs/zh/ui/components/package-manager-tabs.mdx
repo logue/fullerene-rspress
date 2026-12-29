@@ -1,0 +1,90 @@
+---
+description: PackageManagerTabs 在 Carbon 标签页中显示各包管理器的命令。
+overviewHeaders: []
+---
+
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+# PackageManagerTabs
+
+`PackageManagerTabs` 显示各包管理器的命令。Fullerene 使用 Carbon 的标签页和代码片段来渲染它。
+
+## 用法
+
+命令会针对每个包管理器进行改写：
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+## 为每个包管理器设置命令
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+```
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+
+## 运行软件包
+
+使用 `dlx` 下载并运行软件包，或使用 `exec` 运行已安装的软件包：
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+```
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+
+## 添加额外的标签页
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+```
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+
+## Props
+
+```ts
+type PackageManagerTabProps = {
+  /** 所有包管理器共用的一条命令，或每个包管理器各一条命令。 */
+  command:
+    | string
+    | { npm?: string; yarn?: string; pnpm?: string; bun?: string; deno?: string; vlt?: string };
+  /** 运行已安装的软件包。仅在 `command` 为字符串时可用。 */
+  exec?: boolean;
+  /** 下载并运行软件包。仅在 `command` 为字符串时可用，优先于 `exec`。 */
+  dlx?: boolean;
+  additionalTabs?: { tool: string; command?: string; icon?: React.ReactNode }[];
+};
+```

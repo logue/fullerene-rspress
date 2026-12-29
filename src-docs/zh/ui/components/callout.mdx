@@ -1,0 +1,131 @@
+---
+description: Callout 用于突出显示提示、警告和说明，渲染为 Carbon 的 callout 通知。
+overviewHeaders: []
+---
+
+import { Callout } from '@rspress/core/theme';
+
+# Callout
+
+`Callout` 用于突出显示提示、警告和说明等信息。
+
+:::warning 尚未定稿
+Fullerene 中 callout 的设计尚未确定。其外观以及用于渲染的 Carbon 组件可能会在后续版本中更改。
+:::
+
+Fullerene 将其渲染为 Carbon 的 callout（`cds-callout-notification`），它只有两种状态：
+
+| 类型                                        | 渲染为                                    |
+| ------------------------------------------- | ----------------------------------------- |
+| `note`, `tip`, `info`                       | `cds-callout-notification kind="info"`    |
+| `important`, `warning`, `caution`, `danger` | `cds-callout-notification kind="warning"` |
+| `details`                                   | `cds-accordion`                           |
+
+Callout 采用低对比度（`low-contrast`），因此其中的代码块、行内代码和徽章与页面其他部分的外观一致。
+
+## 容器语法
+
+大多数情况下，请使用[容器语法](/guide/use-mdx/container)。它在 Markdown 和 MDX 文件中都可使用。
+
+```md
+:::note
+这是一个 `note` callout
+:::
+
+:::tip
+这是一个 `tip` callout
+:::
+
+:::info
+这是一个 `info` callout
+:::
+
+:::important
+这是一个 `important` callout
+:::
+
+:::warning
+这是一个 `warning` callout
+:::
+
+:::caution
+这是一个 `caution` callout
+:::
+
+:::danger
+这是一个 `danger` callout
+:::
+
+:::details
+这是一个 `details` callout
+:::
+
+:::tip 自定义标题
+这是一个带有自定义标题的 callout
+:::
+```
+
+:::note
+这是一个 `note` callout
+:::
+
+:::tip
+这是一个 `tip` callout
+:::
+
+:::info
+这是一个 `info` callout
+:::
+
+:::important
+这是一个 `important` callout
+:::
+
+:::warning
+这是一个 `warning` callout
+:::
+
+:::caution
+这是一个 `caution` callout
+:::
+
+:::danger
+这是一个 `danger` callout
+:::
+
+:::details
+这是一个 `details` callout
+:::
+
+:::tip 自定义标题
+这是一个带有自定义标题的 callout
+:::
+
+## 组件用法
+
+```mdx filename="index.mdx"
+import { Callout } from '@rspress/core/theme';
+
+<Callout type="tip">这是一个提示 callout</Callout>
+
+<Callout type="warning" title="自定义标题">
+  这是一个带有自定义标题的警告
+</Callout>
+```
+
+<Callout type="tip">这是一个提示 callout</Callout>
+
+<Callout type="warning" title="自定义标题">
+  这是一个带有自定义标题的警告
+</Callout>
+
+## Props
+
+```ts
+interface CalloutProps {
+  type: 'tip' | 'note' | 'important' | 'warning' | 'caution' | 'danger' | 'info' | 'details';
+  /** 默认为首字母大写的类型名。 */
+  title?: string;
+  children: React.ReactNode;
+}
+```

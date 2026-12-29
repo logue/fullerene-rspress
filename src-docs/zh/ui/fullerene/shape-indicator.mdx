@@ -1,0 +1,94 @@
+---
+description: ShapeIndicator 以小形状和标签显示状态，渲染为 Carbon 的形状指示器。
+overviewHeaders: []
+---
+
+import { ShapeIndicator } from '@rspress/core/theme';
+
+# ShapeIndicator
+
+`ShapeIndicator` 以小形状和标签显示状态。它就是 Carbon 的[形状指示器](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/)（`cds-shape-indicator`），并接受相同的选项。
+
+适用于狭小空间，或读者需要浏览大量条目的场合，例如严重程度表。另请参阅 [IconIndicator](/ui/fullerene/icon-indicator)。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="stable" label="稳定" />
+```
+
+<ShapeIndicator kind="stable" label="稳定" />
+
+## 种类
+
+| `kind`        | 示例                                                |
+| ------------- | --------------------------------------------------- |
+| `failed`      | <ShapeIndicator kind="failed" label="失败" />       |
+| `critical`    | <ShapeIndicator kind="critical" label="危急" />     |
+| `high`        | <ShapeIndicator kind="high" label="高" />           |
+| `medium`      | <ShapeIndicator kind="medium" label="中" />         |
+| `low`         | <ShapeIndicator kind="low" label="低" />            |
+| `cautious`    | <ShapeIndicator kind="cautious" label="注意" />     |
+| `undefined`   | <ShapeIndicator kind="undefined" label="未定义" />  |
+| `stable`      | <ShapeIndicator kind="stable" label="稳定" />       |
+| `informative` | <ShapeIndicator kind="informative" label="信息" />  |
+| `incomplete`  | <ShapeIndicator kind="incomplete" label="未完成" /> |
+| `draft`       | <ShapeIndicator kind="draft" label="草稿" />        |
+
+请根据内容编写合适的 `label`。`kind` 只决定形状及其颜色。
+
+## 尺寸
+
+`textSize` 设置标签的大小：`12`（默认）或 `14`。
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="stable" label="稳定" textSize={14} />
+```
+
+<ShapeIndicator kind="stable" label="稳定" textSize={14} />
+
+## 紧凑模式
+
+使用 `compact` 时，只显示形状，标签移至工具提示中：
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="critical" label="危急" compact />
+```
+
+<ShapeIndicator kind="critical" label="危急" compact />
+
+## Props
+
+```ts
+interface ShapeIndicatorProps {
+  kind:
+    | 'failed'
+    | 'critical'
+    | 'high'
+    | 'medium'
+    | 'low'
+    | 'cautious'
+    | 'undefined'
+    | 'stable'
+    | 'informative'
+    | 'incomplete'
+    | 'draft';
+  label: string;
+  /** 标签的大小（像素）。@default 12 */
+  textSize?: 12 | 14;
+  /** 只显示形状，标签放入工具提示中。@default false */
+  compact?: boolean;
+  /** 使用 `compact` 时屏幕阅读器朗读的内容。默认为标签。 */
+  shapeDescription?: string;
+  /** 使用 `compact` 时工具提示的打开位置，例如 `top` 或 `bottom-start`。@default 'right' */
+  align?: string;
+  /** 使用 `compact` 时，将工具提示移动到合适的位置。 */
+  autoalign?: boolean;
+}
+```

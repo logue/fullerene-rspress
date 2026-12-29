@@ -1,0 +1,90 @@
+---
+description: PackageManagerTabs は、パッケージマネージャーごとのコマンドを Carbon のタブで表示します。
+overviewHeaders: []
+---
+
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+# PackageManagerTabs
+
+`PackageManagerTabs` は、パッケージマネージャーごとのコマンドを表示します。Fullerene では、Carbon のタブとコードスニペットで描画します。
+
+## 使い方
+
+コマンドは、パッケージマネージャーごとに書き換えられます。
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+
+## パッケージマネージャーごとにコマンドを指定する
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+```
+
+<PackageManagerTabs
+  command={{
+    npm: 'npm create rspress@latest',
+    yarn: 'yarn create rspress',
+    pnpm: 'pnpm create rspress@latest',
+    bun: 'bun create rspress@latest'
+  }}
+/>
+
+## パッケージを実行する
+
+パッケージをダウンロードして実行するには `dlx`、インストール済みのパッケージを実行するには `exec` を使います。
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+```
+
+<PackageManagerTabs command="create-rspress@latest" dlx />
+
+## タブを追加する
+
+```mdx filename="index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+```
+
+<PackageManagerTabs
+  command="install -D @c60/rspress"
+  additionalTabs={[{ tool: 'custom', command: 'custom add --dev @c60/rspress' }]}
+/>
+
+## Props
+
+```ts
+type PackageManagerTabProps = {
+  /** すべてのパッケージマネージャーに共通のコマンド、またはそれぞれのコマンド。 */
+  command:
+    | string
+    | { npm?: string; yarn?: string; pnpm?: string; bun?: string; deno?: string; vlt?: string };
+  /** インストール済みのパッケージを実行します。`command` が文字列のときだけ使えます。 */
+  exec?: boolean;
+  /** パッケージをダウンロードして実行します。`command` が文字列のときだけ使え、`exec` より優先されます。 */
+  dlx?: boolean;
+  additionalTabs?: { tool: string; command?: string; icon?: React.ReactNode }[];
+};
+```

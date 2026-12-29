@@ -1,0 +1,34 @@
+---
+title: API
+description: pluginFullerene、stylesheetPath、PLUGIN_NAME 以及 style.css 导出的参考。
+---
+
+# API
+
+## pluginFullerene()
+
+```ts
+function pluginFullerene(): RspressPlugin;
+```
+
+返回一个 Rspress 插件，它将主题样式表注册为全局样式。
+
+## stylesheetPath
+
+```ts
+const stylesheetPath: string;
+```
+
+预构建样式表（`dist/style.css`）的绝对路径。需要将样式表传递给其他工具时使用。
+
+## PLUGIN_NAME
+
+```ts
+const PLUGIN_NAME: '@c60/rspress';
+```
+
+插件向 Rspress 报告的名称。
+
+## @c60/rspress/style.css
+
+作为软件包导出的预构建样式表。请参阅[快速开始](/guide/start/getting-started#use-the-stylesheet-without-rspress)。

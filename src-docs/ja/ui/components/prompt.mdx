@@ -1,0 +1,104 @@
+---
+description: Prompt は、読者が AI ツールにコピーして使える指示を表示します。
+overviewHeaders: []
+---
+
+import { Prompt } from '@rspress/core/theme';
+
+# Prompt
+
+`Prompt` は、読者が AI ツールにコピーして使える指示を表示します。[AI ラベル](https://carbondesignsystem.com/components/ai-label/usage/)の付いた Carbon のタイルで、隅の「AI」を選ぶと、プロンプトの用途が表示されます。
+
+## 使い方
+
+コピーボタンを押すと、折りたたまれているときでもプロンプト全体がコピーされます。Rspress とは異なり、カードのほかの部分をクリックしてもコピーされません。
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt
+  title="Rspress サイトに Fullerene を追加する"
+  description="このプロンプトをコピーして、AI エージェントに送ってください。"
+  prompt={`この Rspress プロジェクトに @c60/rspress テーマを追加してください。
+
+1. @c60/rspress を開発用の依存関係としてインストールする。
+2. rspress.config.ts の plugins に pluginFullerene() を追加する。
+3. theme/index.tsx で @c60/rspress/theme を再エクスポートする。
+4. 開発サーバーを起動し、ページが表示されることを確認する。`}
+   />
+```
+
+<Prompt
+  title="Rspress サイトに Fullerene を追加する"
+  description="このプロンプトをコピーして、AI エージェントに送ってください。"
+  prompt={`この Rspress プロジェクトに @c60/rspress テーマを追加してください。
+
+1. @c60/rspress を開発用の依存関係としてインストールする。
+2. rspress.config.ts の plugins に pluginFullerene() を追加する。
+3. theme/index.tsx で @c60/rspress/theme を再エクスポートする。
+4. 開発サーバーを起動し、ページが表示されることを確認する。`}
+   />
+
+## 独自の内容
+
+`custom` を付けると、カードには子要素が表示され、コピーボタンは付きません。
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt custom>
+
+**こんにちは**、世界
+
+</Prompt>
+```
+
+<Prompt custom>
+
+**こんにちは**、世界
+
+</Prompt>
+
+## AI ラベルの文言を変える
+
+`explanation` を指定すると、AI ラベルのポップオーバーに表示される文言が置き換わります。この prop は、このテーマだけのものです。
+
+```mdx filename="index.mdx"
+import { Prompt } from '@rspress/core/theme';
+
+<Prompt
+  title="変更履歴を要約する"
+  prompt="最新リリースの変更点を要約してください。"
+  explanation="このリポジトリを読めるエージェントなら、どれでも使えます。"
+/>
+```
+
+<Prompt
+  title="変更履歴を要約する"
+  prompt="最新リリースの変更点を要約してください。"
+  explanation="このリポジトリを読めるエージェントなら、どれでも使えます。"
+/>
+
+## 言語
+
+`title`、`eyebrow`、`explanation` の既定値は、ページの言語に応じて変わります。英語、日本語、簡体字中国語、繁体字中国語、韓国語に対応しており、その他の言語では英語で表示されます。
+
+## Props
+
+```ts
+interface PromptProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** @default 'エージェント用プロンプト' */
+  title?: string;
+  description?: string;
+  /** タイトルの上に表示するラベル。@default 'AI エージェント向け' */
+  eyebrow?: string;
+  /** 表示し、コピーするテキスト。 */
+  prompt?: string;
+  /** @default true */
+  defaultCollapsed?: boolean;
+  /** プロンプトの代わりに子要素を表示します。@default false */
+  custom?: boolean;
+  /** AI ラベルのポップオーバーに表示する内容。Fullerene 独自です。 */
+  explanation?: React.ReactNode;
+}
+```

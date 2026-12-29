@@ -84,7 +84,7 @@
   ],
   "scripts": {
     "dev": "rs dev --open",
-    "dev:docs": "pnpm run build:demo && rs doc",
+    "dev:docs": "run-s build build:demo && rs doc",
     "lint": "run-s 'lint:*' --",
     "lint:rslint": "rs lint . --fix",
     "lint:prettier": "rs fmt .",
@@ -94,7 +94,7 @@
     "clean:hard": "rimraf .rstack/cache .rstack/.rsdoctor demo dist docs node_modules/.tmp node_modules/.cache",
     "build": "rs lib",
     "build:demo": "rs build",
-    "build:docs": "run-s build:demo build:rspress",
+    "build:docs": "run-s build build:demo build:rspress",
     "build:rspress": "rs doc build",
     "preview": "rs preview",
     "preview:docs": "rs doc preview",

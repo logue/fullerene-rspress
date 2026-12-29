@@ -1,0 +1,178 @@
+---
+description: Tabs と Tab は、内容のパネルを切り替えます。Carbon のタブとして描画されます。
+overviewHeaders: []
+---
+
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+# Tabs/Tab
+
+`Tabs` と `Tab` は、内容のパネルを切り替えます。Fullerene では、Carbon のタブ（`cds-tabs` と `cds-tab`）として描画します。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab label="タブ 1">タブ 1 の内容</Tab>
+  <Tab label="タブ 2">タブ 2 の内容</Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab label="タブ 1">タブ 1 の内容</Tab>
+  <Tab label="タブ 2">タブ 2 の内容</Tab>
+</Tabs>
+
+## コードブロック
+
+````mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+````
+
+<Tabs>
+<Tab label="ESM">
+
+```js filename="index.mjs"
+import foo from 'foo';
+```
+
+</Tab>
+<Tab label="CommonJS">
+
+```js filename="index.cjs"
+const foo = require('foo');
+```
+
+</Tab>
+</Tabs>
+
+## 独自のラベル
+
+```mdx filename="index.mdx"
+import { IconGithub, IconGitlab, SvgWrapper, Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub リポジトリの設定
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab リポジトリの設定
+  </Tab>
+</Tabs>
+```
+
+<Tabs>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGithub} />
+        <span>GitHub</span>
+      </span>
+    }
+  >
+    GitHub リポジトリの設定
+  </Tab>
+  <Tab
+    label={
+      <span>
+        <SvgWrapper icon={IconGitlab} />
+        <span>GitLab</span>
+      </span>
+    }
+  >
+    GitLab リポジトリの設定
+  </Tab>
+</Tabs>
+
+## ラベルと内容を分ける
+
+`values` を使うと、ラベルをパネルとは別に定義できます。最初に開くタブは `defaultValue` で指定します。
+
+```mdx filename="index.mdx"
+import { Tab, Tabs } from '@rspress/core/theme';
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: 'りんご', value: 'apple' },
+    { label: 'オレンジ', value: 'orange' },
+    { label: 'バナナ', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">これはりんごです</Tab>
+  <Tab value="orange">これはオレンジです</Tab>
+  <Tab value="banana">これはバナナです</Tab>
+</Tabs>
+```
+
+<Tabs
+  defaultValue="orange"
+  values={[
+    { label: 'りんご', value: 'apple' },
+    { label: 'オレンジ', value: 'orange' },
+    { label: 'バナナ', value: 'banana', disabled: true }
+  ]}
+>
+  <Tab value="apple">これはりんごです</Tab>
+  <Tab value="orange">これはオレンジです</Tab>
+  <Tab value="banana">これはバナナです</Tab>
+</Tabs>
+
+## Props
+
+```ts
+interface TabsProps {
+  children: React.ReactNode;
+  values?: { label: React.ReactNode; value: string; disabled?: boolean }[];
+  /** @default 0 */
+  defaultIndex?: number;
+  defaultValue?: string;
+  onChange?: (index: number) => void;
+}
+
+interface TabProps {
+  label?: React.ReactNode;
+  value?: string;
+  disabled?: boolean;
+  children: React.ReactNode;
+}
+```
+
+:::warning Rspress との違い
+
+`groupId`、`tabPosition`、`keepDOM` は指定できますが、効果はありません。同じ `groupId` のタブも連動しません。
+
+:::

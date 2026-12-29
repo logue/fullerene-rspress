@@ -1,0 +1,94 @@
+---
+description: CdnTabs 显示从 jsDelivr、unpkg 或自有 CDN 加载软件包的 HTML 标签。
+overviewHeaders: []
+---
+
+import { CdnTabs } from '@rspress/core/theme';
+
+# CdnTabs
+
+`CdnTabs` 会生成从 CDN 加载软件包 CSS 和 JavaScript 文件的 `<link>` 和 `<script>` 标签。需要 Rspress 2.2.0 或更高版本。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+```
+
+<CdnTabs package="bootstrap@5" files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']} />
+
+## 选择 CDN
+
+使用 `cdns` 选择内置的 CDN 并设置其顺序：
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css', 'dist/js/bootstrap.min.js']}
+  cdns={['unpkg', 'jsdelivr']}
+/>
+
+## 添加自定义 CDN
+
+使用 `additionalTabs` 在内置标签页之后添加自己的提供商：
+
+```mdx filename="index.mdx"
+import { CdnTabs } from '@rspress/core/theme';
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+```
+
+<CdnTabs
+  package="bootstrap@5"
+  files={['dist/css/bootstrap.min.css']}
+  additionalTabs={[
+    {
+      name: 'jsdelivr-fastly',
+      label: 'jsDelivr (Fastly)',
+      getUrl: (packageName, file) => `https://fastly.jsdelivr.net/npm/${packageName}/${file}`
+    }
+  ]}
+/>
+
+## Props
+
+```ts
+type CdnProvider = {
+  /** 在所有标签页中唯一。省略 `label` 时也用作标签。 */
+  name: string;
+  label?: string;
+  getUrl: (packageName: string, file: string) => string;
+  icon?: React.ReactNode;
+};
+
+type CdnTabsProps = {
+  /** 软件包名称和版本，例如 `bootstrap@5`。 */
+  package: string;
+  /** 相对于软件包根目录的 CSS 和 JavaScript 路径。 */
+  files: ReadonlyArray<string>;
+  /** 默认为 jsDelivr 和 unpkg。 */
+  cdns?: ReadonlyArray<'jsdelivr' | 'unpkg'>;
+  additionalTabs?: ReadonlyArray<CdnProvider>;
+};
+```

@@ -1,0 +1,16 @@
+---
+title: 文档组件
+description: 使用 Fullerene 主题渲染的 Rspress 内置文档组件演示。
+overview: true
+overviewHeaders: []
+---
+
+这些页面展示 Rspress 内置文档组件在 Fullerene 中的外观。在 MDX 文件中从 `@rspress/core/theme` 导入它们：
+
+```mdx filename="docs/index.mdx"
+import { PackageManagerTabs } from '@rspress/core/theme';
+
+<PackageManagerTabs command="install -D @c60/rspress" />
+```
+
+要使用 Carbon Web Components 版本，项目必须[重新导出主题](/guide/start/getting-started#apply-the-theme)。本主题独有的组件位于 [Fullerene 组件](/ui/fullerene/)。

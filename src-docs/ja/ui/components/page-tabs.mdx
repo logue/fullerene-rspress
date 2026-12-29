@@ -1,0 +1,49 @@
+---
+description: PageTabs は、1 つのページを、それぞれ目次を持つ複数の画面に分けます。
+overviewHeaders: []
+---
+
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+# PageTabs
+
+`PageTabs` は、1 つのページを複数の画面に分けます。目次は、開いている画面に合わせて変わります。1 つのページで使える `PageTabs` は 1 つだけです。このページでは、以下のセクションに使っています。
+
+開いているタブは URL のクエリに保持されるので（2 番目のタブなら `?page=1`）、特定のタブにリンクできます。Carbon のタブなので、矢印キーで移動できます。このテーマでは、`tabPosition` は効果がありません。
+
+<PageTabs>
+<PageTab label="使い方">
+
+## 基本的な使い方
+
+```mdx filename="index.mdx"
+import { PageTab, PageTabs } from '@rspress/core/theme';
+
+<PageTabs>
+<PageTab label="使い方">
+
+## 基本的な使い方
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+</PageTab>
+</PageTabs>
+```
+
+</PageTab>
+<PageTab label="Props">
+
+## PageTab
+
+```ts
+interface PageTabProps {
+  label: string;
+  children: React.ReactNode;
+}
+```
+
+</PageTab>
+</PageTabs>

@@ -1,0 +1,96 @@
+---
+description: IconIndicator 以图标和标签显示状态，渲染为 Carbon 的图标指示器。
+overviewHeaders: []
+---
+
+import { IconIndicator } from '@rspress/core/theme';
+
+# IconIndicator
+
+`IconIndicator` 以图标和标签显示状态。它就是 Carbon 的[图标指示器](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/)（`cds-icon-indicator`），并接受相同的选项。
+
+适用于需要引起注意且空间充足的状态，例如任务的结果。另请参阅 [ShapeIndicator](/ui/fullerene/shape-indicator)。
+
+## 用法
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="succeeded" label="成功" />
+```
+
+<IconIndicator kind="succeeded" label="成功" />
+
+## 种类
+
+| `kind`          | 示例                                                    |
+| --------------- | ------------------------------------------------------- |
+| `failed`        | <IconIndicator kind="failed" label="失败" />            |
+| `caution-major` | <IconIndicator kind="caution-major" label="严重注意" /> |
+| `caution-minor` | <IconIndicator kind="caution-minor" label="轻微注意" /> |
+| `undefined`     | <IconIndicator kind="undefined" label="未定义" />       |
+| `succeeded`     | <IconIndicator kind="succeeded" label="成功" />         |
+| `normal`        | <IconIndicator kind="normal" label="正常" />            |
+| `in-progress`   | <IconIndicator kind="in-progress" label="进行中" />     |
+| `incomplete`    | <IconIndicator kind="incomplete" label="未完成" />      |
+| `not-started`   | <IconIndicator kind="not-started" label="未开始" />     |
+| `pending`       | <IconIndicator kind="pending" label="待处理" />         |
+| `unknown`       | <IconIndicator kind="unknown" label="未知" />           |
+| `informative`   | <IconIndicator kind="informative" label="信息" />       |
+
+请根据内容编写合适的 `label`。`kind` 只决定图标及其颜色。
+
+## 尺寸
+
+`size` 设置图标的大小：`16`（默认）或 `20`。
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="succeeded" label="成功" size={20} />
+```
+
+<IconIndicator kind="succeeded" label="成功" size={20} />
+
+## 紧凑模式
+
+使用 `compact` 时，只显示图标，标签移至工具提示中：
+
+```mdx filename="index.mdx"
+import { IconIndicator } from '@rspress/core/theme';
+
+<IconIndicator kind="failed" label="失败" compact />
+```
+
+<IconIndicator kind="failed" label="失败" compact />
+
+## Props
+
+```ts
+interface IconIndicatorProps {
+  kind:
+    | 'failed'
+    | 'caution-major'
+    | 'caution-minor'
+    | 'undefined'
+    | 'succeeded'
+    | 'normal'
+    | 'in-progress'
+    | 'incomplete'
+    | 'not-started'
+    | 'pending'
+    | 'unknown'
+    | 'informative';
+  label: string;
+  /** 图标的大小（像素）。@default 16 */
+  size?: 16 | 20;
+  /** 只显示图标，标签放入工具提示中。@default false */
+  compact?: boolean;
+  /** 使用 `compact` 时屏幕阅读器朗读的内容。默认为标签。 */
+  iconDescription?: string;
+  /** 使用 `compact` 时工具提示的打开位置，例如 `top` 或 `bottom-start`。@default 'right' */
+  align?: string;
+  /** 使用 `compact` 时，将工具提示移动到合适的位置。 */
+  autoalign?: boolean;
+}
+```

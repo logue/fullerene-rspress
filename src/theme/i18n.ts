@@ -1,8 +1,9 @@
-import { useLang } from '@rspress/core/runtime';
-
 /**
  * The theme's own texts: the ones that Carbon's components show by default in English,
- * or that Rspress has no translation for. Everything else comes from Rspress's `useI18n`.
+ * or that Rspress has no translation for. Components read them with `useThemeText`.
+ * Everything else comes from Rspress's `useI18n`.
+ *
+ * The plugin imports this file in Node.js, so it must not import Rspress's runtime.
  */
 const en = {
   /** Feedback of a copy button. */
@@ -55,8 +56,33 @@ const translations: Partial<Record<string, Partial<ThemeText>>> = {
     promptExplanation: '这段文字是为 AI 工具编写的。请将其交给你的 AI 智能体，并在使用前检查结果。',
     directoryStructure: '目录结构'
   },
-  'zh-hant': { copied: '已複製' },
-  ko: { copied: '복사했습니다' }
+  'zh-hant': {
+    copied: '已複製',
+    copyCode: '複製到剪貼簿',
+    showMore: '顯示更多',
+    showLess: '收合',
+    moreActions: '更多操作',
+    chatQuestion: '請閱讀 {{url}} ，我想詢問有關其內容的問題。',
+    showInformation: '顯示資訊',
+    promptTitle: 'AI 代理提示詞',
+    promptEyebrow: '供 AI 代理使用',
+    promptExplanation: '這段文字是為 AI 工具撰寫的。請將其交給您的 AI 代理，並在使用前檢查結果。',
+    directoryStructure: '目錄結構'
+  },
+  ko: {
+    copied: '복사했습니다',
+    copyCode: '클립보드에 복사',
+    showMore: '더 보기',
+    showLess: '간단히 보기',
+    moreActions: '추가 작업',
+    chatQuestion: '{{url}} 을(를) 읽어 주세요. 이 내용에 대해 질문하고 싶습니다.',
+    showInformation: '정보 표시',
+    promptTitle: '에이전트용 프롬프트',
+    promptEyebrow: 'AI 에이전트용',
+    promptExplanation:
+      '이 텍스트는 AI 도구를 위해 작성되었습니다. 사용 중인 AI 에이전트에 전달하고, 결과를 확인한 후 사용하세요.',
+    directoryStructure: '디렉터리 구조'
+  }
 };
 
 /** `zh` alone means Simplified Chinese, so Traditional Chinese must not fall back to it. */
@@ -69,5 +95,69 @@ export const themeText = (lang: string): ThemeText => {
   return { ...en, ...translations[key] };
 };
 
-/** The theme's texts for the language of the current page. */
-export const useThemeText = (): ThemeText => themeText(useLang());
+/**
+ * Rspress's own texts that the theme words differently, by Rspress's key and language: the
+ * ones of the 404 page and the error page. All links to the home page say the same thing.
+ * Other languages keep Rspress's texts.
+ */
+export const rspressTexts: Record<string, Record<string, string>> = {
+  notFoundText: {
+    en: 'Page not found',
+    ja: 'ページが見つかりません',
+    zh: '页面未找到',
+    'zh-Hant': '找不到頁面',
+    ko: '페이지를 찾을 수 없습니다'
+  },
+  takeMeHomeText: {
+    en: 'Return to the home page',
+    ja: 'ホームに戻る',
+    zh: '返回首页',
+    'zh-Hant': '返回首頁',
+    ko: '홈으로 돌아가기'
+  },
+  errorTitleText: {
+    en: 'Something went wrong',
+    ja: 'エラーが発生しました',
+    zh: '页面出了点问题',
+    'zh-Hant': '發生錯誤',
+    ko: '문제가 발생했습니다'
+  },
+  errorDescriptionText: {
+    en: 'This page could not be loaded. Try reloading it or return to the home page.',
+    ja: 'ページを読み込めませんでした。再読み込みするか、ホームに戻ってください。',
+    zh: '页面未能正常加载，请尝试重新加载，或返回首页。',
+    'zh-Hant': '無法載入此頁面。請重新載入或返回首頁。',
+    ko: '페이지를 불러올 수 없습니다. 새로고침하거나 홈으로 돌아가세요.'
+  },
+  reloadPageText: {
+    en: 'Reload page',
+    ja: '再読み込み',
+    zh: '重新加载',
+    'zh-Hant': '重新載入頁面',
+    ko: '새로고침'
+  },
+  errorDetailsText: {
+    en: 'Error details',
+    ja: 'エラーの詳細',
+    zh: '错误详情',
+    'zh-Hant': '錯誤詳細資訊',
+    ko: '오류 세부 정보'
+  }
+};
+
+/**
+ * Puts {@link rspressTexts} over Rspress's default texts. It is the plugin's `i18nSource` hook,
+ * which runs before a site's own `i18n.json` and `i18nSource`, so a site can still change them.
+ */
+export const withRspressTexts = (
+  source: Record<string, Record<string, string>>
+): Record<string, Record<string, string>> => ({
+  ...source,
+  ...Object.fromEntries(
+    Object.entries(rspressTexts).map(([key, texts]) => [
+      key,
+      // Rspress matches a site's language exactly and has `zh-TW` beside `zh-Hant`.
+      { ...source[key], ...texts, 'zh-TW': texts['zh-Hant'] }
+    ])
+  )
+});

@@ -1,0 +1,108 @@
+---
+description: Badge は、文中に小さなラベルを表示します。Carbon のタグとして描画されます。
+overviewHeaders: []
+---
+
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+# Badge
+
+`Badge` は、文中に小さなラベルを表示します。Fullerene では、Carbon のタグ（`cds-tag`）として描画します。
+
+## 使い方
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="NEW" type="info" />
+```
+
+<Badge text="NEW" type="info" />
+
+## 種類
+
+種類ごとに、Carbon の[状態の色のパレット](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/#status-color-palette)に沿ったタグの色が付きます。Carbon のタグには黄色がないため、`warning` 用に Fullerene が追加しています。
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+```
+
+<Badge text="tip" type="tip" />
+<Badge text="info" type="info" />
+<Badge text="warning" type="warning" />
+<Badge text="danger" type="danger" />
+
+## アウトライン
+
+Carbon のアウトラインのタグには固有の色がないため、`outline` を付けると、どの種類も同じ見た目になります。
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+```
+
+<Badge text="tip" type="tip" outline />
+<Badge text="info" type="info" outline />
+<Badge text="warning" type="warning" outline />
+<Badge text="danger" type="danger" outline />
+
+## 独自の子要素
+
+```mdx filename="index.mdx"
+import { Badge, IconSearch, SvgWrapper } from '@rspress/core/theme';
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>検索</span>
+</Badge>
+```
+
+<Badge type="info">
+  <SvgWrapper icon={IconSearch} width="1em" height="1em" />
+  <span>検索</span>
+</Badge>
+
+## 文中で使う
+
+```mdx filename="index.mdx"
+import { Badge } from '@rspress/core/theme';
+
+文中で使う例 <Badge text="新着" />
+```
+
+文中で使う例 <Badge text="新着" />
+
+## 見出しで使う
+
+```mdx
+### H3 の見出し <Badge text="情報" type="info" />
+
+#### H4 の見出し <Badge text="警告" type="warning" />
+```
+
+### H3 の見出し <Badge text="情報" type="info" />
+
+#### H4 の見出し <Badge text="警告" type="warning" />
+
+## Props
+
+```ts
+interface BadgeProps {
+  /** バッジの内容。`text` より優先されます。 */
+  children?: React.ReactNode;
+  /** @default 'tip' */
+  type?: 'tip' | 'info' | 'warning' | 'danger';
+  text?: string;
+  /** @default false */
+  outline?: boolean;
+}
+```
