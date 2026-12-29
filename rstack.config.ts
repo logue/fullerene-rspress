@@ -311,7 +311,11 @@ define.doc({
         mode: 'link',
         content: `https://www.npmjs.com/package/${packageJson.name}`
       }
-    ]
+    ],
+    footer: {
+      message:
+        '<p>&copy; 2026 by <a href="https://v.logue.dev">Logue</a>.<br />Licensed under the <a href="https://opensource.org/license/mit">MIT License</a>.</p>'
+    }
   },
   // The site uses the theme from source (see `theme/index.tsx`) and not `pluginFullerene()`, so
   // what else the plugin does is set here. The CJK stylesheets come from the library build.
