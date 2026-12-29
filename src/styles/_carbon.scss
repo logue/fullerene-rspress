@@ -18,6 +18,7 @@
     mono: var(--c60-font-mono)
   )
 );
+@use '@carbon/styles/scss/colors';
 @use '@carbon/styles/scss/fonts' as carbon-fonts;
 @use '@carbon/styles/scss/theme' as carbon-theme;
 @use '@carbon/styles/scss/themes' as carbon-themes;
@@ -46,8 +47,15 @@
 */
 html {
   @include carbon-theme.theme(carbon-themes.$white);
+
+  // A yellow tag, built like Carbon's: steps 20 and 70 of the palette, swapped in dark mode.
+  --c60-tag-background-yellow: #{colors.$yellow-20};
+  --c60-tag-color-yellow: #{colors.$yellow-70};
 }
 
 html.rp-dark {
   @include carbon-theme.theme(carbon-themes.$g100);
+
+  --c60-tag-background-yellow: #{colors.$yellow-70};
+  --c60-tag-color-yellow: #{colors.$yellow-20};
 }

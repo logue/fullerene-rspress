@@ -82,6 +82,12 @@ cds-tab > :is(span, div):has(> svg) {
   }
 }
 
+/* A warning badge. Carbon's tags have no yellow, its status color for warnings. */
+cds-tag[type='yellow'] {
+  background-color: var(--c60-tag-background-yellow);
+  color: var(--c60-tag-color-yellow);
+}
+
 /* An inline badge (`cds-tag`) beside a heading or text keeps the line's height. */
 :is(h1, h2, h3, h4, h5, h6, p, li) > cds-tag {
   vertical-align: middle;

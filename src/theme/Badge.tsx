@@ -2,13 +2,16 @@ import type { BadgeProps } from '@rspress/core/theme-original';
 import type { ReactElement } from 'react';
 
 /**
- * Rspress's badge types as Carbon tag colours. Carbon's tags have no yellow, so a
- * warning uses magenta, the tag colour closest to an alert that is not red.
+ * Rspress's badge types as tag colours, after Carbon's status palette: green for success, blue
+ * for information, yellow for a warning, red for danger. Carbon's tags have no yellow, so the
+ * theme's stylesheet adds it.
+ *
+ * @see {@link https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/#status-color-palette | Carbon: Status color palette}
  */
 const TAG_TYPES: Record<NonNullable<BadgeProps['type']>, string> = {
   tip: 'green',
   info: 'blue',
-  warning: 'magenta',
+  warning: 'yellow',
   danger: 'red'
 };
 
