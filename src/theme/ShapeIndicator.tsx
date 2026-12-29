@@ -1,3 +1,5 @@
+import { setAttributes } from './indicators';
+
 import type { IndicatorAlignment } from './indicators';
 import type { ReactElement } from 'react';
 
@@ -42,6 +44,7 @@ export const ShapeIndicator = ({
   }
   return (
     <cds-shape-indicator
+      ref={setAttributes({ kind })}
       kind={kind}
       label={label}
       text-size={textSize}

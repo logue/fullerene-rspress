@@ -1,3 +1,5 @@
+import { setAttributes } from './indicators';
+
 import type { IndicatorAlignment } from './indicators';
 import type { ReactElement } from 'react';
 
@@ -43,6 +45,7 @@ export const IconIndicator = ({
   }
   return (
     <cds-icon-indicator
+      ref={setAttributes({ kind, size })}
       kind={kind}
       label={label}
       size={size}
