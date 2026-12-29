@@ -6,6 +6,14 @@ import type { DetailedHTMLProps, HTMLAttributes } from 'react';
 
 type LinkAttributes = { href?: string; hrefLang?: string; target?: string; rel?: string };
 
+type IndicatorAttributes = {
+  kind?: string;
+  label?: string;
+  compact?: boolean;
+  align?: string;
+  autoalign?: boolean;
+};
+
 type CdsElement<Extra = object> = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> &
   Extra;
 
@@ -71,6 +79,12 @@ declare module 'react' {
       'cds-contained-list': CdsElement<{ label?: string }>;
       'cds-contained-list-item': CdsElement;
       'cds-grid': CdsElement<{ narrow?: boolean; 'full-width'?: boolean }>;
+      'cds-icon-indicator': CdsElement<
+        IndicatorAttributes & { size?: number; 'icon-description'?: string }
+      >;
+      'cds-shape-indicator': CdsElement<
+        IndicatorAttributes & { 'text-size'?: number; 'shape-description'?: string }
+      >;
       'cds-list-item': CdsElement;
       'cds-ordered-list': CdsElement<{ start?: number }>;
       'cds-page-header-content': CdsElement;

@@ -18,6 +18,12 @@ describe('loadCarbon', () => {
     expect(registeredBeforeTabs.tab).toBe(true);
   });
 
+  it('registers the status indicators', async () => {
+    await loadCarbon();
+    expect(customElements.get('cds-icon-indicator')).toBeDefined();
+    expect(customElements.get('cds-shape-indicator')).toBeDefined();
+  });
+
   it('registers the Carbon Tree View components', async () => {
     await loadCarbon();
     expect(customElements.get('cds-tree-view')).toBeDefined();

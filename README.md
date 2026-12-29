@@ -65,9 +65,11 @@ the browser only; until then, the stylesheet gives each tag a plain layout.
 
 The theme also has components of its own, which Rspress doesn't have:
 
-| Fullerene     | Carbon Web Components                          |
-| ------------- | ---------------------------------------------- |
-| `BundlerTabs` | `cds-tabs`, `cds-tab` with the bundlers' icons |
+| Fullerene        | Carbon Web Components                          |
+| ---------------- | ---------------------------------------------- |
+| `BundlerTabs`    | `cds-tabs`, `cds-tab` with the bundlers' icons |
+| `IconIndicator`  | `cds-icon-indicator`                           |
+| `ShapeIndicator` | `cds-shape-indicator`                          |
 
 ## Agent skill
 

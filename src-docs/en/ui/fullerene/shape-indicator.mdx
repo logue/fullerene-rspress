@@ -1,0 +1,94 @@
+---
+description: ShapeIndicator shows a status as a small shape and a label, rendered as Carbon's shape indicator.
+overviewHeaders: []
+---
+
+import { ShapeIndicator } from '@rspress/core/theme';
+
+# ShapeIndicator
+
+`ShapeIndicator` shows a status as a small shape and a label. It is Carbon's [shape indicator](https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators/) (`cds-shape-indicator`) and takes the same options.
+
+Use it in small spaces, or where readers scan many entries, such as a table of severities. See also [IconIndicator](/ui/fullerene/icon-indicator).
+
+## Usage
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="stable" label="Stable" />
+```
+
+<ShapeIndicator kind="stable" label="Stable" />
+
+## Kinds
+
+| `kind`        | Example                                                   |
+| ------------- | --------------------------------------------------------- |
+| `failed`      | <ShapeIndicator kind="failed" label="Failed" />           |
+| `critical`    | <ShapeIndicator kind="critical" label="Critical" />       |
+| `high`        | <ShapeIndicator kind="high" label="High" />               |
+| `medium`      | <ShapeIndicator kind="medium" label="Medium" />           |
+| `low`         | <ShapeIndicator kind="low" label="Low" />                 |
+| `cautious`    | <ShapeIndicator kind="cautious" label="Cautious" />       |
+| `undefined`   | <ShapeIndicator kind="undefined" label="Undefined" />     |
+| `stable`      | <ShapeIndicator kind="stable" label="Stable" />           |
+| `informative` | <ShapeIndicator kind="informative" label="Informative" /> |
+| `incomplete`  | <ShapeIndicator kind="incomplete" label="Incomplete" />   |
+| `draft`       | <ShapeIndicator kind="draft" label="Draft" />             |
+
+Write a `label` that fits your content. The kind sets only the shape and its color.
+
+## Size
+
+`textSize` sets the size of the label: `12` (default) or `14`.
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="stable" label="Stable" textSize={14} />
+```
+
+<ShapeIndicator kind="stable" label="Stable" textSize={14} />
+
+## Compact
+
+With `compact`, only the shape shows and the label moves to a tooltip:
+
+```mdx filename="index.mdx"
+import { ShapeIndicator } from '@rspress/core/theme';
+
+<ShapeIndicator kind="critical" label="Critical" compact />
+```
+
+<ShapeIndicator kind="critical" label="Critical" compact />
+
+## Props
+
+```ts
+interface ShapeIndicatorProps {
+  kind:
+    | 'failed'
+    | 'critical'
+    | 'high'
+    | 'medium'
+    | 'low'
+    | 'cautious'
+    | 'undefined'
+    | 'stable'
+    | 'informative'
+    | 'incomplete'
+    | 'draft';
+  label: string;
+  /** The size of the label in pixels. @default 12 */
+  textSize?: 12 | 14;
+  /** Shows only the shape, with the label in a tooltip. @default false */
+  compact?: boolean;
+  /** What screen readers announce when `compact`. Defaults to the label. */
+  shapeDescription?: string;
+  /** Where the tooltip opens when `compact`, for example `top` or `bottom-start`. @default 'right' */
+  align?: string;
+  /** Moves the tooltip to where it fits when `compact`. */
+  autoalign?: boolean;
+}
+```
