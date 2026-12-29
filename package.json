@@ -78,6 +78,7 @@
     "dist/TreeCodeView.js",
     "dist/style.css",
     "dist/cjk-*.css",
+    "skills",
     "README.md",
     "LICENSE"
   ],

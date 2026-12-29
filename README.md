@@ -68,6 +68,18 @@ The theme also has components of its own, which Rspress doesn't have:
 | ------------- | ---------------------------------------------- |
 | `BundlerTabs` | `cds-tabs`, `cds-tab` with the bundlers' icons |
 
+## Agent skill
+
+The package has a skill, `fullerene-docs`, that tells AI agents which components to use in a getting started page. With pnpm 12.11 or later, allow it in `pnpm-workspace.yaml` and run `pnpm install`:
+
+```yaml
+permissions:
+  '@c60/rspress':
+    skills: true
+```
+
+pnpm links the skill into the agent skill directories that your project already has, such as `.claude/skills` or `.agents/skills`. To choose them yourself, set [`skills.dirs`](https://pnpm.io/agent-skills); a list in your global pnpm configuration takes priority over the project's.
+
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono) and Twemoji

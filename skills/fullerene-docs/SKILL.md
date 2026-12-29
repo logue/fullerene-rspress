@@ -1,0 +1,107 @@
+---
+name: fullerene-docs
+description: Write a getting started, installation or setup page for an Rspress site that uses the Fullerene theme (@c60/rspress). Covers PackageManagerTabs, Prompt, CdnTabs and BundlerTabs.
+---
+
+# Getting started pages with Fullerene
+
+Fullerene (`@c60/rspress`) is an Rspress v2 theme. When you write a getting started page for a site that uses it, use the theme's components for the steps below instead of plain code blocks or hand-made tabs.
+
+## Before you write
+
+1. Check that the site's `theme/index.tsx` contains `export * from '@c60/rspress/theme';`. `BundlerTabs` doesn't exist without it. If it is missing, add it, and keep the exports that are already there.
+2. Read the documented package's `package.json`, build output and README. Take the package name, entry points, file paths and options from there. Don't guess them.
+3. Import the components from `@rspress/core/theme` in the MDX file. The page has to be `.mdx`, not `.md`.
+
+## Which components to use
+
+| Content                           | Component            | When                                                                      |
+| --------------------------------- | -------------------- | ------------------------------------------------------------------------- |
+| Install command                   | `PackageManagerTabs` | Always, if the package is installed from npm                              |
+| Setup instructions for an AI tool | `Prompt`             | Always                                                                    |
+| Loading the package from a CDN    | `CdnTabs`            | The published package has CSS or JavaScript files that a browser can load |
+| Bundler configuration             | `BundlerTabs`        | The package is for bundlers, such as a plugin, or needs bundler settings  |
+
+Leave out the sections whose condition doesn't hold. For example, a Node.js library gets no `CdnTabs`.
+
+Put them in this order: install, prompt, bundler configuration, first use, CDN.
+
+## Install command
+
+Write the command without the package manager's name. The component rewrites it for each one:
+
+```mdx
+<PackageManagerTabs command="install -D my-plugin" />
+```
+
+Use `dlx` for a package that is run without installing it: `<PackageManagerTabs command="create-my-app@latest" dlx />`.
+
+## Prompt
+
+Give the reader a prompt that makes their AI agent do the whole setup. Name the package, the files to change, and how to check the result. It must make sense without the page:
+
+```mdx
+<Prompt
+  title="Set up my-plugin"
+  description="Copy this prompt and send it to your AI agent."
+  prompt={`Add my-plugin to this project.
+
+1. Install my-plugin as a dev dependency with the project's package manager.
+2. Find the project's bundler and add myPlugin() to the plugins in its configuration file.
+3. Run the build and check that it passes.`}
+   />
+```
+
+Keep the prompt in step with the manual instructions on the page.
+
+## Bundler configuration
+
+Give each `Tab` a `value`: `rstack` or `vite`. The tab gets the bundler's icon and name, and its JavaScript and TypeScript code blocks are named `rstack.config.ts` or `vite.config.ts`, so leave out `label` and `filename`:
+
+````mdx
+<BundlerTabs>
+<Tab value="rstack">
+
+```ts
+import { define } from 'rstack';
+import { myPlugin } from 'my-plugin/rsbuild';
+
+define.app({
+  plugins: [myPlugin()]
+});
+```
+
+</Tab>
+<Tab value="vite">
+
+```ts
+import { defineConfig } from 'vite';
+import { myPlugin } from 'my-plugin/vite';
+
+export default defineConfig({
+  plugins: [myPlugin()]
+});
+```
+
+</Tab>
+</BundlerTabs>
+````
+
+- Keep the blank lines around the code blocks, or MDX doesn't parse them as Markdown.
+- Set `filename` on a code block that shows another file, such as `filename="src/main.ts"`.
+- Show only the bundlers that the package supports.
+- For a bundler other than these two, add a `Tab` with its own `value` and `label`, and set `filename` on its code blocks.
+
+## CDN
+
+List the files as paths from the package's root. The component writes the `<link>` and `<script>` tags for jsDelivr and unpkg:
+
+```mdx
+<CdnTabs package="my-library@1" files={['dist/style.css', 'dist/index.umd.js']} />
+```
+
+Check that the files are in the published package (`npm pack --dry-run`), and pin at least the major version.
+
+## Check the result
+
+Run the site's documentation build and fix every error. Then make sure that all commands, option names and file paths on the page match the package.
