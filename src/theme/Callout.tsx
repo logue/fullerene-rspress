@@ -48,6 +48,10 @@ const capitalize = (type: string): string => type.charAt(0).toUpperCase() + type
  * - `::: details` becomes `cds-accordion`, which opens and closes on its own.
  * - Every other type becomes `cds-callout-notification` with `kind="info"` or `kind="warning"`.
  *
+ * The callout is low contrast, which keeps the colors of the page's theme. Carbon's default
+ * inverts them and expects only text and links inside, so code blocks, inline code and tags
+ * in a container would mix the colors of both themes.
+ *
  * The callout's title is part of its content. Carbon renders its `title` slot only when the
  * `title` attribute is set too, and the browser would show that attribute as a tooltip on
  * the whole box.
@@ -79,7 +83,7 @@ export function Callout({ type, title, children }: CalloutProps): ReactNode {
   }
 
   return (
-    <cds-callout-notification kind={WARNING_TYPES.has(type) ? 'warning' : 'info'}>
+    <cds-callout-notification kind={WARNING_TYPES.has(type) ? 'warning' : 'info'} low-contrast>
       <strong>{label}</strong>
       <CalloutContext.Provider value>{children}</CalloutContext.Provider>
     </cds-callout-notification>

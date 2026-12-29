@@ -24,6 +24,15 @@ cds-table-cell {
   border-block-end: 1px solid var(--cds-border-subtle);
 }
 
+/* Only the widths: Carbon's colors, one for each status, are still in effect. */
+cds-callout-notification {
+  border-inline-start-width: 3px;
+}
+
+cds-callout-notification::before {
+  border-width: 1px 1px 1px 0;
+}
+
 cds-accordion-item {
   border-block-start: 1px solid var(--cds-border-subtle);
 }

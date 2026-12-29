@@ -9,6 +9,10 @@ import { Callout } from '@rspress/core/theme';
 
 `Callout` highlights information such as tips, warnings and notes.
 
+:::warning Not final
+The design of callouts in Fullerene isn't settled yet. Their look, and the Carbon component they are rendered with, may change in a later version.
+:::
+
 Fullerene renders it as Carbon's callout (`cds-callout-notification`), which has only two statuses:
 
 | Type                                        | Rendered as                               |
@@ -16,6 +20,8 @@ Fullerene renders it as Carbon's callout (`cds-callout-notification`), which has
 | `note`, `tip`, `info`                       | `cds-callout-notification kind="info"`    |
 | `important`, `warning`, `caution`, `danger` | `cds-callout-notification kind="warning"` |
 | `details`                                   | `cds-accordion`                           |
+
+The callouts are low contrast (`low-contrast`), so code blocks, inline code and badges inside them look the same as in the rest of the page.
 
 ## Container syntax
 

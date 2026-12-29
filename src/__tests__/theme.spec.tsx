@@ -127,14 +127,14 @@ describe('Callout', () => {
   it('maps informational containers to kind="info"', () => {
     for (const type of ['tip', 'note', 'info'] as const) {
       const html = renderToStaticMarkup(<Callout type={type}>Body</Callout>);
-      expect(html).toContain('<cds-callout-notification kind="info">');
+      expect(html).toContain('<cds-callout-notification kind="info" low-contrast="">');
     }
   });
 
   it('maps cautionary containers to kind="warning"', () => {
     for (const type of ['warning', 'caution', 'danger', 'important'] as const) {
       const html = renderToStaticMarkup(<Callout type={type}>Body</Callout>);
-      expect(html).toContain('<cds-callout-notification kind="warning">');
+      expect(html).toContain('<cds-callout-notification kind="warning" low-contrast="">');
     }
   });
 

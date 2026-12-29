@@ -20,7 +20,10 @@ declare module 'react' {
         alignment?: string;
         'button-label'?: string;
       }>;
-      'cds-callout-notification': CdsElement<{ kind?: 'info' | 'warning' }>;
+      'cds-callout-notification': CdsElement<{
+        kind?: 'info' | 'warning';
+        'low-contrast'?: boolean;
+      }>;
       'cds-clickable-tile': CdsElement<LinkAttributes>;
       'cds-button': CdsElement<
         LinkAttributes & {
