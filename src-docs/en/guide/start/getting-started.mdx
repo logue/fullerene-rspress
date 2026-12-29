@@ -2,7 +2,7 @@
 description: Install Fullerene and apply it with pluginFullerene, or use the stylesheet directly.
 ---
 
-import { CdnTabs, PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
+import { CdnTabs, PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
 
 # Getting started
 
@@ -10,7 +10,25 @@ import { CdnTabs, PackageManagerTabs, Tab, Tabs } from '@rspress/core/theme';
 
 <PackageManagerTabs command="install -D @c60/rspress" />
 
-`@rspress/core` 2.x is a peer dependency.
+`@rspress/core` 2.2 or later and React 19 or later are peer dependencies.
+
+## Set up with an AI agent
+
+Copy this prompt to have an AI agent install and apply the theme, or set it up yourself as this page describes:
+
+<Prompt
+  title="Set up Fullerene"
+  description="Copy this prompt and send it to your AI agent in your Rspress project."
+  prompt={`Set up Fullerene (@c60/rspress), an Rspress theme based on IBM Carbon, in this project.
+
+1. Check that the project uses @rspress/core 2.2 or later and React 19 or later. If it doesn't, stop and tell me.
+2. Install @c60/rspress as a dev dependency with the project's package manager.
+3. Find the Rspress configuration: defineConfig() in rspress.config.ts, or define.doc() in rstack.config.ts. Import { pluginFullerene } from '@c60/rspress' and add pluginFullerene() to its plugins. Keep the existing plugins and settings.
+4. Open theme/index.tsx in the project root, or create it, and add this line: export \* from '@c60/rspress/theme'; If the file already re-exports everything from '@rspress/core/theme-original', replace that line with this one. Keep all other exports: they take precedence over the theme's.
+5. Don't install Sass or @carbon/styles for the theme. It doesn't need them.
+6. Run the documentation build and fix any errors that this setup causes.
+7. Tell me which files you changed, and which existing theme components or styles may conflict with Fullerene.`}
+   />
 
 ## Apply the theme
 
