@@ -1,7 +1,8 @@
 // `codeBlockIcons` comes from the project's own theme, so its overrides apply.
 import { codeBlockIcons, IconCodeFile, SvgWrapper } from '@rspress/core/theme';
-import { isValidElement, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, type ReactElement, type ReactNode, useContext } from 'react';
 
+import { BundlerContext } from './BundlerTabs';
 import { useThemeText } from './i18n';
 
 import type { CodeBlockProps } from '@rspress/core/theme-original';
@@ -31,6 +32,18 @@ const textOf = (node: ReactNode): string => {
 
 /** The number of lines that Carbon shows before its "Show more" button. */
 const COLLAPSED_LINES = 15;
+
+/** Languages of a bundler's configuration file. Other code in its tab, such as a command, is not one. */
+const CONFIG_LANGUAGES = new Set([
+  'ts',
+  'mts',
+  'cts',
+  'typescript',
+  'js',
+  'mjs',
+  'cjs',
+  'javascript'
+]);
 
 /** Shiki's lines: what is inside the `<code>` of the `<pre>` that Rspress passes in. */
 const linesOf = (pre: ReactNode): ReactNode => {
@@ -94,18 +107,23 @@ const CaptionIcon = ({ icon }: { icon: TitleIcon }): ReactElement =>
  * line numbers, `fold` and `height`) are not shown. A `filename` or `title`,
  * when the block has one, is the snippet's caption. As in Rspress, a `filename` gets the
  * icon of its file type, which Rspress resolves at build time and passes as `titleIcon`.
+ * In `BundlerTabs`, a block with neither is named after the bundler's configuration file.
  */
 export const CodeBlock = ({
   title,
-  filename,
-  titleIcon,
+  filename: ownFilename,
+  titleIcon: ownTitleIcon,
   lang = 'txt',
   children
 }: CodeBlockProps): ReactElement => {
   const themeText = useThemeText();
+  const bundler = useContext(BundlerContext);
   if (import.meta.env.SSG_MD) {
     return <>{children}</>;
   }
+  const isConfig = !ownFilename && !title && CONFIG_LANGUAGES.has(lang.toLowerCase());
+  const filename = isConfig ? bundler?.configFile : ownFilename;
+  const titleIcon = isConfig ? (bundler?.icon ?? ownTitleIcon) : ownTitleIcon;
   const lines = linesOf(children);
   const text = textOf(lines).replace(/\n$/, '');
   const snippet = (

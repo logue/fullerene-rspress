@@ -1,5 +1,6 @@
 [
   { "type": "section-header", "label": "Components" },
   { "type": "dir", "name": "components", "label": "Doc Components" },
+  { "type": "dir", "name": "fullerene", "label": "Fullerene Components" },
   { "type": "dir", "name": "experimental", "label": "Experimental" }
 ]

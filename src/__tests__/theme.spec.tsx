@@ -1,8 +1,9 @@
 import { describe, expect, it, rs } from 'rstack/test';
 
-import { createElement, type ComponentProps, type ComponentType } from 'react';
+import { createElement, type ComponentProps, type ComponentType, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { BundlerTabs } from '@/theme/BundlerTabs';
 import { Callout, CalloutParagraph } from '@/theme/Callout';
 import { CodeBlock } from '@/theme/CodeBlock';
 import { Tab, Tabs } from '@/theme/Tabs';
@@ -10,7 +11,10 @@ import { Tab, Tabs } from '@/theme/Tabs';
 // The real modules need Rspress's build-time virtual modules.
 let lang = 'en';
 rs.mock('@rspress/core/runtime', () => ({ useLang: () => lang }));
+// Here `theme` and `theme-original` are the same file, so one mock serves both.
 rs.mock('@rspress/core/theme', () => ({
+  IconCodeRstack: () => <svg id="rstack" />,
+  IconCodeVite: () => <svg id="vite" />,
   codeBlockIcons: { '.zig': () => <svg id="zig" /> },
   IconCodeFile: () => <svg id="file" />,
   SvgWrapper: ({ icon: Icon }: { icon: ComponentType }) => <Icon />
@@ -60,6 +64,62 @@ describe('CodeBlock', () => {
   it('shows a plain title without an icon, and no caption without either', () => {
     expect(render({ title: 'Note' })).toContain('<figcaption><span>Note</span></figcaption>');
     expect(render({})).not.toContain('figcaption');
+  });
+});
+
+describe('BundlerTabs', () => {
+  const render = (children: ReactNode) =>
+    renderToStaticMarkup(<BundlerTabs>{children}</BundlerTabs>);
+
+  it('labels the tabs with the icon and name of the bundler', () => {
+    const html = render([
+      <Tab key="r" value="rstack">
+        R
+      </Tab>,
+      <Tab key="v" value="vite">
+        V
+      </Tab>,
+      <Tab key="o" value="other" label="Other">
+        O
+      </Tab>
+    ]);
+    expect(html).toMatch(/<svg id="rstack"[^>]*><\/svg><span>Rstack<\/span>/);
+    expect(html).toMatch(/<svg id="vite"[^>]*><\/svg><span>Vite<\/span>/);
+    expect(html).toContain('>Other</cds-tab>');
+  });
+
+  it('names code blocks after the configuration file of the bundler', () => {
+    const html = render([
+      <Tab key="r" value="rstack">
+        <CodeBlock lang="ts">code</CodeBlock>
+      </Tab>,
+      <Tab key="v" value="vite">
+        <CodeBlock lang="js">code</CodeBlock>
+      </Tab>
+    ]);
+    expect(html).toContain('<svg id="rstack"></svg></span><span>rstack.config.ts</span>');
+    expect(html).toContain('<svg id="vite"></svg></span><span>vite.config.ts</span>');
+  });
+
+  it('leaves commands, other tabs and named code blocks alone', () => {
+    const html = render([
+      <Tab key="v" value="vite">
+        <CodeBlock lang="sh">code</CodeBlock>
+        <CodeBlock lang="ts" filename="src/a.ts">
+          code
+        </CodeBlock>
+        <CodeBlock lang="ts" title="Note">
+          code
+        </CodeBlock>
+      </Tab>,
+      <Tab key="o" value="other" label="Other">
+        <CodeBlock lang="ts">code</CodeBlock>
+      </Tab>
+    ]);
+    expect(html).not.toContain('vite.config.ts');
+    expect(html).toContain('<span>src/a.ts</span>');
+    expect(html).toContain('<span>Note</span>');
+    expect(html.match(/<figcaption>/g)).toHaveLength(2);
   });
 });
 

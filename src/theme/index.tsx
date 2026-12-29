@@ -15,6 +15,7 @@
 export * from '@rspress/core/theme-original';
 
 export { Badge } from './Badge';
+export { BundlerTabs } from './BundlerTabs';
 export { Callout } from './Callout';
 export { CodeBlock } from './CodeBlock';
 export { DocFooter, EditLink, LastUpdated } from './DocumentFooter';

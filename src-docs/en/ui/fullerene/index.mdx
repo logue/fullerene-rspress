@@ -1,0 +1,12 @@
+---
+title: Fullerene Components
+description: Components that only the Fullerene theme has, in addition to Rspress's built-in doc components.
+overview: true
+overviewHeaders: []
+---
+
+Rspress doesn't have these components: they come with Fullerene. To use them, your project has to [re-export the theme](/guide/start/getting-started#apply-the-theme). Then import them from `@rspress/core/theme` in MDX files, like the [built-in doc components](/ui/components/):
+
+```mdx filename="docs/index.mdx"
+import { BundlerTabs, Tab } from '@rspress/core/theme';
+```
