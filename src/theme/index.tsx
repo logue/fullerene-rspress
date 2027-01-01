@@ -31,6 +31,7 @@ export { OverviewGroup } from './OverviewGroup';
 export { PageTabs } from './PageTabs';
 export { PrevNextPage } from './PreviousNextPage';
 export { Prompt } from './Prompt';
+export { ReleaseDownload } from './ReleaseDownload';
 export { ShapeIndicator } from './ShapeIndicator';
 export { Sidebar } from './Sidebar';
 export { SourceCode } from './SourceCode';

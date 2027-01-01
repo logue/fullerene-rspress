@@ -324,6 +324,12 @@ define.doc({
   i18nSource: withRspressTexts,
   builderConfig: {
     plugins: [pluginSass()],
+    source: {
+      define: {
+        // A fixed example for the page of `ReleaseDownload`, in place of the `release` option.
+        'import.meta.env.FULLERENE_RELEASE': readFileSync('./src-demo/release.json', 'utf-8')
+      }
+    },
     output: {
       copy: Object.values(cjkStylesheets).map(file => ({
         from: path.resolve(import.meta.dirname, 'dist', file),

@@ -1,0 +1,84 @@
+---
+description: ReleaseDownload 显示 GitHub Release 中的文件，并优先提供适合读者平台的文件。
+overviewHeaders: []
+---
+
+import { ReleaseDownload } from '@rspress/core/theme';
+
+# ReleaseDownload
+
+`ReleaseDownload` 显示 GitHub Release 中适用于 macOS、Windows 和 Linux 的文件。按钮提供适合读者平台的文件，下方列表包含其他文件。只有本主题提供此组件，因此您的项目需要[重新导出主题](/guide/start/getting-started#apply-the-theme)。
+
+## 用法
+
+以 `owner/name` 的形式将仓库传给插件：
+
+```ts filename="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+
+export default defineConfig({
+  plugins: [pluginFullerene({ release: 'owner/name' })]
+});
+```
+
+然后在页面中放置组件：
+
+```mdx filename="index.mdx"
+import { ReleaseDownload } from '@rspress/core/theme';
+
+<ReleaseDownload />
+```
+
+<ReleaseDownload />
+
+此示例固定显示 [Drop Compress Image](https://github.com/logue/DropWebP) 的某个发行版。
+
+## 何时请求 GitHub
+
+- 只有在 GitHub Actions 中为标签构建时，才会向 GitHub 请求该标签的发行版。结果会写入页面，读者的浏览器不会发出请求。
+- 本地构建、分支构建等其他构建不会发出请求，此时按钮链接到最新发行版的页面。
+- 如果网站与应用位于不同的仓库，为标签构建时会获取应用的最新发行版。
+
+## 工作流
+
+请在发行版及其所有文件发布之后再构建网站。如果找不到发行版，构建会失败。
+
+```yaml filename=".github/workflows/release.yaml"
+on:
+  push:
+    tags: [v*]
+
+jobs:
+  release: # 构建应用，并发布附带文件的发行版
+  docs:
+    needs: release
+    steps:
+      # 检出、安装和部署照常进行
+      - run: pnpm run build:docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+```
+
+- 草稿不算作发行版。如果您手动发布草稿，请改用 `on: release: types: [published]` 启动网站的工作流。
+- 请仅在打标签时部署网站。之后从分支部署会使文件列表变回链接。
+- `github-pages` 环境最初只允许从默认分支部署。请在 Settings → Environments → Deployment branches and tags 中添加 `v*` 等标签。
+
+## 文件名
+
+组件根据文件名对文件分类：
+
+| 平台    | 扩展名                                           | 压缩包名称中的词                         |
+| ------- | ------------------------------------------------ | ---------------------------------------- |
+| macOS   | `.dmg`, `.pkg`                                   | `macos`, `mac`, `osx`, `darwin`, `apple` |
+| Windows | `.exe`, `.msi`, `.msix`, `.msixbundle`, `.appx`  | `windows`, `win`, `win32`, `win64`       |
+| Linux   | `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `.snap` | `linux`, `linux32`, `linux64`            |
+
+处理器根据 `universal`、`arm64`、`aarch64`、`x64`、`x86_64`、`amd64` 等词判断。压缩包包括 `.zip`、`.7z` 和 `.tar.*`。校验和、签名、自动更新用的压缩包等其他文件不会显示。
+
+## 优先提供的文件
+
+- 在 macOS 上，优先提供通用版，其次是适合处理器的文件。Safari 和 Firefox 不提供处理器信息，因此视为 Apple 芯片。
+- 在 Windows 和 Linux 上，提供适合处理器的文件。如果浏览器不提供处理器信息，则视为 x64。
+- 有多种格式时，提供上表中靠前的格式。
+- 在手机、平板电脑和其他系统上，按钮链接到发行页面，列表处于展开状态。

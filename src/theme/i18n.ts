@@ -22,7 +22,16 @@ const en = {
   promptExplanation:
     'This text is written for AI tools. Give it to your AI agent, and check the result before you use it.',
   /** Accessible name of a tree. */
-  directoryStructure: 'Directory structure'
+  directoryStructure: 'Directory structure',
+  /** A release's files. `{{platform}}` is macOS, Windows or Linux. */
+  download: 'Download',
+  downloadFor: 'Download for {{platform}}',
+  otherDownloads: 'Other platforms and formats',
+  allDownloads: 'All platforms and formats',
+  latestRelease: 'Latest release',
+  releaseNotes: 'Release notes on GitHub',
+  /** A macOS file for both Apple silicon and Intel. */
+  universal: 'Universal'
 };
 
 export type ThemeText = typeof en;
@@ -41,7 +50,14 @@ const translations: Partial<Record<string, Partial<ThemeText>>> = {
     promptEyebrow: 'AI エージェント向け',
     promptExplanation:
       'このテキストは AI ツール向けに書かれています。お使いの AI エージェントに渡し、結果を確認してから利用してください。',
-    directoryStructure: 'ディレクトリ構成'
+    directoryStructure: 'ディレクトリ構成',
+    download: 'ダウンロード',
+    downloadFor: '{{platform}} 版をダウンロード',
+    otherDownloads: 'その他の環境と形式',
+    allDownloads: 'すべての環境と形式',
+    latestRelease: '最新リリース',
+    releaseNotes: 'GitHub のリリースノート',
+    universal: 'ユニバーサル'
   },
   zh: {
     copied: '已复制',
@@ -54,7 +70,14 @@ const translations: Partial<Record<string, Partial<ThemeText>>> = {
     promptTitle: '智能体提示词',
     promptEyebrow: '供 AI 智能体使用',
     promptExplanation: '这段文字是为 AI 工具编写的。请将其交给你的 AI 智能体，并在使用前检查结果。',
-    directoryStructure: '目录结构'
+    directoryStructure: '目录结构',
+    download: '下载',
+    downloadFor: '下载 {{platform}} 版',
+    otherDownloads: '其他平台和格式',
+    allDownloads: '所有平台和格式',
+    latestRelease: '最新版本',
+    releaseNotes: 'GitHub 上的发行说明',
+    universal: '通用'
   },
   'zh-hant': {
     copied: '已複製',
@@ -67,7 +90,14 @@ const translations: Partial<Record<string, Partial<ThemeText>>> = {
     promptTitle: 'AI 代理提示詞',
     promptEyebrow: '供 AI 代理使用',
     promptExplanation: '這段文字是為 AI 工具撰寫的。請將其交給您的 AI 代理，並在使用前檢查結果。',
-    directoryStructure: '目錄結構'
+    directoryStructure: '目錄結構',
+    download: '下載',
+    downloadFor: '下載 {{platform}} 版',
+    otherDownloads: '其他平台與格式',
+    allDownloads: '所有平台與格式',
+    latestRelease: '最新版本',
+    releaseNotes: 'GitHub 上的版本說明',
+    universal: '通用'
   },
   ko: {
     copied: '복사했습니다',
@@ -81,7 +111,14 @@ const translations: Partial<Record<string, Partial<ThemeText>>> = {
     promptEyebrow: 'AI 에이전트용',
     promptExplanation:
       '이 텍스트는 AI 도구를 위해 작성되었습니다. 사용 중인 AI 에이전트에 전달하고, 결과를 확인한 후 사용하세요.',
-    directoryStructure: '디렉터리 구조'
+    directoryStructure: '디렉터리 구조',
+    download: '다운로드',
+    downloadFor: '{{platform}}용 다운로드',
+    otherDownloads: '다른 플랫폼 및 형식',
+    allDownloads: '모든 플랫폼 및 형식',
+    latestRelease: '최신 릴리스',
+    releaseNotes: 'GitHub 릴리스 노트',
+    universal: '유니버설'
   }
 };
 

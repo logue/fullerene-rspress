@@ -121,6 +121,84 @@ cds-tabs ~ [role='tabpanel'] {
   margin-block: spacing.$spacing-05;
 }
 
+/* ─── Downloads of a release ────────────────────────────────────────────── */
+
+/* One tile holds the button and the list, so that they read as one block. */
+cds-tile[data-release-download] {
+  margin-block: spacing.$spacing-06;
+
+  svg {
+    flex: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: spacing.$spacing-05 spacing.$spacing-06;
+    align-items: center;
+
+    > div {
+      flex: 1 1 12rem;
+    }
+
+    > div > p:first-child {
+      @include type.type-style('heading-03');
+    }
+
+    > div > p:last-child {
+      @include type.type-style('body-01');
+
+      color: var(--cds-text-secondary);
+    }
+  }
+
+  > cds-accordion {
+    display: block;
+    margin-block: spacing.$spacing-05 0;
+  }
+}
+
+[data-platforms] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: spacing.$spacing-06;
+  margin-block-end: spacing.$spacing-06;
+
+  > div > svg {
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+
+  > div > p {
+    @include type.type-style('heading-01');
+
+    margin-block: spacing.$spacing-03;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    padding-block: spacing.$spacing-02;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    @include type.type-style('label-01');
+
+    color: var(--cds-text-secondary);
+    white-space: nowrap;
+  }
+}
+
 /* ─── Prompts for AI tools ──────────────────────────────────────────────── */
 
 /* Carbon paints the AI border under a transparent one, which Rspress's reset removes. */

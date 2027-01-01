@@ -1,0 +1,84 @@
+---
+description: ReleaseDownload offers the files of a GitHub release, with the one for the reader's platform first.
+overviewHeaders: []
+---
+
+import { ReleaseDownload } from '@rspress/core/theme';
+
+# ReleaseDownload
+
+`ReleaseDownload` offers the files of a GitHub release for macOS, Windows and Linux. The button has the file for the reader's platform, and the list below it has the others. Only this theme has it, so your project has to [re-export the theme](/guide/start/getting-started#apply-the-theme).
+
+## Usage
+
+Give the repository to the plugin, as `owner/name`:
+
+```ts filename="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+
+export default defineConfig({
+  plugins: [pluginFullerene({ release: 'owner/name' })]
+});
+```
+
+Then put the component on a page:
+
+```mdx filename="index.mdx"
+import { ReleaseDownload } from '@rspress/core/theme';
+
+<ReleaseDownload />
+```
+
+<ReleaseDownload />
+
+This example shows a fixed release of [Drop Compress Image](https://github.com/logue/DropWebP).
+
+## When GitHub is asked
+
+- Only a build for a tag in GitHub Actions asks GitHub, for the release of that tag. The result becomes part of the page, so readers' browsers never ask.
+- Other builds, such as local ones and those for a branch, don't ask. The button then leads to the page of the latest release.
+- If the site is in another repository than the app, a build for a tag takes the app's latest release.
+
+## Workflow
+
+Build the site after the release is published with all its files. The build fails if the release isn't there.
+
+```yaml filename=".github/workflows/release.yaml"
+on:
+  push:
+    tags: [v*]
+
+jobs:
+  release: # Builds the app and publishes the release with its files
+  docs:
+    needs: release
+    steps:
+      # Check out, install, and deploy as usual
+      - run: pnpm run build:docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+```
+
+- A draft doesn't count as a release. If you publish drafts by hand, start the site's workflow with `on: release: types: [published]` instead.
+- Deploy the site only for tags. A later deployment from a branch replaces the files with the link.
+- The `github-pages` environment allows only the default branch at first. Add your tags, such as `v*`, under Settings → Environments → Deployment branches and tags.
+
+## File names
+
+The names of the files decide where they go:
+
+| Platform | Extensions                                       | Archives with one of these words         |
+| -------- | ------------------------------------------------ | ---------------------------------------- |
+| macOS    | `.dmg`, `.pkg`                                   | `macos`, `mac`, `osx`, `darwin`, `apple` |
+| Windows  | `.exe`, `.msi`, `.msix`, `.msixbundle`, `.appx`  | `windows`, `win`, `win32`, `win64`       |
+| Linux    | `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `.snap` | `linux`, `linux32`, `linux64`            |
+
+The processor comes from words such as `universal`, `arm64`, `aarch64`, `x64`, `x86_64` and `amd64`. Archives are `.zip`, `.7z` and `.tar.*`. Other files, such as checksums, signatures and updater archives, are left out.
+
+## Which file comes first
+
+- On macOS, a universal file, then the one for the processor. Safari and Firefox don't tell the processor, so Apple silicon is assumed.
+- On Windows and Linux, the file for the processor. If the browser doesn't tell it, x64 is assumed.
+- Of several formats, the first one in the table above.
+- On phones, tablets and other systems, the button leads to the release's page and the list is open.

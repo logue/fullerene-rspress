@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { loadRelease } from './githubRelease';
 import { CJK_STYLESHEET_DIR, cjkStylesheets } from './theme/cjk';
 import { withRspressTexts } from './theme/i18n';
 
@@ -23,12 +24,20 @@ export const stylesheetPath: string = path.join(
 
 /**
  * Absolute paths of the prebuilt CJK stylesheets (`dist/cjk-<lang>.css`), one per
- * language. The plugin copies them into the site, and the theme's `Layout` links the
- * one for the page language.
+ * language. The plugin copies them into the site, and the theme's `Layout` links
+ * them on every page.
  */
 export const cjkStylesheetPaths: string[] = Object.values(cjkStylesheets).map(file =>
   path.join(path.dirname(stylesheetPath), file)
 );
+
+export interface FullereneOptions {
+  /**
+   * The GitHub repository, as `owner/name`, whose release `ReleaseDownload` offers. The
+   * release is read only in a build for a tag in GitHub Actions.
+   */
+  release?: string;
+}
 
 /**
  * Rspress plugin that applies Fullerene, Logue's theme, a design based on IBM Carbon.
@@ -43,7 +52,7 @@ export const cjkStylesheetPaths: string[] = Object.values(cjkStylesheets).map(fi
  * });
  * ```
  */
-export const pluginFullerene = (): RspressPlugin => ({
+export const pluginFullerene = ({ release }: FullereneOptions = {}): RspressPlugin => ({
   name: PLUGIN_NAME,
   globalStyles: stylesheetPath,
   i18nSource: withRspressTexts,
@@ -54,5 +63,25 @@ export const pluginFullerene = (): RspressPlugin => ({
         to: `${CJK_STYLESHEET_DIR}/[name][ext]`
       }))
     }
+  },
+  config: async config => {
+    if (!release) {
+      return config;
+    }
+    // In parentheses, so that it can't be read as a block.
+    const info = `(${JSON.stringify(await loadRelease(release))})`;
+    return {
+      ...config,
+      builderConfig: {
+        ...config.builderConfig,
+        source: {
+          ...config.builderConfig?.source,
+          define: {
+            ...config.builderConfig?.source?.define,
+            'import.meta.env.FULLERENE_RELEASE': info
+          }
+        }
+      }
+    };
   }
 });

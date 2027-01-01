@@ -1,6 +1,6 @@
 ---
 name: fullerene-docs
-description: Write a getting started, installation or setup page for an Rspress site that uses the Fullerene theme (@c60/rspress). Covers PackageManagerTabs, Prompt, CdnTabs and BundlerTabs.
+description: Write a getting started, installation or setup page for an Rspress site that uses the Fullerene theme (@c60/rspress). Covers PackageManagerTabs, ReleaseDownload, Prompt, CdnTabs and BundlerTabs.
 ---
 
 # Getting started pages with Fullerene
@@ -9,22 +9,23 @@ Fullerene (`@c60/rspress`) is an Rspress v2 theme. When you write a getting star
 
 ## Before you write
 
-1. Check that the site's `theme/index.tsx` contains `export * from '@c60/rspress/theme';`. `BundlerTabs` doesn't exist without it. If it is missing, add it, and keep the exports that are already there.
+1. Check that the site's `theme/index.tsx` contains `export * from '@c60/rspress/theme';`. `BundlerTabs` and `ReleaseDownload` don't exist without it. If it is missing, add it, and keep the exports that are already there.
 2. Read the documented package's `package.json`, build output and README. Take the package name, entry points, file paths and options from there. Don't guess them.
 3. Import the components from `@rspress/core/theme` in the MDX file. The page has to be `.mdx`, not `.md`.
 
 ## Which components to use
 
-| Content                           | Component            | When                                                                      |
-| --------------------------------- | -------------------- | ------------------------------------------------------------------------- |
-| Install command                   | `PackageManagerTabs` | Always, if the package is installed from npm                              |
-| Setup instructions for an AI tool | `Prompt`             | Always                                                                    |
-| Loading the package from a CDN    | `CdnTabs`            | The published package has CSS or JavaScript files that a browser can load |
-| Bundler configuration             | `BundlerTabs`        | The package is for bundlers, such as a plugin, or needs bundler settings  |
+| Content                           | Component            | When                                                                       |
+| --------------------------------- | -------------------- | -------------------------------------------------------------------------- |
+| Install command                   | `PackageManagerTabs` | Always, if the package is installed from npm                               |
+| Download of a desktop app         | `ReleaseDownload`    | The project publishes macOS, Windows or Linux files in its GitHub releases |
+| Setup instructions for an AI tool | `Prompt`             | Always                                                                     |
+| Loading the package from a CDN    | `CdnTabs`            | The published package has CSS or JavaScript files that a browser can load  |
+| Bundler configuration             | `BundlerTabs`        | The package is for bundlers, such as a plugin, or needs bundler settings   |
 
 Leave out the sections whose condition doesn't hold. For example, a Node.js library gets no `CdnTabs`.
 
-Put them in this order: install, prompt, bundler configuration, first use, CDN.
+Put them in this order: install or download, prompt, bundler configuration, first use, CDN.
 
 ## Install command
 
@@ -35,6 +36,25 @@ Write the command without the package manager's name. The component rewrites it 
 ```
 
 Use `dlx` for a package that is run without installing it: `<PackageManagerTabs command="create-my-app@latest" dlx />`.
+
+## Download of a desktop app
+
+Set the repository in the Rspress config, and use the component without props:
+
+```ts
+pluginFullerene({ release: 'owner/name' });
+```
+
+```mdx
+<ReleaseDownload />
+```
+
+- GitHub is asked only in a build for a tag in GitHub Actions. Other builds show a link to the latest release's page, which is right for local development.
+- The workflow that deploys the site has to run for the tag, after the release is published (not a draft) with all its files. If one workflow does both, give the site's job `needs:` on the release's job. If a person publishes the release, use `on: release: types: [published]`.
+- Don't also deploy the site on pushes to a branch. Such a deployment replaces the files with the link.
+- Pass `GITHUB_TOKEN: ${{ github.token }}` in `env` to the build step.
+- The file names have to tell the platform: by an extension such as `.dmg`, `.msi` or `.deb`, or by a word such as `macos`, `windows` or `linux` in the name of an archive.
+- Don't write version numbers or links to release files on the page. They go out of date with the next release.
 
 ## Prompt
 

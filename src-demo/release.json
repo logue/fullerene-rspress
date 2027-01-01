@@ -1,0 +1,57 @@
+{
+  "repository": "logue/DropWebP",
+  "release": {
+    "tag": "3.5.0",
+    "url": "https://github.com/logue/DropWebP/releases/tag/3.5.0",
+    "downloads": [
+      {
+        "name": "drop-compress-image_3.5.0_universal.dmg",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image_3.5.0_universal.dmg",
+        "size": 24890673,
+        "platform": "macos",
+        "arch": "universal",
+        "format": ".dmg"
+      },
+      {
+        "name": "drop-compress-image_3.5.0_x64_en-US.msi",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image_3.5.0_x64_en-US.msi",
+        "size": 11214848,
+        "platform": "windows",
+        "arch": "x64",
+        "format": ".msi"
+      },
+      {
+        "name": "drop-compress-image_3.5.0_amd64.deb",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image_3.5.0_amd64.deb",
+        "size": 14532170,
+        "platform": "linux",
+        "arch": "x64",
+        "format": ".deb"
+      },
+      {
+        "name": "drop-compress-image_3.5.0_arm64.deb",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image_3.5.0_arm64.deb",
+        "size": 14923226,
+        "platform": "linux",
+        "arch": "arm64",
+        "format": ".deb"
+      },
+      {
+        "name": "drop-compress-image-3.5.0-1.x86_64.rpm",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image-3.5.0-1.x86_64.rpm",
+        "size": 14532842,
+        "platform": "linux",
+        "arch": "x64",
+        "format": ".rpm"
+      },
+      {
+        "name": "drop-compress-image-3.5.0-1.aarch64.rpm",
+        "url": "https://github.com/logue/DropWebP/releases/download/3.5.0/drop-compress-image-3.5.0-1.aarch64.rpm",
+        "size": 14924537,
+        "platform": "linux",
+        "arch": "arm64",
+        "format": ".rpm"
+      }
+    ]
+  }
+}

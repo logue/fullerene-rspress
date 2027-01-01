@@ -112,6 +112,7 @@
     "@carbon/web-components": "^2.70.0"
   },
   "devDependencies": {
+    "@carbon/pictograms": "^12.90.0",
     "@carbon/styles": "^1.122.0",
     "@ibm/plex-sans-jp": "3.0.0",
     "@ibm/plex-sans-kr": "1.1.0",

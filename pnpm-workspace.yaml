@@ -28,6 +28,8 @@ permissions:
     build: false
   '@carbon/motion':
     build: false
+  '@carbon/pictograms':
+    build: false
   '@carbon/styles':
     build: false
   '@carbon/themes':

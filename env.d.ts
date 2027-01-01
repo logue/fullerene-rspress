@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly BUILD_DATE: string;
   /** Static Site Generation to Markdown */
   readonly SSG_MD: boolean;
+  /** Set by the plugin's `release` option. */
+  readonly FULLERENE_RELEASE?: import('./src/theme/release').ReleaseInfo;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

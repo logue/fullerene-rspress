@@ -8,10 +8,12 @@ description: Reference for pluginFullerene, stylesheetPath, PLUGIN_NAME, and the
 ## pluginFullerene()
 
 ```ts
-function pluginFullerene(): RspressPlugin;
+function pluginFullerene(options?: { release?: string }): RspressPlugin;
 ```
 
 Returns an Rspress plugin that registers the theme stylesheet as a global style.
+
+`release` is the GitHub repository, as `owner/name`, for [`ReleaseDownload`](/ui/fullerene/release-download).
 
 ## stylesheetPath
 

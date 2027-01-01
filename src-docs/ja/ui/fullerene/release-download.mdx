@@ -1,0 +1,84 @@
+---
+description: ReleaseDownload は、GitHub Release のファイルを、閲覧者の環境に合うものを先頭にして表示します。
+overviewHeaders: []
+---
+
+import { ReleaseDownload } from '@rspress/core/theme';
+
+# ReleaseDownload
+
+`ReleaseDownload` は、GitHub Release で公開している macOS、Windows、Linux 向けのファイルを表示します。ボタンは閲覧者の環境に合うファイル、その下の一覧はそれ以外のファイルです。このテーマだけのコンポーネントなので、プロジェクトで[テーマを再エクスポート](/guide/start/getting-started#apply-the-theme)する必要があります。
+
+## 使い方
+
+プラグインにリポジトリを `owner/name` の形で指定します。
+
+```ts filename="rspress.config.ts"
+import { defineConfig } from '@rspress/core';
+import { pluginFullerene } from '@c60/rspress';
+
+export default defineConfig({
+  plugins: [pluginFullerene({ release: 'owner/name' })]
+});
+```
+
+次に、ページにコンポーネントを置きます。
+
+```mdx filename="index.mdx"
+import { ReleaseDownload } from '@rspress/core/theme';
+
+<ReleaseDownload />
+```
+
+<ReleaseDownload />
+
+この例は、[Drop Compress Image](https://github.com/logue/DropWebP) の特定のリリースを固定で表示しています。
+
+## GitHub に問い合わせるタイミング
+
+- GitHub に問い合わせるのは、GitHub Actions でタグをビルドするときだけです。そのタグのリリースを取得し、結果をページに埋め込みます。閲覧者のブラウザーからは問い合わせません。
+- ローカルやブランチなど、それ以外のビルドでは問い合わせません。ボタンは最新リリースのページへのリンクになります。
+- サイトとアプリのリポジトリが異なる場合、タグのビルドではアプリの最新リリースを取得します。
+
+## ワークフロー
+
+サイトは、リリースがすべてのファイルとともに公開された後にビルドしてください。リリースが見つからない場合、ビルドは失敗します。
+
+```yaml filename=".github/workflows/release.yaml"
+on:
+  push:
+    tags: [v*]
+
+jobs:
+  release: # アプリをビルドし、ファイルを添付してリリースを公開する
+  docs:
+    needs: release
+    steps:
+      # チェックアウト、インストール、デプロイは通常どおり
+      - run: pnpm run build:docs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+```
+
+- 下書きはリリースとして扱われません。下書きを手動で公開する場合は、代わりに `on: release: types: [published]` でサイトのワークフローを開始してください。
+- サイトはタグのときだけデプロイしてください。後からブランチでデプロイすると、ファイルの一覧がリンクに戻ります。
+- `github-pages` 環境は、初期状態では既定のブランチからしかデプロイできません。Settings → Environments → Deployment branches and tags で `v*` などのタグを追加してください。
+
+## ファイル名
+
+ファイルの分類は名前で決まります。
+
+| 環境    | 拡張子                                           | アーカイブ名に含まれる語                 |
+| ------- | ------------------------------------------------ | ---------------------------------------- |
+| macOS   | `.dmg`, `.pkg`                                   | `macos`, `mac`, `osx`, `darwin`, `apple` |
+| Windows | `.exe`, `.msi`, `.msix`, `.msixbundle`, `.appx`  | `windows`, `win`, `win32`, `win64`       |
+| Linux   | `.AppImage`, `.deb`, `.rpm`, `.flatpak`, `.snap` | `linux`, `linux32`, `linux64`            |
+
+CPU は `universal`、`arm64`、`aarch64`、`x64`、`x86_64`、`amd64` などの語で判別します。アーカイブは `.zip`、`.7z`、`.tar.*` です。チェックサム、署名、自動更新用のアーカイブなど、それ以外のファイルは表示しません。
+
+## 優先されるファイル
+
+- macOS では、ユニバーサル版、CPU に合うものの順です。Safari と Firefox は CPU の種類を通知しないため、Apple シリコンとみなします。
+- Windows と Linux では、CPU に合うものです。ブラウザーが通知しない場合は x64 とみなします。
+- 形式が複数ある場合は、上の表で先にあるものです。
+- スマートフォンやタブレットなどでは、ボタンはリリースページへのリンクになり、一覧は開いた状態になります。

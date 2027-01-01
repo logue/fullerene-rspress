@@ -8,10 +8,12 @@ description: pluginFullerene、stylesheetPath、PLUGIN_NAME、および style.cs
 ## pluginFullerene()
 
 ```ts
-function pluginFullerene(): RspressPlugin;
+function pluginFullerene(options?: { release?: string }): RspressPlugin;
 ```
 
 テーマのスタイルシートをグローバルスタイルとして登録する Rspress プラグインを返します。
+
+`release` には、[`ReleaseDownload`](/ui/fullerene/release-download) で使う GitHub リポジトリを `owner/name` の形で指定します。
 
 ## stylesheetPath
 
