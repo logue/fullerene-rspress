@@ -1,6 +1,6 @@
 ---
 name: fullerene-docs
-description: Write a getting started, installation or setup page for an Rspress site that uses the Fullerene theme (@c60/rspress). Covers PackageManagerTabs, ReleaseDownload, Prompt, CdnTabs and BundlerTabs.
+description: Write a getting started, installation or setup page, or show statuses such as a support table, on an Rspress site that uses the Fullerene theme (@c60/rspress). Covers PackageManagerTabs, ReleaseDownload, Prompt, CdnTabs, BundlerTabs, IconIndicator and ShapeIndicator.
 ---
 
 # Getting started pages with Fullerene
@@ -9,7 +9,7 @@ Fullerene (`@c60/rspress`) is an Rspress v2 theme. When you write a getting star
 
 ## Before you write
 
-1. Check that the site's `theme/index.tsx` contains `export * from '@c60/rspress/theme';`. `BundlerTabs` and `ReleaseDownload` don't exist without it. If it is missing, add it, and keep the exports that are already there.
+1. Check that the site's `theme/index.tsx` contains `export * from '@c60/rspress/theme';`. `BundlerTabs`, `ReleaseDownload`, `IconIndicator` and `ShapeIndicator` don't exist without it. If it is missing, add it, and keep the exports that are already there.
 2. Read the documented package's `package.json`, build output and README. Take the package name, entry points, file paths and options from there. Don't guess them.
 3. Import the components from `@rspress/core/theme` in the MDX file. The page has to be `.mdx`, not `.md`.
 
@@ -22,6 +22,8 @@ Fullerene (`@c60/rspress`) is an Rspress v2 theme. When you write a getting star
 | Setup instructions for an AI tool | `Prompt`             | Always                                                                     |
 | Loading the package from a CDN    | `CdnTabs`            | The published package has CSS or JavaScript files that a browser can load  |
 | Bundler configuration             | `BundlerTabs`        | The package is for bundlers, such as a plugin, or needs bundler settings   |
+
+Wherever a page shows a status, also use `IconIndicator` or `ShapeIndicator`. See [Statuses](#statuses).
 
 Leave out the sections whose condition doesn't hold. For example, a Node.js library gets no `CdnTabs`.
 
@@ -121,6 +123,36 @@ List the files as paths from the package's root. The component writes the `<link
 ```
 
 Check that the files are in the published package (`npm pack --dry-run`), and pin at least the major version.
+
+## Statuses
+
+Show statuses with `IconIndicator` or `ShapeIndicator` instead of emoji (✅, ❌, ⚠️), colored text or a bare "Yes" and "No". Both pair a symbol with a label, so the status doesn't depend on color alone.
+
+| Component        | Use it for                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------ |
+| `IconIndicator`  | A status that needs attention and has room: supported platforms, results of a check, progress    |
+| `ShapeIndicator` | Small spaces and long lists that readers scan: severity, priority, the stability of each feature |
+
+```mdx
+| Platform | Support                                                |
+| -------- | ------------------------------------------------------ |
+| macOS    | <IconIndicator kind="succeeded" label="Supported" />   |
+| Windows  | <IconIndicator kind="caution-minor" label="Partial" /> |
+| Linux    | <IconIndicator kind="failed" label="Not supported" />  |
+
+| Option  | Stability                                               |
+| ------- | ------------------------------------------------------- |
+| `cache` | <ShapeIndicator kind="stable" label="Stable" />         |
+| `watch` | <ShapeIndicator kind="cautious" label="Experimental" /> |
+```
+
+- `IconIndicator` takes these `kind`s: `failed`, `caution-major`, `caution-minor`, `undefined`, `succeeded`, `normal`, `in-progress`, `incomplete`, `not-started`, `pending`, `unknown`, `informative`.
+- `ShapeIndicator` takes these: `failed`, `critical`, `high`, `medium`, `low`, `cautious`, `undefined`, `stable`, `informative`, `incomplete`, `draft`.
+- Choose the `kind` by its meaning, not its color, and use the same `kind` and `label` for the same status across the site.
+- Write the `label` in the page's language, and say what the status means there, such as "Supported" rather than "Succeeded".
+- Use one of the two components within a table or list. Don't mix them.
+- Keep the label visible. Set `compact`, which moves it into a tooltip, only where there is no room for it.
+- Don't use them as decoration, or for notes and warnings in running text. Use a callout such as `:::warning` for those.
 
 ## Check the result
 
