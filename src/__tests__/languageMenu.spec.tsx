@@ -53,10 +53,9 @@ describe('flagOf', () => {
 });
 
 describe('LanguageMenu', () => {
-  it('shows the current flag, and a flag and a name for each language', () => {
+  it('names the current language on the button, and shows a flag and a name for each language', () => {
     const html = renderToStaticMarkup(<LanguageMenu />);
     expect(html).toContain('trigger-content="languagesText: 日本語"');
-    expect(html).toMatch(/--c60-flag:[^"]*🇯🇵/);
     expect(html).toContain('data-flag="">🇬🇧</span><span lang="en-US">English</span>');
     expect(html).toContain('data-flag="">🇯🇵</span><span lang="ja">日本語</span>');
     expect(html.match(/aria-current/g)).toHaveLength(1);

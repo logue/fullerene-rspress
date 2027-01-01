@@ -4,17 +4,18 @@ import { useI18n, useLang } from '@rspress/core/runtime';
 import { flagOf } from './flags';
 import { toHref } from './links';
 
-import type { CSSProperties, MouseEvent, ReactElement } from 'react';
+import type { MouseEvent, ReactElement } from 'react';
 
 type LocaleSelectEvent = Parameters<ReturnType<typeof useLangsMenu>['onLocaleSelect']>[0];
 
 /**
- * The language switcher among the header's actions, like the keyboard menu of the classic
- * Mac OS: the button is the flag of the page's language, and the menu lists each language
- * with its flag and name. The flags are emoji, drawn with the theme's Twemoji font.
+ * The language switcher among the header's actions. The button is Carbon's `translate`
+ * icon, because a flag on its own is hard to tell apart with low vision. The menu lists
+ * each language with its flag and name. The flags are emoji, drawn with the theme's
+ * Twemoji font.
  *
  * `trigger-content` takes only text, and it is the button's accessible name. So it holds
- * the language's name, which the stylesheet hides, and the flag comes from `--c60-flag`.
+ * the language's name, which the stylesheet hides and replaces with the icon.
  */
 export const LanguageMenu = (): ReactElement | undefined => {
   const { items, activeValue, onLocaleSelect } = useLangsMenu();
@@ -45,7 +46,6 @@ export const LanguageMenu = (): ReactElement | undefined => {
       trigger-content={activeValue ? `${label}: ${activeValue}` : label}
       menu-label={label}
       data-languages=""
-      style={{ '--c60-flag': `'${flagOf(lang)}'` } as CSSProperties}
     >
       {items.map(item => {
         const active = item.lang === lang;
