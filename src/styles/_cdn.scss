@@ -1,0 +1,65 @@
+/*
+  Where the font files come from: jsDelivr, as for the emoji font (index.scss).
+
+  Plex is loaded from IBM's per-family packages (@ibm/plex-sans, …), because
+  jsDelivr refuses to serve the combined @ibm/plex package, which is over its size
+  limit. Versions are exact, and must match the packages installed here: the
+  @font-face rules and their unicode-ranges are generated from those, and another
+  version can be sliced differently.
+  - mono, sans, serif: the versions @carbon/styles depends on
+  - sans-jp, sans-kr: the versions in package.json
+*/
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+$npm: 'https://cdn.jsdelivr.net/npm';
+
+$-plex-versions: (
+  mono: '2.5.0',
+  sans: '2.0.0',
+  serif: '2.0.0',
+  sans-jp: '3.0.0',
+  sans-kr: '1.1.0'
+);
+
+/// Root URL of a Plex family's package, such as `plex('sans-jp')`.
+@function plex($family) {
+  @if not map.has-key($-plex-versions, $family) {
+    @error 'No jsDelivr version is set for @ibm/plex-#{$family}.';
+  }
+  @return '#{$npm}/@ibm/plex-#{$family}@#{map.get($-plex-versions, $family)}';
+}
+
+// Carbon's own resolver can't put a version in a per-family URL, so this replaces
+// it. The parameters are the ones Carbon passes by name.
+@function -resolve($name, $weight, $style, $unicode-range, $formats, $package-name) {
+  // 'IBM-Plex-Sans' → 'IBMPlexSans'
+  $file: '';
+  @each $part in string.split($name, '-') {
+    $file: '#{$file}#{$part}';
+  }
+
+  // Regular is left out of the italic's name: 'Regular', 'Italic', 'Light', 'LightItalic'.
+  @if $style == italic {
+    $weight: if(sass($weight == Regular): 'Italic'; else: '#{$weight}Italic');
+  }
+  $file: '#{$file}-#{$weight}';
+
+  $set: 'complete';
+  @if $unicode-range {
+    $set: 'split';
+    $file: '#{$file}-#{$unicode-range}';
+  }
+
+  $sources: ();
+  @each $format in $formats {
+    $url: '#{plex($package-name)}/fonts/#{$set}/#{$format}/#{$file}.#{$format}';
+    $sources: list.append($sources, url('#{$url}') format('#{$format}'), $separator: comma);
+  }
+  @return $sources;
+}
+
+/// `$resolver` for Carbon's fonts/src module.
+$carbon-resolver: meta.get-function('-resolve');

@@ -5,9 +5,10 @@
   entry) also emits the full component CSS, grid and reset, which a docs site does
   not use.
 */
-@use '@carbon/styles/scss/config' with (
-  $use-per-family-plex: true,
-  $use-akamai-cdn: true
+@use 'cdn';
+// Serve Plex from jsDelivr. Configure it before the fonts module loads it.
+@use '@carbon/styles/scss/fonts/src' as font-src with (
+  $resolver: cdn.$carbon-resolver
 );
 // `$font-families` belongs to @carbon/type, not to the Carbon config module.
 // Configure it on the first load of the type module.

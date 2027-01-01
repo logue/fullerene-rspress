@@ -90,14 +90,14 @@ pnpm links the skill into the agent skill directories that your project already 
   `ja` uses JP and `ko` uses KR. The face follows Plex Sans and Plex Mono, so CJK in
   code keeps the same width as in body text. Other languages, Simplified Chinese
   included, use no CJK face. The faces come from IBM's split packages, so a page
-  only downloads the slices for the characters it shows. All Plex fonts are served
-  from Carbon's Akamai CDN.
+  only downloads the slices for the characters it shows. All fonts,
+  Twemoji included, are served from jsDelivr.
 - The CJK @font-face rules are separate stylesheets, `cjk-ja.css` and `cjk-ko.css`.
   `pluginFullerene()` copies them into the site under `c60/`, and the theme's
   `Layout` links the one for the page language, so pages in other languages load
   neither. They are also exported as `@c60/rspress/cjk-ja.css` and
   `@c60/rspress/cjk-ko.css` for pages not built with Rspress.
-- IBM Plex Sans TC is optional, because the Akamai CDN doesn't serve it. Pages whose
+- IBM Plex Sans TC is optional; the theme doesn't declare it. Pages whose
   language is `zh-Hant`, `zh-TW`, `zh-HK` or `zh-MO` already list it after Plex Sans
   and Plex Mono, so declaring the family in your own site is enough. For example,
   install `@ibm/plex-sans-tc` and add its split faces to a stylesheet of your site:
@@ -106,7 +106,10 @@ pnpm links the skill into the agent skill directories that your project already 
   @use '@ibm/plex-sans-tc/scss' as tc;
   @use '@ibm/plex-sans-tc/scss/regular' as tc-regular;
 
-  @include tc-regular.regularSplit('<where you host the font files>', tc.$unicode-ranges);
+  @include tc-regular.regularSplit(
+    'https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@<installed version>',
+    tc.$unicode-ranges
+  );
   ```
 
 - Carbon type styles and type utility classes

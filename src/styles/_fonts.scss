@@ -25,7 +25,7 @@ $mono: ('IBM Plex Mono', Twemoji, Menlo, Monaco, Consolas, 'DejaVu Sans Mono', m
 
 // Page language (BCP 47 ranges for :lang()) → CJK face. The theme declares JP and
 // KR only (cjk/), matching `cjkStylesheet()` in src/theme/cjk.ts. TC is listed so a site can add it by declaring the family
-// itself. Simplified Chinese has no Plex face on the CDN and keeps the system font.
+// itself. Simplified Chinese has no Plex face here and keeps the system font.
 $cjk: (
   'IBM Plex Sans JP': (ja),
   'IBM Plex Sans KR': (ko),
