@@ -9,13 +9,9 @@
 
   The CJK faces are separate stylesheets, one per language (cjk/), linked on
   every page.
-
-  The emoji font is loaded from a CDN. `@import url(…)` stays a plain CSS import,
-  and Sass hoists it to the top of the output.
 */
 @use 'defined';
+@use 'twemoji';
 @use 'carbon';
 @use 'rspress';
 @use 'web-components';
-
-@import url('https://cdn.jsdelivr.net/npm/@emoji-components/twemoji-font@1.0.0-alpha.4/dist/twemoji.css');

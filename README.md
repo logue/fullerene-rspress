@@ -85,7 +85,8 @@ pnpm links the skill into the agent skill directories that your project already 
 
 ## What the theme contains
 
-- IBM Plex fonts (Sans, Mono) and Twemoji
+- IBM Plex fonts (Sans, Mono) and Twemoji for color emoji. The symbols © ® ™ ℹ ‼ ⁉ 〰 〽 are
+  left out of Twemoji and shown as text
 - IBM Plex Sans JP, KR, SC or TC for CJK, chosen by the page language (`<html lang>`):
   `ja` uses JP, `ko` uses KR, `zh` (Simplified Chinese) uses SC, and `zh-Hant`, `zh-TW`,
   `zh-HK` and `zh-MO` (Traditional Chinese) use TC. The face follows Plex Sans and Plex

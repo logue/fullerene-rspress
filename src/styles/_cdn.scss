@@ -1,5 +1,5 @@
 /*
-  Where the font files come from: jsDelivr, as for the emoji font (index.scss).
+  Where the font files come from: jsDelivr, for every font of the theme.
 
   Plex is loaded from IBM's per-family packages (@ibm/plex-sans, …), because
   jsDelivr refuses to serve the combined @ibm/plex package, which is over its size
@@ -15,6 +15,9 @@
 @use 'sass:string';
 
 $npm: 'https://cdn.jsdelivr.net/npm';
+
+/// Root URL of the Twemoji package. Its unicode-ranges are in _twemoji.scss.
+$twemoji: '#{$npm}/@emoji-components/twemoji-font@1.0.0-alpha.4';
 
 $-plex-versions: (
   mono: '2.5.0',
