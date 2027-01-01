@@ -54,6 +54,10 @@ permissions:
     build: false
   '@ibm/plex-sans-kr':
     build: false
+  '@ibm/plex-sans-sc':
+    build: false
+  '@ibm/plex-sans-tc':
+    build: false
   '@ibm/plex-sans-thai':
     build: false
   '@ibm/plex-sans-thai-looped':

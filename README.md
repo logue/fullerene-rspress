@@ -86,32 +86,18 @@ pnpm links the skill into the agent skill directories that your project already 
 ## What the theme contains
 
 - IBM Plex fonts (Sans, Mono) and Twemoji
-- IBM Plex Sans JP or KR for CJK, chosen by the page language (`<html lang>`):
-  `ja` uses JP and `ko` uses KR. The face follows Plex Sans and Plex Mono, so CJK in
-  code keeps the same width as in body text. Other languages, Simplified Chinese
-  included, use no CJK face. The faces come from IBM's split packages, so a page
-  only downloads the slices for the characters it shows. All fonts,
+- IBM Plex Sans JP, KR, SC or TC for CJK, chosen by the page language (`<html lang>`):
+  `ja` uses JP, `ko` uses KR, `zh` (Simplified Chinese) uses SC, and `zh-Hant`, `zh-TW`,
+  `zh-HK` and `zh-MO` (Traditional Chinese) use TC. The face follows Plex Sans and Plex
+  Mono, so CJK in code keeps the same width as in body text. Code falls back to the
+  other CJK faces too, on pages in any language. The faces come from IBM's split
+  packages, so a page only downloads the slices for the characters it shows. All fonts,
   Twemoji included, are served from jsDelivr.
-- The CJK @font-face rules are separate stylesheets, `cjk-ja.css` and `cjk-ko.css`.
-  `pluginFullerene()` copies them into the site under `c60/`, and the theme's
-  `Layout` links the one for the page language, so pages in other languages load
-  neither. They are also exported as `@c60/rspress/cjk-ja.css` and
-  `@c60/rspress/cjk-ko.css` for pages not built with Rspress.
-- IBM Plex Sans TC is optional; the theme doesn't declare it. Pages whose
-  language is `zh-Hant`, `zh-TW`, `zh-HK` or `zh-MO` already list it after Plex Sans
-  and Plex Mono, so declaring the family in your own site is enough. For example,
-  install `@ibm/plex-sans-tc` and add its split faces to a stylesheet of your site:
-
-  ```scss
-  @use '@ibm/plex-sans-tc/scss' as tc;
-  @use '@ibm/plex-sans-tc/scss/regular' as tc-regular;
-
-  @include tc-regular.regularSplit(
-    'https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@<installed version>',
-    tc.$unicode-ranges
-  );
-  ```
-
+- The CJK @font-face rules are separate stylesheets, `cjk-ja.css`, `cjk-ko.css`,
+  `cjk-zh-hans.css` and `cjk-zh-hant.css`. `pluginFullerene()` copies them into the site
+  under `c60/`, and the theme's `Layout` links all of them on every page (about 350 kB
+  gzipped in total, cached between pages). They are also exported, as
+  `@c60/rspress/cjk-ja.css` and so on, for pages not built with Rspress.
 - Carbon type styles and type utility classes
 - `--cds-*` tokens of Carbon's `white` theme, and `g100` under `html.rp-dark`
 - `--cds-*` → Rspress `--rp-*` variable mapping (colors, containers, code blocks, Shiki)

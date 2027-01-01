@@ -66,6 +66,8 @@
     "./style.css": "./dist/style.css",
     "./cjk-ja.css": "./dist/cjk-ja.css",
     "./cjk-ko.css": "./dist/cjk-ko.css",
+    "./cjk-zh-hans.css": "./dist/cjk-zh-hans.css",
+    "./cjk-zh-hant.css": "./dist/cjk-zh-hant.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -113,6 +115,8 @@
     "@carbon/styles": "^1.122.0",
     "@ibm/plex-sans-jp": "3.0.0",
     "@ibm/plex-sans-kr": "1.1.0",
+    "@ibm/plex-sans-sc": "1.1.0",
+    "@ibm/plex-sans-tc": "1.1.1",
     "@rsbuild/plugin-sass": "^2.1.1",
     "@rsbuild/plugin-type-check": "^2.0.0",
     "@rsdoctor/agent-cli": "^0.1.2",

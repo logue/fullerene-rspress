@@ -7,7 +7,7 @@
   @font-face rules and their unicode-ranges are generated from those, and another
   version can be sliced differently.
   - mono, sans, serif: the versions @carbon/styles depends on
-  - sans-jp, sans-kr: the versions in package.json
+  - sans-jp, sans-kr, sans-sc, sans-tc: the versions in package.json
 */
 @use 'sass:list';
 @use 'sass:map';
@@ -21,7 +21,9 @@ $-plex-versions: (
   sans: '2.0.0',
   serif: '2.0.0',
   sans-jp: '3.0.0',
-  sans-kr: '1.1.0'
+  sans-kr: '1.1.0',
+  sans-sc: '1.1.0',
+  sans-tc: '1.1.1'
 );
 
 /// Root URL of a Plex family's package, such as `plex('sans-jp')`.

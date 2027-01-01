@@ -8,7 +8,7 @@ Fullerene 是 Logue 为 [Rspress](https://rspress.rs/) 制作的主题，其设�
 
 ## 主题包含的内容
 
-- [IBM Plex](https://www.ibm.com/plex/) 字体（Sans、Mono、Sans JP、Sans KR），以及用于表情符号的 [Twemoji](https://github.com/jdecked/twemoji)。简体中文使用系统字体。
+- [IBM Plex](https://www.ibm.com/plex/) 字体（Sans、Mono、Sans JP、Sans KR、Sans SC、Sans TC），以及用于表情符号的 [Twemoji](https://github.com/jdecked/twemoji)。
 - Carbon 的文字样式，以及 `cds--type-body-01` 等排版工具类。
 - Carbon `white` 主题的 `--cds-*` 令牌；当 Rspress 处于深色模式（`html.rp-dark`）时，则使用 `g100` 主题的令牌。
 - 从这些令牌到 Rspress CSS 变量（`--rp-*`）的映射：颜色、`:::tip` 等容器、代码块，以及 Shiki 的语法颜色。

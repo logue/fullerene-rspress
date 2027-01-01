@@ -1,0 +1,11 @@
+/* IBM Plex Sans SC, split by unicode-range. See _common.scss. */
+@use 'common';
+@use '@ibm/plex-sans-sc/scss' as sc;
+@use '@ibm/plex-sans-sc/scss/light' as sc-light;
+@use '@ibm/plex-sans-sc/scss/regular' as sc-regular;
+@use '@ibm/plex-sans-sc/scss/semibold' as sc-semibold;
+
+// The weights Carbon's type styles use: light, regular and semibold.
+@include sc-light.lightSplit(common.plex('sans-sc'), sc.$unicode-ranges);
+@include sc-regular.regularSplit(common.plex('sans-sc'), sc.$unicode-ranges);
+@include sc-semibold.semiboldSplit(common.plex('sans-sc'), sc.$unicode-ranges);

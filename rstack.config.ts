@@ -206,7 +206,9 @@ define.lib({
           style: './src/styles/index.scss',
           // CJK faces, one stylesheet per language (see src/theme/cjk.ts).
           'cjk-ja': './src/styles/cjk/ja.scss',
-          'cjk-ko': './src/styles/cjk/ko.scss'
+          'cjk-ko': './src/styles/cjk/ko.scss',
+          'cjk-zh-hans': './src/styles/cjk/zh-hans.scss',
+          'cjk-zh-hant': './src/styles/cjk/zh-hant.scss'
         }
       },
       output: {

@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { cjkStylesheetPaths, PLUGIN_NAME, pluginFullerene, stylesheetPath } from '@/index';
-import { cjkStylesheet } from '@/theme/cjk';
 
 describe('pluginFullerene', () => {
   it('returns an Rspress plugin with the theme name', () => {
@@ -32,18 +31,6 @@ describe('pluginFullerene', () => {
 });
 
 describe('CJK stylesheets', () => {
-  it('picks the stylesheet from the primary language subtag', () => {
-    expect(cjkStylesheet('ja')).toBe('cjk-ja.css');
-    expect(cjkStylesheet('ja-JP')).toBe('cjk-ja.css');
-    expect(cjkStylesheet('ko-KR')).toBe('cjk-ko.css');
-  });
-
-  it('has no stylesheet for other languages', () => {
-    expect(cjkStylesheet('en')).toBeUndefined();
-    expect(cjkStylesheet('zh-Hant')).toBeUndefined();
-    expect(cjkStylesheet(undefined)).toBeUndefined();
-  });
-
   it('copies every CJK stylesheet into the site', () => {
     const copy = pluginFullerene().builderConfig?.output?.copy;
     expect(

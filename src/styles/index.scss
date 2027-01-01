@@ -7,8 +7,8 @@
   3. _web-components.scss — layout of the cds-* tags the theme renders, before and after
      they are defined
 
-  The CJK faces are separate stylesheets, one per language (cjk/), linked only on
-  pages in that language.
+  The CJK faces are separate stylesheets, one per language (cjk/), linked on
+  every page.
 
   The emoji font is loaded from a CDN. `@import url(…)` stays a plain CSS import,
   and Sass hoists it to the top of the output.

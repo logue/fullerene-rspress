@@ -149,8 +149,8 @@ html:root {
 
 /*
   The CJK face for the page language. Rspress puts the locale on <html lang>, and
-  a face's slices only download when a page uses that face, so a page loads the
-  fonts of its own language only. The variables are set again on the same element,
+  a face's slices only download when a page uses that face, so body text loads the
+  fonts of the page's own language only. The variables are set again on the same element,
   so --rp-font-family-* and Carbon's type styles pick them up.
 */
 @each $face, $langs in fonts.$cjk {

@@ -8,7 +8,7 @@ Fullerene は、[IBM Carbon](https://carbondesignsystem.com/) をベースにし
 
 ## テーマに含まれるもの
 
-- [IBM Plex](https://www.ibm.com/plex/) フォント（Sans、Mono、Sans JP、Sans KR）と、絵文字用の [Twemoji](https://github.com/jdecked/twemoji)。
+- [IBM Plex](https://www.ibm.com/plex/) フォント（Sans、Mono、Sans JP、Sans KR、Sans SC、Sans TC）と、絵文字用の [Twemoji](https://github.com/jdecked/twemoji)。
 - Carbon のタイプスタイルと、`cds--type-body-01` などのタイポグラフィ用ユーティリティクラス。
 - Carbon の `white` テーマの `--cds-*` トークン。Rspress がダークモード（`html.rp-dark`）のときは `g100` テーマのトークンになります。
 - これらのトークンと Rspress の CSS 変数（`--rp-*`）の対応付け。色、`:::tip` などのコンテナ、コードブロック、Shiki の構文の色が対象です。
